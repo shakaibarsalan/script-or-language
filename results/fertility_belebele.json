@@ -1,0 +1,104 @@
+{
+ "eng_Latn": {
+  "chars": 232049,
+  "qwen3": 48219,
+  "llama31": 47383,
+  "gemma3": 47471
+ },
+ "urd_Arab": {
+  "chars": 229581,
+  "qwen3": 153480,
+  "llama31": 146262,
+  "gemma3": 72229
+ },
+ "urd_Latn": {
+  "chars": 288181,
+  "qwen3": 104875,
+  "llama31": 101837,
+  "gemma3": 89163
+ },
+ "hin_Deva": {
+  "chars": 231096,
+  "qwen3": 214736,
+  "llama31": 119869,
+  "gemma3": 62022
+ },
+ "hin_Latn": {
+  "chars": 264290,
+  "qwen3": 92918,
+  "llama31": 90956,
+  "gemma3": 78398
+ },
+ "ben_Beng": {
+  "chars": 228274,
+  "qwen3": 244933,
+  "llama31": 274522,
+  "gemma3": 57221
+ },
+ "ben_Latn": {
+  "chars": 255176,
+  "qwen3": 93791,
+  "llama31": 92174,
+  "gemma3": 84184
+ },
+ "npi_Deva": {
+  "chars": 222996,
+  "qwen3": 213760,
+  "llama31": 122480,
+  "gemma3": 72152
+ },
+ "npi_Latn": {
+  "chars": 251794,
+  "qwen3": 91820,
+  "llama31": 90190,
+  "gemma3": 80733
+ },
+ "sin_Sinh": {
+  "chars": 233590,
+  "qwen3": 337990,
+  "llama31": 415708,
+  "gemma3": 109267
+ },
+ "sin_Latn": {
+  "chars": 288305,
+  "qwen3": 109329,
+  "llama31": 107103,
+  "gemma3": 95224
+ },
+ "arb_Arab": {
+  "chars": 205918,
+  "qwen3": 78734,
+  "llama31": 78589,
+  "gemma3": 69681
+ },
+ "arb_Latn": {
+  "chars": 271142,
+  "qwen3": 116628,
+  "llama31": 115176,
+  "gemma3": 109593
+ },
+ "zho_Hans": {
+  "chars": 77963,
+  "qwen3": 51083,
+  "llama31": 62239,
+  "gemma3": 52353
+ },
+ "zho_Hant": {
+  "chars": 73089,
+  "qwen3": 57684,
+  "llama31": 64946,
+  "gemma3": 54189
+ },
+ "snd_Arab": {
+  "chars": 210566,
+  "qwen3": 138014,
+  "llama31": 135953,
+  "gemma3": 95855
+ },
+ "pan_Guru": {
+  "chars": 234359,
+  "qwen3": 351099,
+  "llama31": 370238,
+  "gemma3": 127508
+ }
+}
