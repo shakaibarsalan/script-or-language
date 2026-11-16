@@ -9,7 +9,8 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-USER = "YOUR_KAGGLE_USER"
+USER = os.environ.get("SOL_KAGGLE_USER", "YOUR_KAGGLE_USER")
+WHEEL_DATASET = f"{USER}/sol-llama-cpp-python-cu13-sm75"   # private; holds the built wheel
 LLAMA_CPP_COMMIT = "c0159f9c1f874da15e94f371d136f5920b4b5335"  # vendored by llama-cpp-python 0.3.19
 
 MODELS = {
@@ -24,13 +25,13 @@ MODELS = {
 QUANT_TYPES = ["Q4_K_M", "Q3_K_M", "Q2_K"]
 
 
-def write_kernel(slug, title, code, gpu, kernel_sources=()):
+def write_kernel(slug, title, code, gpu, kernel_sources=(), dataset_sources=()):
     d = os.path.join(HERE, slug)
     os.makedirs(d, exist_ok=True)
     meta = {
         "id": f"{USER}/{slug}", "title": title, "code_file": f"{slug}.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_tpu": False,
-        "enable_internet": True, "dataset_sources": [], "competition_sources": [],
+        "enable_internet": True, "dataset_sources": list(dataset_sources), "competition_sources": [],
         "kernel_sources": list(kernel_sources), "model_sources": [],
     }
     with open(os.path.join(d, "kernel-metadata.json"), "w") as f:
@@ -113,7 +114,7 @@ def worker_env():
     env["LD_LIBRARY_PATH"] = ":".join(sorted(libdirs) + [env.get("LD_LIBRARY_PATH", "")])
     return env
 LCP = "0.3.37"   # Nov 2026; vendors a llama.cpp with gemma3/gemma4/qwen3/qwen35 support
-whl = glob.glob(f"/kaggle/input/*/wheels/llama_cpp_python-{{LCP}}-*.whl")
+whl = glob.glob(f"/kaggle/input/**/llama_cpp_python-{{LCP}}-*.whl", recursive=True)
 if whl:
     sh(f"pip install -q {{whl[0]}}")
 if not gpu_ok():
@@ -203,7 +204,7 @@ if __name__ == "__main__":
             repo, fn = src[3:].split("::")
             path = hf_hub_download(repo, fn, local_dir="/tmp/sol/models")
         else:
-            hits = glob.glob(src)
+            hits = glob.glob(src, recursive=True)
             if not hits:
                 log("MISSING", src); continue
             path = hits[0]
@@ -226,7 +227,7 @@ def kill_jobs(models, with_quants):
         cfgs = [{"name": "Q8_0", "src": f"hf:{q8r}::{q8f}", "kv": "f16"}]
         if with_quants:
             for t in QUANT_TYPES:
-                cfgs.append({"name": t, "src": f"/kaggle/input/*/{mk}-{t}.gguf", "kv": "f16"})
+                cfgs.append({"name": t, "src": f"/kaggle/input/**/{mk}-{t}.gguf", "kv": "f16"})
         cfgs.append({"name": "Q8_0-kvq8_0", "src": f"hf:{q8r}::{q8f}", "kv": "q8_0"})
         cfgs.append({"name": "Q8_0-kvq4_0", "src": f"hf:{q8r}::{q8f}", "kv": "q4_0"})
         jobs[gpu] = {"model": mk, "family": fam, "n_ctx": n_ctx, "configs": cfgs}
@@ -247,4 +248,4 @@ if __name__ == "__main__":
                  gpu=True)
     write_kernel("sol-kill-full", "sol kill full",
                  KILL_TEMPLATE.format(mode="full", jobs=kill_jobs(kill_models, True), selection=sel, worker_src=ws),
-                 gpu=True, kernel_sources=[f"{USER}/sol-quant-{m}" for m in kill_models] + [f"{USER}/sol-kill-smoke"])
+                 gpu=True, kernel_sources=[f"{USER}/sol-quant-{m}" for m in kill_models], dataset_sources=[WHEEL_DATASET])
