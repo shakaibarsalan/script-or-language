@@ -3,7 +3,7 @@ import json, sys, glob, os, statistics
 from tokenizers import Tokenizer
 sys.stdout.reconfigure(encoding="utf-8")
 root = sys.argv[1]
-toks = {n: Tokenizer.from_file(os.path.join(root, "tok", n + ".json")) for n in ["qwen3", "llama31", "gemma3"]}
+toks = {n: Tokenizer.from_file(os.path.join(root, "tok", n + ".json")) for n in ["qwen3", "llama31", "gemma3", "gemma4", "qwen35"]}
 variants = ["eng_Latn","urd_Arab","urd_Latn","hin_Deva","hin_Latn","ben_Beng","ben_Latn","npi_Deva","npi_Latn","sin_Sinh","sin_Latn","arb_Arab","arb_Latn","zho_Hans","zho_Hant","snd_Arab","pan_Guru"]
 passages = {}
 for v in variants:

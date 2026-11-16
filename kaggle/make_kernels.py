@@ -112,20 +112,38 @@ def worker_env():
                 libdirs.add(d)
     env["LD_LIBRARY_PATH"] = ":".join(sorted(libdirs) + [env.get("LD_LIBRARY_PATH", "")])
     return env
-whl = glob.glob("/kaggle/input/*/wheels/llama_cpp_python-*.whl")
+LCP = "0.3.37"   # Nov 2026; vendors a llama.cpp with gemma3/gemma4/qwen3/qwen35 support
+whl = glob.glob(f"/kaggle/input/*/wheels/llama_cpp_python-{{LCP}}-*.whl")
 if whl:
     sh(f"pip install -q {{whl[0]}}")
-else:
-    sh("pip install -q llama-cpp-python==0.3.19 --only-binary llama-cpp-python "
-       "--index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 --extra-index-url https://pypi.org/simple", check=False)
 if not gpu_ok():
-    print("prebuilt wheel not usable -> building from source (arch 75)", flush=True)
+    print("no usable wheel -> building llama-cpp-python from source (CUDA, sm_75 only)", flush=True)
+    sh("ls -la /usr/local/cuda/lib64/stubs/ 2>/dev/null | head; ldconfig -p | grep -i libcuda | head -3", check=False)
     sh("for d in /usr/local/cuda/lib64 /usr/local/cuda/targets/x86_64-linux/lib; do "
        "[ -e $d/stubs/libcuda.so ] && [ ! -e $d/libcuda.so ] && ln -sf $d/stubs/libcuda.so $d/libcuda.so; done; true", check=False)
     sh("pip uninstall -y -q llama-cpp-python", check=False)
-    sh("CMAKE_ARGS='-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_LIBRARY_PATH=/usr/local/cuda/lib64/stubs' "
-       "FORCE_CMAKE=1 pip wheel --no-deps -w /kaggle/working/wheels llama-cpp-python==0.3.19 2>&1 | tail -20")
-    sh("pip install -q /kaggle/working/wheels/llama_cpp_python-*.whl")
+    os.makedirs(f"{{WORK}}/wheels", exist_ok=True)
+    # The Kaggle image has no libcuda stub; point CMake at the real driver library
+    # (mounted by the GPU runtime), and drop the VMM pool if it still is not found.
+    libcuda = subprocess.run("find / -xdev -name 'libcuda.so*' 2>/dev/null | grep -v stubs | sort | head -5",
+                             shell=True, capture_output=True, text=True).stdout.split()
+    libcuda += subprocess.run("find /usr/local/nvidia /usr/lib64-nvidia /usr/lib/x86_64-linux-gnu -name 'libcuda.so*' 2>/dev/null | head -5",
+                              shell=True, capture_output=True, text=True).stdout.split()
+    print("libcuda candidates:", libcuda, flush=True)
+    extra = f"-DCUDA_cuda_driver_LIBRARY={{libcuda[0]}}" if libcuda else "-DGGML_CUDA_NO_VMM=ON"
+    rc = sh("CMAKE_BUILD_PARALLEL_LEVEL=4 CMAKE_ARGS='-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_NATIVE=OFF "
+            "-DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_SERVER=OFF "
+            f"{{extra}}' pip wheel -v --no-deps -w {{WORK}}/wheels llama-cpp-python=={{LCP}} > {{WORK}}/wheels/build.log 2>&1", check=False)
+    if rc != 0 and libcuda:
+        print("retry with GGML_CUDA_NO_VMM=ON", flush=True)
+        rc = sh("CMAKE_BUILD_PARALLEL_LEVEL=4 CMAKE_ARGS='-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_NATIVE=OFF "
+                "-DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_SERVER=OFF "
+                f"-DGGML_CUDA_NO_VMM=ON -DCUDA_cuda_driver_LIBRARY={{libcuda[0]}}' "
+                f"pip wheel -v --no-deps -w {{WORK}}/wheels llama-cpp-python=={{LCP}} > {{WORK}}/wheels/build2.log 2>&1", check=False)
+    if rc != 0:
+        sh(f"grep -n -i -E 'error|fatal|not found' {{WORK}}/wheels/build.log | head -40; tail -60 {{WORK}}/wheels/build.log", check=False)
+        raise SystemExit("wheel build failed")
+    sh(f"pip install -q {{WORK}}/wheels/llama_cpp_python-*.whl")
     if not gpu_ok():
         raise SystemExit("llama-cpp-python has no GPU offload")
 print(f"setup done {{time.time()-t0:.0f}}s", flush=True)
@@ -229,4 +247,4 @@ if __name__ == "__main__":
                  gpu=True)
     write_kernel("sol-kill-full", "sol kill full",
                  KILL_TEMPLATE.format(mode="full", jobs=kill_jobs(kill_models, True), selection=sel, worker_src=ws),
-                 gpu=True, kernel_sources=[f"{USER}/sol-quant-{m}" for m in kill_models])
+                 gpu=True, kernel_sources=[f"{USER}/sol-quant-{m}" for m in kill_models] + [f"{USER}/sol-kill-smoke"])
