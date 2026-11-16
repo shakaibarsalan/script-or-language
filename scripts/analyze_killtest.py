@@ -132,7 +132,11 @@ def main(d):
         nv = int(((s.r_mean >= 0.005) | (s.flip >= 0.02)).sum())
         lines.append(f"- {m} KV q4_0: variants with mean r >= 0.5% or flip >= 2%: {nv}")
         kv_alive |= nv >= 3
-    verdict = "GO (script/fertility framing)" if go_script else ("GO-REPOSITION (it is the language)" if spread_ok else "KILL")
+    have = set(q.config.unique())
+    if not {"Q3_K_M", "Q2_K"} <= have:
+        verdict = f"INCOMPLETE (weight-quant configs missing: {sorted({'Q3_K_M', 'Q2_K'} - have)})"
+    else:
+        verdict = "GO (script/fertility framing)" if go_script else ("GO-REPOSITION (it is the language)" if spread_ok else "KILL")
     lines += ["", f"**Verdict: {verdict}.** KV-quant arm headline: {'yes' if kv_alive else 'no (move KV arm to eviction)'}", ""]
 
     # --- crossover early read ---
