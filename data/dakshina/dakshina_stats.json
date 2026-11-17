@@ -1,0 +1,32 @@
+{
+ "ur": {
+  "test_lines": 4880,
+  "eligible": 3333,
+  "picked": 300
+ },
+ "sd": {
+  "test_lines": 5000,
+  "eligible": 3875,
+  "picked": 300
+ },
+ "pa": {
+  "test_lines": 5000,
+  "eligible": 3949,
+  "picked": 300
+ },
+ "hi": {
+  "test_lines": 5000,
+  "eligible": 3713,
+  "picked": 300
+ },
+ "bn": {
+  "test_lines": 5000,
+  "eligible": 3604,
+  "picked": 300
+ },
+ "si": {
+  "test_lines": 5000,
+  "eligible": 3782,
+  "picked": 300
+ }
+}
