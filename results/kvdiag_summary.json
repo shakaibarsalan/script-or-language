@@ -1,0 +1,102 @@
+{
+ "gemma4-12b": {
+  "rot_lines": [
+   "print_info: n_rot                 = 512",
+   "print_info: n_rot_swa             = 256",
+   "llama_kv_cache: n_rot_k = 512, n_embd_head_k_all = 512",
+   "llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 512",
+   "init_rotation:        CPU rotation buffer size =     8.12 MiB",
+   "llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256",
+   "llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 256",
+   "init_rotation:        CPU rotation buffer size =    10.62 MiB"
+  ],
+  "cpu_kl_mean": {
+   "q4_0-rot": {
+    "eng_Latn": 0.1473,
+    "urd_Arab": 0.4225,
+    "urd_Latn": 0.4458,
+    "hin_Deva": 0.3125,
+    "hin_Latn": 0.3661
+   },
+   "q4_0-norot": {
+    "eng_Latn": 0.4359,
+    "urd_Arab": 0.8357,
+    "urd_Latn": 0.7152,
+    "hin_Deva": 0.6807,
+    "hin_Latn": 0.665
+   },
+   "q8_0-rot": {
+    "eng_Latn": 0.009,
+    "urd_Arab": 0.0618,
+    "urd_Latn": 0.0389,
+    "hin_Deva": 0.0259,
+    "hin_Latn": 0.0409
+   },
+   "q8_0-norot": {
+    "eng_Latn": 0.012,
+    "urd_Arab": 0.049,
+    "urd_Latn": 0.0437,
+    "hin_Deva": 0.0348,
+    "hin_Latn": 0.0672
+   }
+  }
+ },
+ "gemma3-12b": {
+  "rot_lines": [
+   "print_info: n_rot                 = 256",
+   "print_info: n_rot_swa             = 256",
+   "llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256",
+   "llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 256",
+   "init_rotation:        CPU rotation buffer size =     2.12 MiB",
+   "llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256",
+   "llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 256",
+   "init_rotation:        CPU rotation buffer size =    10.62 MiB"
+  ],
+  "cpu_kl_mean": {
+   "q4_0-rot": {
+    "eng_Latn": 0.0457,
+    "urd_Arab": 0.0486,
+    "urd_Latn": 0.0864,
+    "hin_Deva": 0.0282,
+    "hin_Latn": 0.07
+   },
+   "q4_0-norot": {
+    "eng_Latn": 0.0537,
+    "urd_Arab": 0.0806,
+    "urd_Latn": 0.1483,
+    "hin_Deva": 0.0469,
+    "hin_Latn": 0.1295
+   },
+   "q8_0-rot": {
+    "eng_Latn": 0.001,
+    "urd_Arab": 0.0032,
+    "urd_Latn": 0.0035,
+    "hin_Deva": 0.0013,
+    "hin_Latn": 0.0036
+   },
+   "q8_0-norot": {
+    "eng_Latn": 0.0014,
+    "urd_Arab": 0.0032,
+    "urd_Latn": 0.0039,
+    "hin_Deva": 0.0016,
+    "hin_Latn": 0.0048
+   }
+  }
+ },
+ "qwen35-9b": {
+  "rot_lines": [
+   "print_info: n_rot                 = 64",
+   "llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256",
+   "llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 256",
+   "init_rotation:        CPU rotation buffer size =     2.12 MiB"
+  ]
+ },
+ "llama31-8b": {
+  "rot_lines": [
+   "print_info: n_rot                 = 128",
+   "llama_kv_cache: n_rot_k = 128, n_embd_head_k_all = 128",
+   "llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 128",
+   "init_rotation:        CPU rotation buffer size =     2.50 MiB"
+  ]
+ }
+}
