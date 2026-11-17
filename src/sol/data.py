@@ -59,6 +59,12 @@ CHAT = {
                   "<start_of_turn>model\nAnswer:",
         "plain_prefix": "<bos>",
     },
+    "gemma4": {
+        "prefix": "<bos><|turn>user\n{instr}\n\nPassage:\n",
+        "suffix": "\n\nQuestion: {q}\nA. {a1}\nB. {a2}\nC. {a3}\nD. {a4}<turn|>\n"
+                  "<|turn>model\n<|channel>thought\n<channel|>Answer:",
+        "plain_prefix": "<bos>",
+    },
     "qwen3": {
         "prefix": "<|im_start|>user\n{instr}\n\nPassage:\n",
         "suffix": "\n\nQuestion: {q}\nA. {a1}\nB. {a2}\nC. {a3}\nD. {a4}<|im_end|>\n"
@@ -66,6 +72,14 @@ CHAT = {
         "plain_prefix": "<|endoftext|>",  # Qwen has no BOS; its document separator plays that role
     },
 }
+
+
+CHAT["qwen35"] = CHAT["qwen3"]  # Qwen3.5 uses the same chat format (checked from its chat_template.jinja)
+
+# Dakshina (Roy et al. 2021): native-script Wikipedia sentences with HUMAN romanizations.
+DAKSHINA_URL = "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar"
+DAKSHINA_LANGS = {"ur": ("urd_Arab", "urd_Latn"), "sd": ("snd_Arab", "snd_Latn"), "pa": ("pan_Guru", "pan_Latn"),
+                  "hi": ("hin_Deva", "hin_Latn"), "bn": ("ben_Beng", "ben_Latn"), "si": ("sin_Sinh", "sin_Latn")}
 
 
 def fetch(url, path):
@@ -144,6 +158,31 @@ def build_items(bele, flores, sel, family):
                 "src": "flores", "variant": v, "key": str(i),
                 "prefix": chat["plain_prefix"], "text": flores[v][i], "suffix": "", "answer": 0,
             })
+    return items
+
+
+def select_all_passages(bele):
+    """Week-2 selection: the lowest-numbered question of every one of the 488 Belebele passages
+    (a few passages have no question 1)."""
+    first = {}
+    for r in bele["eng_Latn"].values():
+        q = int(r["question_number"])
+        if r["link"] not in first or q < first[r["link"]]:
+            first[r["link"]] = q
+    return [f"{l}#{first[l]}" for l in sorted(first)]
+
+
+def build_dakshina_items(dak, family):
+    """dak: {lang: [{"idx", "native", "roman"}]} (made by the sol-dakshina-prep kernel)."""
+    pre = CHAT[family]["plain_prefix"]
+    items = []
+    for lang, rows in dak.items():
+        nat_v, rom_v = DAKSHINA_LANGS[lang]
+        for r in rows:
+            items.append({"src": "dakshina", "variant": nat_v, "key": str(r["idx"]), "prefix": pre,
+                          "text": r["native"], "suffix": "", "answer": 0})
+            items.append({"src": "dakshina", "variant": rom_v, "key": str(r["idx"]), "prefix": pre,
+                          "text": r["roman"], "suffix": "", "answer": 0})
     return items
 
 

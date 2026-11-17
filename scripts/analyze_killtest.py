@@ -28,7 +28,7 @@ rng = np.random.default_rng(0)
 def load(d):
     rows = []
     for f in sorted(glob.glob(os.path.join(d, "*.jsonl"))):
-        model, cfg = os.path.basename(f)[:-6].split("__")
+        model, cfg = os.path.basename(f)[:-6].split("__")[:2]
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
             r["model"], r["config"] = model, cfg

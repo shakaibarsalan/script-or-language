@@ -16,12 +16,23 @@ LLAMA_CPP_COMMIT = "c0159f9c1f874da15e94f371d136f5920b4b5335"  # vendored by lla
 MODELS = {
     # key: (family, bf16 repo, bf16 file, q8 repo, q8 file, n_ctx)
     "llama31-8b": ("llama3", "unsloth/Llama-3.1-8B-Instruct-GGUF", "Llama-3.1-8B-Instruct-BF16.gguf",
-                   "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf", 2816),
+                   "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf", 3328),
     "gemma3-12b": ("gemma3", "unsloth/gemma-3-12b-it-GGUF", "gemma-3-12b-it-BF16.gguf",
                    "unsloth/gemma-3-12b-it-GGUF", "gemma-3-12b-it-Q8_0.gguf", 1024),
     "qwen3-8b": ("qwen3", "unsloth/Qwen3-8B-GGUF", "Qwen3-8B-BF16.gguf",
-                 "Qwen/Qwen3-8B-GGUF", "Qwen3-8B-Q8_0.gguf", 2304),
+                 "Qwen/Qwen3-8B-GGUF", "Qwen3-8B-Q8_0.gguf", 2688),
+    "qwen35-9b": ("qwen35", "unsloth/Qwen3.5-9B-GGUF", "Qwen3.5-9B-BF16.gguf",
+                  "unsloth/Qwen3.5-9B-GGUF", "Qwen3.5-9B-Q8_0.gguf", 1536),
+    "gemma4-12b": ("gemma4", "ggml-org/gemma-4-12B-it-GGUF", "gemma-4-12B-it-BF16.gguf",
+                   "ggml-org/gemma-4-12B-it-GGUF", "gemma-4-12B-it-Q8_0.gguf", 1024),
 }
+# llama.cpp commit used by llama-quantize per model. Kill-test models used the 0.3.19 vendor commit;
+# 2026 models need a newer llama.cpp (gemma4/qwen35), so they use the commit vendored by
+# llama-cpp-python 0.3.37 (the scorer). sol-quant-versioncheck tests whether the two commits
+# produce identical K-quants.
+LLAMA_CPP_COMMIT_NEW = "a956a852c9c8bc1fb07206364838ddef299178c0"
+QUANT_COMMIT = {"llama31-8b": LLAMA_CPP_COMMIT, "gemma3-12b": LLAMA_CPP_COMMIT, "qwen3-8b": LLAMA_CPP_COMMIT,
+                "qwen35-9b": LLAMA_CPP_COMMIT_NEW, "gemma4-12b": LLAMA_CPP_COMMIT_NEW}
 QUANT_TYPES = ["Q4_K_M", "Q3_K_M", "Q2_K"]
 
 
@@ -156,7 +167,15 @@ with open(f"{{TMP}}/code/worker.py", "w", encoding="utf-8") as f:
 with open(f"{{TMP}}/selection.json", "w") as f:
     json.dump(SELECTION, f)
 
-# 3) one worker per GPU
+sh(f"cd {{TMP}}/code && {{sys.executable}} -c \"import worker; worker.load_belebele('{{TMP}}/data'); worker.load_flores200('{{TMP}}/data'); print('data ready')\"")
+
+# 3) pre-download shared HF files once (both shards use the same Q8_0), then one worker per GPU
+from huggingface_hub import hf_hub_download
+_hf = sorted({{c["src"] for job in JOBS.values() for r in (job.get("runs") or [{{"configs": job.get("configs", [])}}])
+               for c in r["configs"] if c["src"].startswith("hf:")}})
+for _src in _hf:
+    _repo, _fn = _src[3:].split("::")
+    print("predownload", _fn, hf_hub_download(_repo, _fn, local_dir="/tmp/sol/models"), f"{{time.time()-t0:.0f}}s", flush=True)
 procs = []
 for gpu, job in JOBS.items():
     with open(f"{{TMP}}/job{{gpu}}.json", "w") as f:
@@ -188,29 +207,47 @@ if __name__ == "__main__":
     job = json.load(open(sys.argv[1])); mode = sys.argv[2]
     def log(*a):
         print(time.strftime("%H:%M:%S"), *a, flush=True)
-    sel = json.load(open("/tmp/sol/selection.json"))
-    if mode == "smoke":
-        sel = {"belebele_keys": sel["belebele_keys"][:6], "flores_idx": sel["flores_idx"][:6]}
+    sel_all = json.load(open("/tmp/sol/selection.json"))
     raw = "/tmp/sol/data"
     bele = load_belebele(raw)
     flores = load_flores200(raw)
-    items = build_items(bele, flores, sel, job["family"])
-    log(f"{job['model']}: {len(items)} items, mode={mode}")
+    dak = None
+    runs = job.get("runs") or [{"tag": mode, "belebele": "belebele_keys", "flores": True, "dakshina": False,
+                                "configs": job["configs"]}]
+    si, sn = job.get("shard", [0, 1])
+    suffix = f"__s{si}" if sn > 1 else ""
     from huggingface_hub import hf_hub_download
-    configs = []
-    for c in job["configs"]:
+    def resolve(c):
         src = c["src"]
         if src.startswith("hf:"):
             repo, fn = src[3:].split("::")
-            path = hf_hub_download(repo, fn, local_dir="/tmp/sol/models")
-        else:
-            hits = glob.glob(src, recursive=True)
-            if not hits:
-                log("MISSING", src); continue
-            path = hits[0]
-        configs.append({"name": c["name"], "path": path, "kv": c["kv"]})
-        log("config", c["name"], path)
-    run_configs(job["model"], job["family"], configs, items, f"/kaggle/working/results/{mode}", job["n_ctx"], log=log)
+            return hf_hub_download(repo, fn, local_dir="/tmp/sol/models")
+        hits = glob.glob(src, recursive=True)
+        return hits[0] if hits else None
+    for run in runs:
+        sel = {"belebele_keys": sel_all[run["belebele"]] if run.get("belebele") else [],
+               "flores_idx": sel_all["flores_idx"] if run.get("flores") else []}
+        if mode == "smoke":
+            sel = {"belebele_keys": sel["belebele_keys"][:6], "flores_idx": sel["flores_idx"][:6]}
+        items = build_items(bele, flores, sel, job["family"])
+        if run.get("dakshina"):
+            if dak is None:
+                hits = glob.glob("/kaggle/input/**/dakshina_sel.json", recursive=True)
+                dak = json.load(open(hits[0], encoding="utf-8")) if hits else {}
+                log("dakshina file", hits[:1], {k: len(v) for k, v in dak.items()})
+            ditems = build_dakshina_items(dak, job["family"])
+            items += ditems[:24] if mode == "smoke" else ditems
+        items = [it for k, it in enumerate(items) if k % sn == si]
+        configs = []
+        for c in run["configs"]:
+            path = resolve(c)
+            if path is None:
+                log("MISSING", c["src"]); continue
+            configs.append({"name": c["name"], "path": path, "kv": c["kv"]})
+            log("config", c["name"], path, c["kv"])
+        log(f"{job['model']} run={run['tag']} shard={si}/{sn}: {len(items)} items, {len(configs)} configs")
+        run_configs(job["model"], job["family"], configs, items, f"/kaggle/working/results/{run['tag']}",
+                    job["n_ctx"], log=log, suffix=suffix)
     log("worker done")
 '''
 
@@ -234,12 +271,120 @@ def kill_jobs(models, with_quants):
     return jobs
 
 
+def cfg_list(mk, names):
+    _, _, _, q8r, q8f, _ = MODELS[mk]
+    q8 = f"hf:{q8r}::{q8f}"
+    table = {"Q8_0": (q8, "f16"), "Q4_K_M": (f"/kaggle/input/**/{mk}-Q4_K_M.gguf", "f16"),
+             "Q3_K_M": (f"/kaggle/input/**/{mk}-Q3_K_M.gguf", "f16"), "Q2_K": (f"/kaggle/input/**/{mk}-Q2_K.gguf", "f16"),
+             "Q8_0-kvq8_0": (q8, "q8_0"), "Q8_0-kvq4_0": (q8, "q4_0"),
+             "Q8_0-kq4_0": (q8, "k_q4_0"), "Q8_0-vq4_0": (q8, "v_q4_0")}
+    return [{"name": n, "src": table[n][0], "kv": table[n][1]} for n in names]
+
+
+W2_MAIN = ["Q8_0", "Q4_K_M", "Q3_K_M", "Q2_K", "Q8_0-kvq4_0"]
+W2_KVSPLIT = ["Q8_0", "Q8_0-kq4_0", "Q8_0-vq4_0", "Q8_0-kvq8_0"]
+
+
+def week2_jobs(mk, sharded=True):
+    """Both GPUs run the same model on disjoint shards.
+    Run 'w2main': all 488 passages + FLORES + Dakshina on the main configs.
+    Run 'w2kv': the 200 kill-test passages on K-only / V-only / q8_0 KV (fresh reference)."""
+    fam, _, _, _, _, n_ctx = MODELS[mk]
+    runs = [{"tag": "w2main", "belebele": "belebele_keys", "flores": True, "dakshina": True,
+             "configs": cfg_list(mk, W2_MAIN)},
+            {"tag": "w2kv", "belebele": "kill_keys", "flores": False, "dakshina": False,
+             "configs": cfg_list(mk, W2_KVSPLIT)}]
+    n = 2 if sharded else 1
+    return {g: {"model": mk, "family": fam, "n_ctx": n_ctx, "shard": [g, n], "runs": runs} for g in range(n)}
+
+
+DAKSHINA_TEMPLATE = r'''"""sol-dakshina-prep: pull human-romanized parallel sentences from Dakshina v1.0 (CPU only)."""
+import json, os, random, re, tarfile, urllib.request
+URL = "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar"
+LANGS = ["ur", "sd", "pa", "hi", "bn", "si"]
+N = 300
+pat = re.compile(r"/(" + "|".join(LANGS) + r")/romanized/.*\.txt$")
+got, names = {}, []
+with urllib.request.urlopen(URL) as resp:
+    with tarfile.open(fileobj=resp, mode="r|") as t:
+        for m in t:
+            if "/romanized/" in m.name:
+                names.append(m.name)
+            if m.isfile() and pat.search(m.name):
+                got[m.name] = t.extractfile(m).read().decode("utf-8").splitlines()
+print("romanized members:", len(names)); print("\n".join(sorted(names)[:80]))
+out, stats = {}, {}
+for lang in LANGS:
+    nat = next((v for k, v in got.items() if f"/{lang}/" in k and k.endswith(".test.native.txt")), None)
+    rom = next((v for k, v in got.items() if f"/{lang}/" in k and k.endswith(".test.roman.txt")), None)
+    if nat is None or rom is None or len(nat) != len(rom):
+        print("SKIP", lang, None if nat is None else len(nat), None if rom is None else len(rom)); continue
+    idx = [i for i in range(len(nat)) if 8 <= len(rom[i].split()) <= 40 and nat[i].strip() and rom[i].strip()]
+    pick = sorted(random.Random(0).sample(idx, min(N, len(idx))))
+    out[lang] = [{"idx": i, "native": nat[i].strip(), "roman": rom[i].strip()} for i in pick]
+    stats[lang] = {"test_lines": len(nat), "eligible": len(idx), "picked": len(pick)}
+os.makedirs("/kaggle/working", exist_ok=True)
+json.dump(out, open("/kaggle/working/dakshina_sel.json", "w", encoding="utf-8"), ensure_ascii=False)
+json.dump(stats, open("/kaggle/working/dakshina_stats.json", "w"), indent=1)
+print(stats)
+for lang in out:
+    print(lang, "|", out[lang][0]["native"][:80], "||", out[lang][0]["roman"][:80])
+'''
+
+VERSIONCHECK_TEMPLATE = r'''"""sol-quant-versioncheck: do two llama.cpp commits make identical K-quants? (CPU only)"""
+import hashlib, os, subprocess
+OLD, NEW = {old!r}, {new!r}
+def sh(c):
+    print("$", c, flush=True); r = subprocess.run(c, shell=True)
+    if r.returncode: raise SystemExit("failed: " + c)
+for tag, commit in [("old", OLD), ("new", NEW)]:
+    sh(f"git clone -q --filter=blob:none https://github.com/ggml-org/llama.cpp /tmp/l-{{tag}} && git -C /tmp/l-{{tag}} checkout -q {{commit}}")
+    sh(f"cmake -S /tmp/l-{{tag}} -B /tmp/b-{{tag}} -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DGGML_NATIVE=ON > /dev/null")
+    sh(f"cmake --build /tmp/b-{{tag}} --target llama-quantize -j 4 > /dev/null")
+from huggingface_hub import hf_hub_download
+src = hf_hub_download("unsloth/Llama-3.1-8B-Instruct-GGUF", "Llama-3.1-8B-Instruct-BF16.gguf", local_dir="/tmp/src")
+res = {{}}
+for t in ["Q4_K_M", "Q2_K"]:
+    for tag in ["old", "new"]:
+        out = f"/tmp/{{tag}}-{{t}}.gguf"
+        sh(f"/tmp/b-{{tag}}/bin/llama-quantize {{src}} {{out}} {{t}} 4 > /tmp/{{tag}}-{{t}}.log 2>&1")
+        # hash tensor data only (skip the header/metadata, which carries version strings)
+        import gguf
+        r = gguf.GGUFReader(out)
+        h = hashlib.sha256()
+        for ten in r.tensors:
+            h.update(ten.name.encode()); h.update(str(ten.tensor_type).encode()); h.update(bytes(ten.data.tobytes()))
+        res[(tag, t)] = (os.path.getsize(out), h.hexdigest())
+        os.remove(out)
+lines = [f"{{k}}: size={{v[0]}} tensors_sha256={{v[1]}}" for k, v in sorted(res.items())]
+for t in ["Q4_K_M", "Q2_K"]:
+    lines.append(f"{{t}} identical tensors old vs new: {{res[('old', t)][1] == res[('new', t)][1]}}")
+open("/kaggle/working/versioncheck.txt", "w").write("\n".join(lines) + "\n")
+print("\n".join(lines))
+'''
+
+
 if __name__ == "__main__":
     for mk in MODELS:
         fam, r, f, _, _, _ = MODELS[mk]
         write_kernel(f"sol-quant-{mk}", f"sol quant {mk}",
-                     QUANT_TEMPLATE.format(model=mk, repo=r, file=f, types=QUANT_TYPES, commit=LLAMA_CPP_COMMIT),
+                     QUANT_TEMPLATE.format(model=mk, repo=r, file=f, types=QUANT_TYPES, commit=QUANT_COMMIT[mk]),
                      gpu=False)
+    write_kernel("sol-dakshina-prep", "sol dakshina prep", DAKSHINA_TEMPLATE, gpu=False)
+    write_kernel("sol-quant-versioncheck", "sol quant versioncheck",
+                 VERSIONCHECK_TEMPLATE.format(old=LLAMA_CPP_COMMIT, new=LLAMA_CPP_COMMIT_NEW), gpu=False)
+    sel2 = json.load(open(os.path.join(ROOT, "data", "evalsets", "week2_selection.json")))
+    kill_sel = json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))
+    sel2["kill_keys"] = kill_sel["belebele_keys"]
+    ws0 = read_src("data.py") + "\n\n" + read_src("score.py") + "\nimport glob\n" + WORKER_MAIN
+    for mk in ["qwen35-9b", "gemma4-12b", "llama31-8b", "gemma3-12b"]:
+        for mode in ["smoke", "full"]:
+            slug = f"sol-w2-{mk}" + ("-smoke" if mode == "smoke" else "")
+            write_kernel(slug, slug.replace("-", " "),
+                         KILL_TEMPLATE.format(mode=mode, jobs=week2_jobs(mk), selection=sel2, worker_src=ws0),
+                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}", f"{USER}/sol-dakshina-prep"],
+                         dataset_sources=[WHEEL_DATASET])
+
     sel = json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))
     ws = worker_source()
     kill_models = ["llama31-8b", "gemma3-12b"]

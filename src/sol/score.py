@@ -21,11 +21,21 @@ GGML_TYPE = {"f16": 1, "q8_0": 8, "q4_0": 2}
 TOPK = 32
 
 
+def kv_types(kv):
+    """'f16' | 'q8_0' | 'q4_0' (K and V) | 'k_q4_0' (K only) | 'v_q4_0' (V only)."""
+    if kv.startswith("k_"):
+        return GGML_TYPE[kv[2:]], GGML_TYPE["f16"]
+    if kv.startswith("v_"):
+        return GGML_TYPE["f16"], GGML_TYPE[kv[2:]]
+    return GGML_TYPE[kv], GGML_TYPE[kv]
+
+
 def open_model(path, kv="f16", n_ctx=3072, n_ubatch=512, threads=2):
     from llama_cpp import Llama
+    tk, tv = kv_types(kv)
     kw = dict(model_path=path, n_gpu_layers=-1, n_ctx=n_ctx, n_batch=n_ctx, n_ubatch=n_ubatch,
               logits_all=True, verbose=False, seed=0, n_threads=threads, n_threads_batch=threads,
-              type_k=GGML_TYPE[kv], type_v=GGML_TYPE[kv])
+              type_k=tk, type_v=tv)
     # Flash attention is on for every config (needed for a quantized V cache),
     # so configs differ only in weights / KV dtype.
     try:
@@ -47,8 +57,18 @@ def letter_ids(llm):
     return ids
 
 
+try:  # torch CPU kernels are multi-threaded and much faster than numpy on (tokens x 262k) logits
+    import torch as _torch
+    _torch.set_num_threads(int(os.environ.get("SOL_TORCH_THREADS", "2")))
+except Exception:  # pragma: no cover
+    _torch = None
+
+
 def _row_stats(rows):
-    """argmax and log-sum-exp per row, float32, with little extra memory."""
+    """argmax and log-sum-exp per row (float32)."""
+    if _torch is not None:
+        t = _torch.from_numpy(rows)
+        return t.argmax(dim=1).numpy(), _torch.logsumexp(t, dim=1).numpy()
     m = rows.shape[0]
     am = rows.argmax(axis=1)
     mx = rows[np.arange(m), am]
@@ -142,7 +162,7 @@ def save_results(outdir, name, recs, per_tok, meta):
         json.dump(meta, f, indent=1)
 
 
-def run_configs(model_key, family, configs, items, outdir, n_ctx, log=print):
+def run_configs(model_key, family, configs, items, outdir, n_ctx, log=print, suffix=""):
     """configs: list of dicts {name, path, kv}; the first one is the reference."""
     ref = None
     for i, c in enumerate(configs):
@@ -155,7 +175,7 @@ def run_configs(model_key, family, configs, items, outdir, n_ctx, log=print):
         if i == 0:
             ref = ref_store
         meta = {"model": model_key, "family": family, "config": c, "n_ctx": n_ctx, **stats}
-        save_results(outdir, f"{model_key}__{c['name']}", recs, per_tok, meta)
+        save_results(outdir, f"{model_key}__{c['name']}{suffix}", recs, per_tok, meta)
         del llm
         gc.collect()
     return True
