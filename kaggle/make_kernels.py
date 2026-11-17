@@ -9,8 +9,8 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-USER = os.environ.get("SOL_KAGGLE_USER", "YOUR_KAGGLE_USER")
-WHEEL_DATASET = f"{USER}/sol-llama-cpp-python-cu13-sm75"   # private; holds the built wheel
+USER = os.environ.get("SOL_KAGGLE_USER", "YOUR_KAGGLE_USER")  # 17 Nov: week-2 GPU runs moved to account 1
+WHEEL_DATASET = f"{USER}/sol-llama-cpp-python-cu13-sm75"   # private; built wheel (+ dakshina_sel.json on acct 1)
 LLAMA_CPP_COMMIT = "c0159f9c1f874da15e94f371d136f5920b4b5335"  # vendored by llama-cpp-python 0.3.19
 
 MODELS = {
@@ -382,7 +382,7 @@ if __name__ == "__main__":
             slug = f"sol-w2-{mk}" + ("-smoke" if mode == "smoke" else "")
             write_kernel(slug, slug.replace("-", " "),
                          KILL_TEMPLATE.format(mode=mode, jobs=week2_jobs(mk), selection=sel2, worker_src=ws0),
-                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}", f"{USER}/sol-dakshina-prep"],
+                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}"],
                          dataset_sources=[WHEEL_DATASET])
 
     sel = json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))
@@ -394,3 +394,13 @@ if __name__ == "__main__":
     write_kernel("sol-kill-full", "sol kill full",
                  KILL_TEMPLATE.format(mode="full", jobs=kill_jobs(kill_models, True), selection=sel, worker_src=ws),
                  gpu=True, kernel_sources=[f"{USER}/sol-quant-{m}" for m in kill_models], dataset_sources=[WHEEL_DATASET])
+
+
+if __name__ == "__main__":
+    # combined week-2 smoke: one session, Qwen3.5 on GPU0 and Gemma-4 on GPU1 (unsharded)
+    j0 = week2_jobs("qwen35-9b", sharded=False)[0]
+    j1 = week2_jobs("gemma4-12b", sharded=False)[0]
+    write_kernel("sol-w2-smoke", "sol w2 smoke",
+                 KILL_TEMPLATE.format(mode="smoke", jobs={0: j0, 1: j1}, selection=sel2, worker_src=ws0),
+                 gpu=True, kernel_sources=[],
+                 dataset_sources=[WHEEL_DATASET])
