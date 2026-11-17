@@ -404,3 +404,67 @@ if __name__ == "__main__":
                  KILL_TEMPLATE.format(mode="smoke", jobs={0: j0, 1: j1}, selection=sel2, worker_src=ws0),
                  gpu=True, kernel_sources=[],
                  dataset_sources=[WHEEL_DATASET])
+
+
+DIAG_TEMPLATE = r'''"""sol-kv-diag (CPU only, free): is Gemma-4's KV-quant fragility a llama.cpp artefact?
+1) For each model, load Q8_0 with a q4_0 KV cache (verbose) and record attention-rotation / KV-cache log lines.
+2) Gemma-4 and Gemma-3: KL of q4_0 and q8_0 KV vs f16 KV, with and without the Hadamard rotation
+   (LLAMA_ATTN_ROT_DISABLE=1), on the CPU backend (independent of the CUDA kernels).
+"""
+import glob, json, os, re, subprocess, sys, time
+WORKER_SRC = {worker_src!r}
+MODELS = {models!r}      # key -> (family, q8 repo, q8 file)
+KEYS = {keys!r}
+VARIANTS = ["eng_Latn", "urd_Arab", "urd_Latn", "hin_Deva", "hin_Latn"]
+T = "/tmp/sol"; W = "/kaggle/working"
+os.makedirs(T + "/code", exist_ok=True); os.makedirs(W + "/diag", exist_ok=True)
+t0 = time.time()
+def sh(c, check=True):
+    print("$", c, flush=True); r = subprocess.run(c, shell=True)
+    if check and r.returncode: raise SystemExit("failed: " + c)
+sh("nproc; free -g; df -h /tmp | tail -1")
+sh("CMAKE_BUILD_PARALLEL_LEVEL=4 CMAKE_ARGS='-DGGML_NATIVE=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF "
+   "-DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_SERVER=OFF' pip install -q llama-cpp-python==0.3.37 > /tmp/build.log 2>&1 || (tail -30 /tmp/build.log; false)")
+print(f"built {{time.time()-t0:.0f}}s", flush=True)
+open(T + "/code/worker.py", "w", encoding="utf-8").write(WORKER_SRC)
+sys.path.insert(0, T + "/code")
+import worker as Wk
+bele = Wk.load_belebele(T + "/data"); flores = Wk.load_flores200(T + "/data")
+from huggingface_hub import hf_hub_download
+summary = {{}}
+for mk, (fam, repo, fn) in MODELS.items():
+    path = hf_hub_download(repo, fn, local_dir=T + "/models")
+    probe = ("from llama_cpp import Llama; Llama(model_path=%r, n_gpu_layers=0, n_ctx=512, type_k=2, type_v=2, "
+             "flash_attn=True, verbose=True)" % path)
+    r = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True)
+    lines = [l for l in (r.stdout + r.stderr).splitlines()
+             if re.search(r"rot|kv_cache|n_embd_head|n_head_kv|swa|head_dim|n_rot", l, re.I)]
+    open(f"{{W}}/diag/{{mk}}_kvlog.txt", "w").write("\n".join(lines))
+    print(f"== {{mk}} KV log:\n" + "\n".join(lines[:40]), flush=True)
+    summary[mk] = {{"rot_lines": [l for l in lines if "rot" in l.lower()][:12]}}
+    if mk in ("gemma4-12b", "gemma3-12b"):
+        items = [it for it in Wk.build_items(bele, flores, {{"belebele_keys": KEYS, "flores_idx": []}}, fam)
+                 if it["variant"] in VARIANTS]
+        base = dict(path=path, n_gpu_layers=0, threads=4)
+        cfgs = [dict(base, name="f16", kv="f16"),
+                dict(base, name="q4_0-rot", kv="q4_0"), dict(base, name="q4_0-norot", kv="q4_0", env={{"LLAMA_ATTN_ROT_DISABLE": "1"}}),
+                dict(base, name="q8_0-rot", kv="q8_0"), dict(base, name="q8_0-norot", kv="q8_0", env={{"LLAMA_ATTN_ROT_DISABLE": "1"}})]
+        Wk.run_configs(mk, fam, cfgs, items, W + "/diag/cpu", 1024, log=lambda *a: print(*a, flush=True))
+        res = {{}}
+        for c in cfgs[1:]:
+            rs = [json.loads(l) for l in open(f"{{W}}/diag/cpu/{{mk}}__{{c['name']}}.jsonl", encoding="utf-8")]
+            res[c["name"]] = {{v: round(sum(r["kl_mean"] for r in rs if r["variant"] == v) / max(1, sum(r["variant"] == v for r in rs)), 4)
+                             for v in VARIANTS}}
+        summary[mk]["cpu_kl_mean"] = res
+        print(mk, json.dumps(res), flush=True)
+    os.remove(path)
+json.dump(summary, open(W + "/diag/summary.json", "w"), indent=1)
+print(f"done {{time.time()-t0:.0f}}s")
+'''
+
+
+if __name__ == "__main__":
+    _diag_models = {m: (MODELS[m][0], MODELS[m][3], MODELS[m][4]) for m in ["gemma4-12b", "gemma3-12b", "qwen35-9b", "llama31-8b"]}
+    _kill = json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))["belebele_keys"][:5]
+    _ws = read_src("data.py") + "\n\n" + read_src("score.py") + "\nimport glob\n"
+    write_kernel("sol-kv-diag", "sol kv diag", DIAG_TEMPLATE.format(worker_src=_ws, models=_diag_models, keys=_kill), gpu=False)

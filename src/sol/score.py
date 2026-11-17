@@ -30,10 +30,10 @@ def kv_types(kv):
     return GGML_TYPE[kv], GGML_TYPE[kv]
 
 
-def open_model(path, kv="f16", n_ctx=3072, n_ubatch=512, threads=2):
+def open_model(path, kv="f16", n_ctx=3072, n_ubatch=512, threads=2, n_gpu_layers=-1):
     from llama_cpp import Llama
     tk, tv = kv_types(kv)
-    kw = dict(model_path=path, n_gpu_layers=-1, n_ctx=n_ctx, n_batch=n_ctx, n_ubatch=n_ubatch,
+    kw = dict(model_path=path, n_gpu_layers=n_gpu_layers, n_ctx=n_ctx, n_batch=n_ctx, n_ubatch=n_ubatch,
               logits_all=True, verbose=False, seed=0, n_threads=threads, n_threads_batch=threads,
               type_k=tk, type_v=tv)
     # Flash attention is on for every config (needed for a quantized V cache),
@@ -167,7 +167,15 @@ def run_configs(model_key, family, configs, items, outdir, n_ctx, log=print, suf
     ref = None
     for i, c in enumerate(configs):
         t = time.time()
-        llm = open_model(c["path"], kv=c["kv"], n_ctx=n_ctx)
+        saved_env = {k: os.environ.get(k) for k in c.get("env", {})}
+        os.environ.update(c.get("env", {}))  # e.g. LLAMA_ATTN_ROT_DISABLE=1 (read when the KV cache is created)
+        llm = open_model(c["path"], kv=c["kv"], n_ctx=n_ctx, n_gpu_layers=c.get("n_gpu_layers", -1),
+                         threads=c.get("threads", 2))
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
         lids = letter_ids(llm)
         log(f"[{model_key}/{c['name']}] loaded in {time.time()-t:.0f}s; letter ids {lids}")
         recs, per_tok, ref_store, stats = score_items(llm, items, lids, ref=ref, keep_ref=(i == 0),
