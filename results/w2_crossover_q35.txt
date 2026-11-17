@@ -1,0 +1,33 @@
+<string>:3: DtypeWarning: Columns (2: key) have mixed types. Specify dtype option on import or set low_memory=False.
+|                     |   ('kl_ratio', 'gemma3-12b') |   ('kl_ratio', 'llama31-8b') |   ('kl_ratio', 'qwen35-9b') |   ('tok_ratio', 'gemma3-12b') |   ('tok_ratio', 'llama31-8b') |   ('tok_ratio', 'qwen35-9b') |
+|:--------------------|-----------------------------:|-----------------------------:|----------------------------:|------------------------------:|------------------------------:|-----------------------------:|
+| ('belebele', 'arb') |                         0.4  |                         0.53 |                        0.4  |                          0.63 |                          0.67 |                         0.56 |
+| ('belebele', 'ben') |                         0.51 |                         1.67 |                        0.95 |                          0.68 |                          2.97 |                         1.24 |
+| ('belebele', 'hin') |                         0.44 |                         0.79 |                        0.72 |                          0.79 |                          1.31 |                         1.09 |
+| ('belebele', 'npi') |                         0.63 |                         1.5  |                        1.01 |                          0.89 |                          1.36 |                         1.22 |
+| ('belebele', 'sin') |                         1.94 |                         7.21 |                        3.27 |                          1.14 |                          3.89 |                         1.75 |
+| ('belebele', 'urd') |                         0.61 |                         0.86 |                        0.86 |                          0.8  |                          1.44 |                         0.97 |
+| ('belebele', 'zho') |                         0.87 |                         0.88 |                        0.85 |                          0.96 |                          0.96 |                         0.92 |
+| ('dakshina', 'bn')  |                       nan    |                       nan    |                        0.89 |                        nan    |                        nan    |                         1.29 |
+| ('dakshina', 'hi')  |                       nan    |                       nan    |                        0.85 |                        nan    |                        nan    |                         1.15 |
+| ('dakshina', 'pa')  |                       nan    |                       nan    |                        1.45 |                        nan    |                        nan    |                         1.99 |
+| ('dakshina', 'sd')  |                       nan    |                       nan    |                        1.06 |                        nan    |                        nan    |                         1.29 |
+| ('dakshina', 'si')  |                       nan    |                       nan    |                        1.68 |                        nan    |                        nan    |                         1.86 |
+| ('dakshina', 'ur')  |                       nan    |                       nan    |                        0.76 |                        nan    |                        nan    |                         1.01 |
+| ('flores', 'ace')   |                         0.58 |                         0.69 |                        0.84 |                          1.24 |                          1.45 |                         1.53 |
+| ('flores', 'arb')   |                         0.43 |                         0.61 |                        0.37 |                          0.64 |                          0.68 |                         0.57 |
+| ('flores', 'bjn')   |                         0.86 |                         0.74 |                        1.14 |                          1.57 |                          1.58 |                         1.85 |
+| ('flores', 'kas')   |                         1.56 |                         2.04 |                        1.05 |                          1.21 |                          1.23 |                         1.05 |
+| ('flores', 'knc')   |                         0.94 |                         1.5  |                        0.74 |                          1.23 |                          1.14 |                         1.11 |
+| ('flores', 'min')   |                         0.72 |                         0.72 |                        1.05 |                          1.53 |                          1.67 |                         1.8  |
+| ('flores', 'taq')   |                         1.69 |                         5.29 |                        2.36 |                          2.74 |                          4.62 |                         4.71 |
+gemma3-12b  Q2_K         sign agreement 6/6  corr(log tok, log KL ratio)=0.88
+gemma3-12b  Q3_K_M       sign agreement 6/6  corr(log tok, log KL ratio)=0.90
+gemma3-12b  Q8_0-kvq4_0  sign agreement 6/6  corr(log tok, log KL ratio)=0.92
+llama31-8b  Q2_K         sign agreement 5/6  corr(log tok, log KL ratio)=0.88
+llama31-8b  Q3_K_M       sign agreement 4/6  corr(log tok, log KL ratio)=0.88
+llama31-8b  Q8_0-kvq4_0  sign agreement 4/6  corr(log tok, log KL ratio)=0.93
+qwen35-9b   Q2_K         sign agreement 11/12  corr(log tok, log KL ratio)=0.79
+qwen35-9b   Q3_K_M       sign agreement 7/12  corr(log tok, log KL ratio)=0.87
+qwen35-9b   Q8_0-kvq4_0  sign agreement 5/12  corr(log tok, log KL ratio)=0.81
+pooled Q3_K_M corr: 0.88 n= 24
