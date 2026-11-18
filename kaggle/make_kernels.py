@@ -383,7 +383,7 @@ if __name__ == "__main__":
             slug = f"sol-w2-{mk}" + ("-smoke" if mode == "smoke" else "")
             write_kernel(slug, slug.replace("-", " "),
                          KILL_TEMPLATE.format(mode=mode, jobs=week2_jobs(mk), selection=sel2, worker_src=ws0),
-                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}"],
+                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}"] + ([f"{USER}/sol-dakshina-prep"] if os.environ.get("SOL_USE_DAKSHINA_KERNEL") == "1" else []),
                          dataset_sources=[WHEEL_DATASET])
 
     sel = json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))
