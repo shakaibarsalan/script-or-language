@@ -1,0 +1,35 @@
+Q4_K_M       n=24 pearson r=+0.42 (p=0.039) spearman=+0.17 (p=0.426) slope=+1.20 per 1.0 acc gap, intercept=-0.51
+Q3_K_M       n=24 pearson r=+0.44 (p=0.032) spearman=+0.29 (p=0.175) slope=+1.19 per 1.0 acc gap, intercept=-0.45
+Q2_K         n=24 pearson r=+0.65 (p=0.001) spearman=+0.49 (p=0.015) slope=+1.97 per 1.0 acc gap, intercept=-0.40
+Q8_0-kvq4_0  n=24 pearson r=+0.32 (p=0.131) spearman=+0.17 (p=0.421) slope=+0.87 per 1.0 acc gap, intercept=-0.43
+     model lang  comp_gap  resid
+gemma4-12b  hin      0.03  -0.26
+gemma3-12b  hin      0.04  -0.59
+ qwen35-9b  hin      0.06  -0.42
+gemma4-12b  ben      0.10  -0.33
+gemma4-12b  urd      0.11   0.14
+gemma4-12b  npi      0.12  -0.04
+llama31-8b  hin      0.17  -0.51
+gemma3-12b  urd      0.18  -0.27
+ qwen35-9b  ben      0.22  -0.27
+gemma4-12b  arb      0.22  -0.17
+llama31-8b  npi      0.23   0.10
+gemma3-12b  ben      0.24  -0.27
+ qwen35-9b  urd      0.24  -0.12
+llama31-8b  urd      0.26  -0.51
+llama31-8b  ben      0.26  -0.58
+gemma3-12b  npi      0.31  -0.35
+gemma4-12b  sin      0.32   0.29
+llama31-8b  sin      0.34   0.62
+ qwen35-9b  npi      0.35  -0.19
+gemma3-12b  arb      0.36  -0.45
+ qwen35-9b  arb      0.41  -0.34
+ qwen35-9b  sin      0.47   0.63
+llama31-8b  arb      0.48  -0.25
+gemma3-12b  sin      0.48   0.53
+Q3_K_M       excl. sin+zho n=20 r=-0.04 p=0.87 mean resid=-0.28 (95% t-CI -0.37..-0.19)
+             sin resid per model: gemma3-12b=+0.53, gemma4-12b=+0.29, llama31-8b=+0.62, qwen35-9b=+0.63
+Q2_K         excl. sin+zho n=20 r=+0.46 p=0.04 mean resid=-0.03 (95% t-CI -0.16..+0.10)
+             sin resid per model: gemma3-12b=+0.79, gemma4-12b=+0.18, llama31-8b=+0.82, qwen35-9b=+0.91
+Q8_0-kvq4_0  excl. sin+zho n=20 r=-0.23 p=0.33 mean resid=-0.35 (95% t-CI -0.43..-0.26)
+             sin resid per model: gemma3-12b=+0.33, gemma4-12b=+0.41, llama31-8b=+0.74, qwen35-9b=+0.39

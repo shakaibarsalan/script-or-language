@@ -1,0 +1,42 @@
+== corr(log token ratio, log KL ratio) per model, Q3_K_M / Q2_K / KVq4 (Belebele+Dakshina, zho excluded)
+  gemma3-12b  Q2_K         n= 6 r=0.88 sign-agree 6/6  mean log(KLratio/tokratio)=-0.07
+  gemma3-12b  Q3_K_M       n= 6 r=0.90 sign-agree 6/6  mean log(KLratio/tokratio)=-0.23
+  gemma3-12b  Q8_0-kvq4_0  n= 6 r=0.92 sign-agree 6/6  mean log(KLratio/tokratio)=-0.36
+  gemma4-12b  Q2_K         n=12 r=0.95 sign-agree 12/12  mean log(KLratio/tokratio)=+0.03
+  gemma4-12b  Q3_K_M       n=12 r=0.92 sign-agree 11/12  mean log(KLratio/tokratio)=+0.04
+  gemma4-12b  Q8_0-kvq4_0  n=12 r=0.95 sign-agree 12/12  mean log(KLratio/tokratio)=-0.08
+  llama31-8b  Q2_K         n= 6 r=0.88 sign-agree 5/6  mean log(KLratio/tokratio)=+0.09
+  llama31-8b  Q3_K_M       n= 6 r=0.88 sign-agree 4/6  mean log(KLratio/tokratio)=-0.19
+  llama31-8b  Q8_0-kvq4_0  n= 6 r=0.93 sign-agree 4/6  mean log(KLratio/tokratio)=-0.23
+  qwen35-9b   Q2_K         n=12 r=0.79 sign-agree 11/12  mean log(KLratio/tokratio)=+0.28
+  qwen35-9b   Q3_K_M       n=12 r=0.87 sign-agree 7/12  mean log(KLratio/tokratio)=-0.19
+  qwen35-9b   Q8_0-kvq4_0  n=12 r=0.81 sign-agree 5/12  mean log(KLratio/tokratio)=-0.30
+pooled Q3_K_M r=0.85 n=36
+
+== Urdu (Belebele) and ur (Dakshina) at Q3_K_M: token ratio -> KL ratio
+     src lang      model  tok_ratio  kl_ratio
+belebele  urd gemma3-12b       0.80      0.61
+belebele  urd gemma4-12b       0.81      0.93
+belebele  urd llama31-8b       1.44      0.86
+belebele  urd  qwen35-9b       0.97      0.86
+dakshina   ur gemma4-12b       0.86      1.06
+dakshina   ur  qwen35-9b       1.01      0.76
+
+== reference (Q8_0) Belebele accuracy
+model     gemma3-12b  gemma4-12b  llama31-8b  qwen35-9b
+variant                                                
+arb_Arab       0.895       0.930       0.795      0.891
+arb_Latn       0.540       0.715       0.320      0.484
+ben_Beng       0.840       0.863       0.655      0.770
+ben_Latn       0.600       0.758       0.400      0.547
+eng_Latn       0.950       0.963       0.925      0.953
+hin_Deva       0.820       0.855       0.700      0.799
+hin_Latn       0.775       0.826       0.530      0.736
+npi_Deva       0.805       0.855       0.595      0.818
+npi_Latn       0.500       0.736       0.365      0.471
+sin_Latn       0.345       0.531       0.320      0.350
+sin_Sinh       0.820       0.852       0.655      0.816
+urd_Arab       0.835       0.852       0.725      0.842
+urd_Latn       0.655       0.744       0.460      0.605
+zho_Hans       0.885       0.932       0.855      0.926
+zho_Hant       0.915       0.939       0.835      0.920
