@@ -349,6 +349,7 @@ for t in ["Q4_K_M", "Q2_K"]:
         out = f"/tmp/{{tag}}-{{t}}.gguf"
         sh(f"/tmp/b-{{tag}}/bin/llama-quantize {{src}} {{out}} {{t}} 4 > /tmp/{{tag}}-{{t}}.log 2>&1")
         # hash tensor data only (skip the header/metadata, which carries version strings)
+        subprocess.run("pip install -q /tmp/l-new/gguf-py", shell=True)
         import gguf
         r = gguf.GGUFReader(out)
         h = hashlib.sha256()
