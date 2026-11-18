@@ -1,0 +1,6 @@
+('new', 'Q2_K'): size=3179136128 tensors_sha256=96183206a85cbd846e925337cacc4ab6ecbdba753d0cc72798be3fe42e1558f6
+('new', 'Q4_K_M'): size=4920738944 tensors_sha256=b650a637aebb0719efcac5fe477af2b06a48c76b55321953ce2e3df20fad583e
+('old', 'Q2_K'): size=3179136128 tensors_sha256=96183206a85cbd846e925337cacc4ab6ecbdba753d0cc72798be3fe42e1558f6
+('old', 'Q4_K_M'): size=4920738944 tensors_sha256=b650a637aebb0719efcac5fe477af2b06a48c76b55321953ce2e3df20fad583e
+Q4_K_M identical tensors old vs new: True
+Q2_K identical tensors old vs new: True
