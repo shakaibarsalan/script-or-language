@@ -105,10 +105,12 @@ for m in MODELS:
     for r in z[(z.src == "belebele") & z.lang.isin(["urd", "sin"])].itertuples():
         ax.annotate(r.lang, (np.log2(r.tok_ratio), np.log2(r.kl_ratio)), fontsize=6, xytext=(3, 2), textcoords="offset points")
 lim = [-1.2, 3.2]
-ax.plot(lim, lim, color="grey", lw=0.8, ls="--")
+ax.plot(lim, lim, color="grey", lw=0.8, ls="--", label="slope 1 (H-fert)")
+bfit, afit = np.polyfit(np.log2(y.tok_ratio), np.log2(y.kl_ratio), 1)
+xx = np.array(lim); ax.plot(xx, afit + bfit * xx, color="black", lw=0.9, label=f"OLS fit (slope {bfit:.2f})")
 ax.axhline(0, color="lightgrey", lw=0.6); ax.axvline(0, color="lightgrey", lw=0.6)
 ax.set_xlabel("log$_2$ token ratio (native / romanized)"); ax.set_ylabel("log$_2$ KL ratio (native / romanized)")
-ax.set_title(f"Q3_K_M (pooled r = {N['crossover']['Q3_K_M']['pooled_r']:.2f})", fontsize=9)
+ax.set_title("Q3_K_M, Belebele (filled) + Dakshina (open)", fontsize=9)
 ax.legend(fontsize=6.5, loc="upper left", frameon=False)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "crossover_q3km.pdf")); plt.close(fig)
 
@@ -122,7 +124,15 @@ for i, c in enumerate(CFG):
     tt = stats.ttest_1samp(z.resid, 0.0)
     N["residual"][c] = {"mean": round(float(m_), 2), "lo": round(float(m_ - 1.96 * se), 2), "hi": round(float(m_ + 1.96 * se), 2),
                         "factor_romanized": round(float(np.exp(-m_)), 2), "n": int(len(z)), "p": float(f"{tt.pvalue:.2g}")}
-    ax.errorbar(i, m_, yerr=1.96 * se, fmt="o", color="black", capsize=3)
+    RN = json.load(open(os.path.join(ROOT, "results", "review_numbers.json")))
+    SM = json.load(open(os.path.join(ROOT, "results", "surprisal_matched_ci.json")))
+    rr = RN["rho"][f"{c}|excl. Sinhala"]
+    ax.errorbar(i - 0.12, rr["mean"], yerr=[[rr["mean"] - rr["lo"]], [rr["hi"] - rr["mean"]]], fmt="o", color="black",
+                capsize=3, label="raw (excl. Sinhala)" if i == 0 else None)
+    if f"{c}|excl. Sinhala" in SM:
+        sm = SM[f"{c}|excl. Sinhala"]
+        ax.errorbar(i + 0.04, sm["matched"], yerr=[[sm["matched"] - sm["lo"]], [sm["hi"] - sm["matched"]]], fmt="s",
+                    color="grey", capsize=3, label="surprisal-matched" if i == 0 else None)
     s = x[(x.config == c) & x.lang.isin(["sin", "si"])]
     for r in s.itertuples():
         ax.scatter(i + 0.18, r.resid, marker=MARK[r.model], color=COL[r.model],
@@ -130,8 +140,9 @@ for i, c in enumerate(CFG):
     N["residual"][c]["sinhala"] = {f"{r.model}/{r.src}": round(float(r.resid), 2) for r in s.itertuples()}
 ax.axhline(0, color="grey", lw=0.8, ls="--")
 ax.set_xticks(range(len(CFG))); ax.set_xticklabels([labels[c] for c in CFG], fontsize=8)
-ax.set_ylabel("log(KL ratio / token ratio)")
-ax.set_title("Residual beyond token count (black: mean, 95% CI; colour: Sinhala)", fontsize=7.5)
+ax.set_ylabel(r"$\rho$ = ln(KL ratio / token ratio)")
+ax.legend(fontsize=6, loc="upper left", frameon=False)
+ax.set_title("Residual beyond token count (95% language-cluster CIs; colour: Sinhala)", fontsize=7)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "residual_by_config.pdf")); plt.close(fig)
 
 # competence

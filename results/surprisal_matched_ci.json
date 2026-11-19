@@ -1,0 +1,128 @@
+{
+ "Q4_K_M|excl. Sinhala": {
+  "matched": -0.16,
+  "lo": -0.26,
+  "hi": -0.02,
+  "raw": -0.28,
+  "n": 35
+ },
+ "Q4_K_M|all": {
+  "matched": -0.06,
+  "lo": -0.24,
+  "hi": 0.17,
+  "raw": -0.19,
+  "n": 42
+ },
+ "Q3_K_M|excl. Sinhala": {
+  "matched": -0.12,
+  "lo": -0.22,
+  "hi": 0.03,
+  "raw": -0.2,
+  "n": 35
+ },
+ "Q3_K_M|all": {
+  "matched": -0.01,
+  "lo": -0.19,
+  "hi": 0.23,
+  "raw": -0.11,
+  "n": 42
+ },
+ "Q8_0-kvq4_0|excl. Sinhala": {
+  "matched": -0.16,
+  "lo": -0.25,
+  "hi": -0.04,
+  "raw": -0.28,
+  "n": 35
+ },
+ "Q8_0-kvq4_0|all": {
+  "matched": -0.06,
+  "lo": -0.22,
+  "hi": 0.16,
+  "raw": -0.19,
+  "n": 42
+ },
+ "flores|ace|Q3_K_M": {
+  "raw": -0.46,
+  "matched": -0.45
+ },
+ "flores|ace|Q4_K_M": {
+  "raw": -0.45,
+  "matched": -0.45
+ },
+ "flores|ace|Q8_0-kvq4_0": {
+  "raw": -0.35,
+  "matched": -0.35
+ },
+ "flores|arb|Q3_K_M": {
+  "raw": -0.21,
+  "matched": -0.13
+ },
+ "flores|arb|Q4_K_M": {
+  "raw": -0.35,
+  "matched": -0.25
+ },
+ "flores|arb|Q8_0-kvq4_0": {
+  "raw": -0.4,
+  "matched": -0.3
+ },
+ "flores|bjn|Q3_K_M": {
+  "raw": -0.4,
+  "matched": -0.4
+ },
+ "flores|bjn|Q4_K_M": {
+  "raw": -0.35,
+  "matched": -0.36
+ },
+ "flores|bjn|Q8_0-kvq4_0": {
+  "raw": -0.32,
+  "matched": -0.33
+ },
+ "flores|kas|Q3_K_M": {
+  "raw": 0.25,
+  "matched": 0.25
+ },
+ "flores|kas|Q4_K_M": {
+  "raw": 0.24,
+  "matched": 0.25
+ },
+ "flores|kas|Q8_0-kvq4_0": {
+  "raw": 0.26,
+  "matched": 0.26
+ },
+ "flores|knc|Q3_K_M": {
+  "raw": -0.0,
+  "matched": 0.04
+ },
+ "flores|knc|Q4_K_M": {
+  "raw": -0.06,
+  "matched": -0.03
+ },
+ "flores|knc|Q8_0-kvq4_0": {
+  "raw": -0.08,
+  "matched": -0.09
+ },
+ "flores|min|Q3_K_M": {
+  "raw": -0.47,
+  "matched": -0.48
+ },
+ "flores|min|Q4_K_M": {
+  "raw": -0.43,
+  "matched": -0.45
+ },
+ "flores|min|Q8_0-kvq4_0": {
+  "raw": -0.38,
+  "matched": -0.4
+ },
+ "flores|taq|Q3_K_M": {
+  "raw": -0.2,
+  "matched": -0.14
+ },
+ "flores|taq|Q4_K_M": {
+  "raw": -0.32,
+  "matched": -0.22
+ },
+ "flores|taq|Q8_0-kvq4_0": {
+  "raw": -0.31,
+  "matched": -0.27
+ }
+}

@@ -40,7 +40,7 @@ def walk(o):
         add(o)
 
 
-for f in ["paper_numbers.json", "kvdiag_summary.json"]:
+for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json"]:
     walk(json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8")))
 fert = json.load(open(os.path.join(ROOT, "results", "fertility_belebele.json"), encoding="utf-8"))
 for v in fert:
@@ -52,7 +52,7 @@ for a in fert:
         for t in fert[a]:
             if t != "chars" and t in fert[b]:
                 add(fert[a][t] / fert[b][t])
-for f in ["w2_summary.md", "killtest_summary.md", "w2_kv_split.txt", "quant_versioncheck.txt"]:
+for f in ["w2_summary.md", "killtest_summary.md", "w2_kv_split.txt", "quant_versioncheck.txt", "review_analyses.md", "surprisal_matched.md"]:
     p = os.path.join(ROOT, "results", f)
     if os.path.exists(p):
         for x in re.findall(r"-?\d+\.?\d*(?:e-?\d+)?", open(p, encoding="utf-8").read()):
@@ -63,7 +63,7 @@ for p in os.listdir(os.path.join(ROOT, "paper", "tables")):
 
 DESIGN = {"8", "12", "9", "4", "3", "2", "1", "0", "5", "6", "7", "10", "13", "14", "15", "16", "20", "25", "32", "35",
           "40", "42", "55", "64", "122", "200", "300", "488", "900", "2024", "2025", "2026", "3.5", "3.1", "0.3.37",
-          "3000", "3,000", "21394", "4.0", "100", "50"}
+          "3000", "3,000", "21394", "4.0", "100", "50", "512", "43"}
 untraced = []
 for m in re.finditer(r"(?<![\w.\\{])[-+]?\d+(?:\.\d+)?(?:,\d{3})*", body):
     s = m.group(0).lstrip("+")
