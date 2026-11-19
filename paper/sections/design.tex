@@ -1,0 +1,66 @@
+\section{Design}\label{sec:design}
+\subsection{Decomposition}
+For a model, a compression configuration $c$ and a passage $i$ available in a native script $n$ and a second script $r$ (Latin in all main pairs), let $\mathrm{KL}_c(i,s)$ be the divergence $\mathrm{KL}(p_{\text{ref}}\,\|\,p_c)$ of the compressed model from the reference, summed over the tokens of the passage in script $s$.
+Because the content is the same,
+\begin{equation}
+\frac{\mathrm{KL}_c(i,n)}{\mathrm{KL}_c(i,r)} = \underbrace{\frac{T(i,n)}{T(i,r)}}_{\text{token ratio}} \times \underbrace{\frac{\overline{\mathrm{KL}}_c(i,n)}{\overline{\mathrm{KL}}_c(i,r)}}_{\text{per-token ratio}},
+\end{equation}
+where $T$ is the number of tokens and $\overline{\mathrm{KL}}$ the mean KL per token.
+We aggregate each language--model--dataset cell as a ratio of sums over its passages, and define the residual $\rho = \ln(\text{KL ratio}/\text{token ratio})$, the log per-token ratio. The mean of per-passage log ratios gives the same values within $\pm0.03$.
+Because Eq.~1 is an identity, a high correlation between the log KL ratio and the log token ratio is partly built in.
+We therefore test the fertility hypothesis \textbf{H-fert} as a \emph{slope}: if divergence grows in proportion to token count, the log KL ratio regressed on the log token ratio has slope 1 and intercept 0, and $\rho$ is uncorrelated with the token ratio.
+A non-zero intercept, or equivalently a mean $\rho\neq 0$, is a per-token difference between scripts.
+This difference could reflect the script itself (\textbf{H-script}) or how well the reference model predicts each script (\textbf{H-comp}).
+
+\subsection{Data}
+\textbf{Belebele} \citep{bandarkar2024belebele} contains 900 four-way reading-comprehension questions over 488 FLORES passages \citep{nllb2022} in 122 variants, including romanized Urdu, Hindi, Bengali, Nepali and Sinhala and Arabizi.
+Rows are ordered differently in each variant, so we align on the passage link and question number.
+We use the lowest-numbered question of every passage (488 items per variant) and 15 variants: English, the six native/romanized pairs, and Simplified/Traditional Chinese.
+Question and options are in the same variant as the passage.
+\textbf{Dakshina} \citep{roark2020dakshina} contains Wikipedia sentences romanized by annotators.
+We sample 300 test sentences of 8--40 words (seed 0) for each of Urdu, Sindhi, Punjabi (Gurmukhi), Hindi, Bengali and Sinhala.
+\textbf{FLORES-200} \citep{nllb2022} devtest provides seven more two-script pairs, of which we use 200 sentences:
+\begin{itemize}
+\item Acehnese, Banjar, Kanuri and Minangkabau in Arabic and Latin; Latin is the standard orthography for Acehnese, Banjar and Minangkabau;
+\item Kashmiri in Arabic and Devanagari;
+\item Tamasheq in Tifinagh and Latin;
+\item Arabic and romanized Arabic.
+\end{itemize}
+All data are CC-BY-SA-4.0.
+
+\subsection{Models and tokenizers}
+We use Llama-3.1-8B-Instruct \citep{llama3herd}, Qwen3.5-9B \citep{qwen35card}, Gemma-3-12B-it \citep{gemma3report} and Gemma-4-12B-it \citep{gemma4card}, which have three distinct tokenizers (Gemma-3 and Gemma-4 share one).
+Native/romanized token ratios (Table~\ref{tab:fertility}) are as follows; Arabic script needs fewer tokens than Arabizi for every tokenizer:
+\begin{itemize}
+\item Llama-3.1: $1.32$--$3.88$ (Arabic: $0.68$);
+\item Qwen3.5: $0.97$--$1.75$ (Arabic: $0.56$);
+\item Gemma-3/4: $0.64$--$0.89$, except Sinhala ($1.15$).
+\end{itemize}
+Because tokenizer and model change together, the crossover separates script from token count only across models, not within one model; we return to this in the Limitations.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\input{tables/fertility}
+\caption{Tokens per Belebele passage relative to English (native / romanized), 488 passages.}
+\label{tab:fertility}
+\end{table}
+
+\subsection{Compression configurations and scoring}
+All runs use llama.cpp through llama-cpp-python 0.3.37 \citep{llamacpp,llamacpppython} (llama.cpp commit a956a852) on NVIDIA T4 GPUs, with flash attention on in every configuration.
+\begin{itemize}
+\item \textbf{Reference:} \qeight\ weights with an f16 KV cache.
+\item \textbf{Weights:} \qfour, \qthree\ and \qtwo, made with \texttt{llama-quantize} from BF16 GGUF files \emph{without} an importance matrix. For Llama-3.1 and Gemma-3 we used llama.cpp commit c0159f9c, and for the 2026 models commit a956a852. The two commits produce bit-identical tensors for Llama-3.1 at \qfour\ and \qtwo.
+\item \textbf{KV cache:} q8\_0 and q4\_0 for keys and values, with \qeight\ weights; on 200 passages, also K-only and V-only q4\_0. llama.cpp applies a Walsh--Hadamard rotation to keys and values before quantizing the cache, and we verified from the runtime logs that it is active for all four models.
+\end{itemize}
+Each item is scored in one forward pass over a fixed English instruction, the passage, and (for Belebele) the question and options, in the model's chat format with thinking disabled (Appendix~\ref{app:prompt}). We read the logits at every passage position.
+\textbf{KL:} we keep the reference's top-32 tokens per position and compute KL over these tokens plus one bucket for the rest of the vocabulary. This is a lower bound on the full-vocabulary KL.
+\textbf{Answer flips:} the share of Belebele items whose predicted letter (the argmax over the four letter tokens) changes from the reference.
+
+\subsection{Kill test and analysis plan}\label{sec:killtest}
+Before any model was run, our version-controlled project plan fixed a kill test; it was not publicly registered. The test used Llama-3.1 and Gemma-3 on 200 passages and the relative increase in passage bits. The rule: continue if, for at least one model at \qthree\ or \qtwo, at least three of the six pairs show a native-minus-romanized gap whose 95\% bootstrap CI excludes zero and whose size is at least 25\% of the mean damage.
+\begin{itemize}
+\item \textbf{Outcome:} Llama-3.1 met the rule in 5/6 pairs at \qthree\ and 6/6 at \qtwo; Gemma-3 met it in 5/6 at \qtwo.
+\item \textbf{Change of metric after the test:} we switched the primary metric from bits to KL. For Gemma-3, \qfour\ and a q4\_0 KV cache \emph{lowered} passage bits relative to \qeight, by 2.9\% and 2.6\%, even in English. Bits therefore mix divergence with changes in calibration, while KL measures divergence only. The kill-test outcome is the same under KL.
+\item \textbf{Exploratory analyses:} everything in \S\ref{sec:results} beyond the kill test was chosen afterwards and should be read as exploratory: the slope test, the residual analysis, the exclusion of Sinhala and the controls.
+\end{itemize}
+For inference, we treat the 7--8 languages as the units. Confidence intervals come from a language-cluster bootstrap that resamples languages together with all their model, dataset and configuration points (10{,}000 resamples).

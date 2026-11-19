@@ -1,4 +1,4 @@
-"""Trace every number in paper/main.tex to a result file.
+"""Trace every number in the paper versions (ICLR full, ICLR short, arXiv; \\input files expanded) to a result file.
 
 Sources: results/paper_numbers.json, results/w2_summary.md, results/killtest_summary.md, results/kvdiag_summary.json,
 results/w2_kv_split.txt, results/quant_versioncheck.txt, results/fertility_belebele.json (as ratios), paper/tables/*.tex.
@@ -14,9 +14,23 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8")
-tex = open(os.path.join(ROOT, "paper", "main.tex"), encoding="utf-8").read()
-body = "\n".join(l for l in tex.splitlines() if not l.lstrip().startswith("%"))
-body = body[body.find(r"\begin{document}"):]
+PAPER = os.path.join(ROOT, "paper")
+VERSIONS = ["iclr_main.tex", "iclr_short.tex", "arxiv_main.tex"]
+
+
+def flatten(path):
+    """Read a .tex file, drop comment lines, and expand \\input{...} (relative to paper/) recursively."""
+    lines = [l for l in open(path, encoding="utf-8").read().splitlines() if not l.lstrip().startswith("%")]
+    txt = "\n".join(lines)
+    return re.sub(r"\\input\{([^}]+)\}",
+                  lambda m: flatten(os.path.join(PAPER, m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex")),
+                  txt)
+
+
+bodies = {}
+for v in VERSIONS:
+    t = flatten(os.path.join(PAPER, v))
+    bodies[v] = t[t.find(r"\begin{document}"):]
 
 raw = []
 
@@ -64,24 +78,30 @@ for p in os.listdir(os.path.join(ROOT, "paper", "tables")):
 DESIGN = {"8", "12", "9", "4", "3", "2", "1", "0", "5", "6", "7", "10", "13", "14", "15", "16", "20", "25", "32", "35",
           "40", "42", "55", "64", "122", "200", "300", "488", "900", "2024", "2025", "2026", "3.5", "3.1", "0.3.37",
           "3000", "3,000", "21394", "4.0", "100", "50", "512", "43"}
-untraced = []
-for m in re.finditer(r"(?<![\w.\\{])[-+]?\d+(?:\.\d+)?(?:,\d{3})*", body):
-    s = m.group(0).lstrip("+")
-    if s.replace("-", "") in DESIGN:
-        continue
-    try:
-        f = float(s.replace(",", ""))
-    except ValueError:
-        continue
-    d = len(s.split(".")[1]) if "." in s else 0
-    if d == 0 and abs(f) <= 100:
-        hit = any(abs(v - abs(f)) < 1e-9 for v in raw) or any(round(v, 0) == abs(f) and abs(v - round(v)) > 1e-9 for v in raw)
-    else:
-        hit = any(round(v, d) == round(abs(f), d) for v in raw)
-    if hit:
-        continue
-    ctx = body[max(0, m.start() - 50):m.end() + 30].replace("\n", " ")
-    untraced.append((s, ctx))
-print(f"numbers not traced automatically: {len(untraced)}")
-for s, c in untraced:
-    print(f"  {s:>8} | ...{c}...")
+total = 0
+for v, body in bodies.items():
+    untraced = []
+    n_checked = 0
+    for m in re.finditer(r"(?<![\w.\\{])[-+]?\d+(?:\.\d+)?(?:,\d{3})*", body):
+        s = m.group(0).lstrip("+")
+        if s.replace("-", "") in DESIGN:
+            continue
+        try:
+            f = float(s.replace(",", ""))
+        except ValueError:
+            continue
+        n_checked += 1
+        d = len(s.split(".")[1]) if "." in s else 0
+        if d == 0 and abs(f) <= 100:
+            hit = any(abs(x - abs(f)) < 1e-9 for x in raw) or any(round(x, 0) == abs(f) and abs(x - round(x)) > 1e-9 for x in raw)
+        else:
+            hit = any(round(x, d) == round(abs(f), d) for x in raw)
+        if hit:
+            continue
+        ctx = body[max(0, m.start() - 50):m.end() + 30].replace("\n", " ")
+        untraced.append((s, ctx))
+    print(f"{v}: {n_checked} numbers checked, {len(untraced)} untraced")
+    for s, c in untraced:
+        print(f"  {s:>8} | ...{c}...")
+    total += len(untraced)
+print(f"numbers not traced automatically: {total}")

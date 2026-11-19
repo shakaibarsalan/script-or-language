@@ -1,0 +1,25 @@
+\section{Reference accuracy}
+\begin{table}[h]
+\centering\small
+\input{tables/ref_accuracy}
+\caption{Belebele accuracy (\%) of the \qeight\ reference (zero-shot, English instruction). Gemma-3: 200 passages; others: 488.}
+\label{tab:acc}
+\end{table}
+
+\section{Prompt and scoring details}\label{app:prompt}
+\begin{itemize}
+\item \textbf{Instruction}, the same for every variant: ``Read the passage and answer the question. Reply with the letter of the correct option only.''
+\item \textbf{Prompt layout:} the user turn holds the instruction, \texttt{Passage:}, the passage, the question and options A--D. The assistant turn is pre-filled with \texttt{Answer:}.
+\item \textbf{Thinking disabled:} for Qwen3.5 we insert an empty \texttt{<think>} block; for Gemma-4, an empty thought channel.
+\item \textbf{Letter score:} the log-sum-exp of the log-probabilities of the letter token with and without a leading space.
+\item \textbf{FLORES and Dakshina sentences} are scored as plain text after the model's beginning-of-sequence token.
+\item \textbf{Scoring procedure:} items are scored one at a time with the KV cache cleared, \texttt{n\_ubatch}=512. Belebele subsets use seed 0.
+\end{itemize}
+
+\section{Additional results}\label{app:extra}
+\PH{Per-language residual table; FLORES-200 pair table; flips by reference-margin bin for all configurations (results/review\_analyses.md).}
+
+\section{Reproducibility}\label{app:repro}
+Re-running Llama-3.1 on the 3,000 overlapping items in two separate Kaggle sessions reproduced every passage NLL to within $2\times10^{-4}$ nats, with identical predicted answers.
+Compute was about 25 T4 GPU-hours on Kaggle in total.
+\PH{Code and data release link (anonymized for review).}

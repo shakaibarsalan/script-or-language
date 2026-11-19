@@ -1,4 +1,4 @@
-"""Check that every citation in paper/main.tex is in custom.bib and that every bib identifier resolves.
+"""Check that every citation in the paper versions (ICLR full/short, arXiv) is in custom.bib and that every bib identifier resolves.
 
   python -I scripts/check_citations.py
 arXiv ids: queried in one batch on export.arxiv.org (title must match the bib title).
@@ -15,7 +15,19 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8")
 bib = open(os.path.join(ROOT, "paper", "custom.bib"), encoding="utf-8").read()
-tex = open(os.path.join(ROOT, "paper", "main.tex"), encoding="utf-8").read()
+PAPER = os.path.join(ROOT, "paper")
+
+
+def flatten(path):
+    """Read a .tex file, drop comment lines, and expand \\input{...} (relative to paper/) recursively."""
+    lines = [l for l in open(path, encoding="utf-8").read().splitlines() if not l.lstrip().startswith("%")]
+    return re.sub(r"\\input\{([^}]+)\}",
+                  lambda m: flatten(os.path.join(PAPER, m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex")),
+                  "\n".join(lines))
+
+
+# all three versions (ICLR full, ICLR short, arXiv) share custom.bib
+tex = "\n".join(flatten(os.path.join(PAPER, v)) for v in ["iclr_main.tex", "iclr_short.tex", "arxiv_main.tex"])
 
 entries = {}
 for m in re.finditer(r"@(\w+)\{([^,]+),(.*?)\n\}", bib, re.S):
@@ -44,7 +56,17 @@ report = []
 arx = {k: field(b, "eprint") for k, b in entries.items() if field(b, "eprint")}
 if arx:
     url = "https://export.arxiv.org/api/query?id_list=" + ",".join(arx.values()) + "&max_results=50"
-    data = urllib.request.urlopen(url, timeout=90).read()
+    data = None
+    for attempt in range(5):  # the arXiv API rate-limits (HTTP 429/503): wait and retry instead of crashing
+        try:
+            data = urllib.request.urlopen(url, timeout=90).read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == 4:
+                raise
+            wait = 30 * (attempt + 1)
+            print(f"arXiv API busy (HTTP {e.code}); retrying in {wait} s ...")
+            time.sleep(wait)
     ns = {"a": "http://www.w3.org/2005/Atom"}
     got = {}
     for e in ET.fromstring(data).findall("a:entry", ns):

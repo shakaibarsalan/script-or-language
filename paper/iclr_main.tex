@@ -1,0 +1,54 @@
+% Paper A: Script or Language? ICLR 2027 WORKSHOP version (full length, about 8 pages of main text). Anonymous.
+% Official ICLR 2027 style files from github.com/ICLR/Master-Template, folder iclr2027 (commit 46ed6f4c6c, 1 Sep 2026).
+% Do not modify iclr2027_conference.sty. The shared text lives in sections/*.tex (also used by arxiv_main.tex).
+% Build: texify --pdf --quiet iclr_main.tex     Check: python -I ../scripts/check_numbers.py
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\input{sections/macros}
+
+\title{Script or Language? A Digraphic Natural Experiment on\\Weight and KV-Cache Quantization}
+% Hidden while \iclrfinalcopy is off (the style prints "Anonymous authors").
+\author{Anonymous}
+
+%\iclrfinalcopy % camera-ready only, never for submission
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/design}
+\input{sections/results}
+\input{sections/discussion}
+
+\subsection*{Limitations}
+\input{sections/limitations}
+
+% Required by ICLR 2027; does not count toward the page limit.
+\subsection*{AI use statement}
+\input{sections/ai_use}
+
+\subsection*{Ethics statement}
+\input{sections/impact}
+
+\subsection*{Reproducibility statement}
+\input{sections/repro_statement}
+
+\bibliography{custom}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

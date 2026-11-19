@@ -1,0 +1,25 @@
+\section{Discussion}
+\paragraph{Tokens explain most of the passage-level gap.}
+Our results narrow the claim that non-Latin scripts suffer more under quantization.
+At the level of distributional divergence over a passage, much of the difference between scripts is accounted for by token count: a script that needs more tokens for the same content accumulates proportionally more divergence.
+
+\paragraph{But not the per-token or answer-level gap.}
+Two findings show that token count is not the whole story.
+First, per token, Latin-script text diverges more. This is only partly explained by the reference model's uncertainty, and it also appears for standard Latin orthographies.
+Second, at the level of answers, romanized text is clearly more fragile, whatever the tokenizer.
+
+\paragraph{Practical advice for Urdu.}
+For Urdu, Perso-Arabic input diverged less than Roman Urdu in all four models at \qthree\ (KL ratios 0.61--0.93). This holds even for Llama-3.1, whose tokenizer needs $1.44\times$ more tokens for it.
+
+\paragraph{Deployment.}
+A q8\_0 KV cache was close to lossless for three of the four models, while a q4\_0 cache was not. KV-cache quantization should be validated for each model.
+
+\section{Conclusion}
+We held language and content fixed and varied the script.
+\begin{itemize}
+\item Passage-level quantization damage grows in proportion to the number of tokens a script needs.
+\item Latin-script text carries an additional per-token penalty of 20--30\% at 4 and 3 bits and with a 4-bit KV cache, excluding Sinhala. Reference uncertainty explains part of it.
+\item Answers on romanized text flip several times as often.
+\item KV-cache sensitivity varies strongly between models.
+\end{itemize}
+We will release the harness, quantized-model recipes and per-item results.

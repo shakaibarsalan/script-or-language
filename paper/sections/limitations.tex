@@ -1,0 +1,8 @@
+\begin{itemize}
+\item \textbf{Tokenizer is confounded with model.} The fertility crossover compares different models, which also differ in training data, size and architecture. A within-model manipulation of segmentation, for example forcing finer splits of the same text, would separate the two more cleanly.
+\item \textbf{Scope.} We study four instruction-tuned 8--12B models in one runtime family. Independent runtimes are pending \PH{MLX results}, and Gemma-3 covers 200 of the 488 passages with no Dakshina data \PH{extension}.
+\item \textbf{Quantizers.} We use uncalibrated GGUF K-quants. Many distributed GGUF files use an importance matrix, often calibrated on English, and calibrated quantizers (importance-matrix quants, GPTQ, AWQ) may change the per-script picture.
+\item \textbf{Metric.} The reference is \qeight, not BF16, and our KL is a top-32 lower bound. The gap to full-vocabulary KL may differ across scripts and vocabularies. We score fixed text and answer letters (prefill only), not free generation.
+\item \textbf{Data.} Romanized Belebele passages have one romanization each and are translations, and Dakshina romanizations come from annotators; natural romanized writing varies more.
+\item \textbf{Analysis.} Only the kill test was fixed in advance. The other analyses, including the exclusion of Sinhala, are exploratory. Several FLORES-200 pairs are near the models' floor.
+\end{itemize}

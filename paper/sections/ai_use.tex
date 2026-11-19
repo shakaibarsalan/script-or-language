@@ -1,0 +1,26 @@
+% AI use statement. Shared by the ICLR versions (mandatory section, not counted toward the page limit) and the arXiv
+% version (arXiv: report significant use of generative AI in the work; AI may not be an author).
+% Follows the ICLR 2027 AI Policy for Authors (iclr.cc/Conferences/2027/AIPolicyForAuthors, checked 19 Nov 2026):
+% "Required" and "Recommended" disclosure tiers. Every sentence must be TRUE as written.
+% Only AFTER he finishes AUTHOR-CHECKLIST.md, add to the Checks paragraph:
+%   "The authors reviewed the code and the text and checked a sample of the numbers against the result files by hand."
+This work was carried out with extensive use of a generative AI assistant (Anthropic Claude, used through Claude Code).
+
+\textbf{Tasks with required disclosure.}
+The assistant proposed the research question and the hypotheses: the study came from an AI-assisted search for open problems, and the authors selected it from the candidates.
+It also designed the experiments and the analysis plan, including the kill test fixed before any model was run.
+It implemented all methods: data loading and alignment, the quantization and scoring harness, and the statistical analyses.
+It interpreted the results, including the revisions that followed the checks below.
+Generative AI was not used to create synthetic data or to translate text: all evaluation text is human-written or human-romanized (Belebele, Dakshina, FLORES-200).
+Theoretical models, mathematical claims, proofs and qualitative analysis are not applicable to this work.
+
+\textbf{Tasks with recommended disclosure.}
+The assistant searched and summarized the related literature, wrote the figure code, drafted and edited the text, suggested the structure and title, and formatted the references.
+
+\textbf{Checks.}
+A script traces every number in the paper to the result files that are released with the code.
+Every reference was checked against its arXiv or ACL Anthology record.
+A separate AI-assistant instance reviewed the draft critically, and the analysis was revised in response: the slope test, the language-cluster bootstrap, the surprisal matching and the controls were added, and one claim was withdrawn.
+Only the kill test was fixed in advance; all other analyses are labelled as exploratory.
+
+The authors take responsibility for the final content of this work, including text, claims and artifacts produced with the aid of generative AI. No AI system is an author.

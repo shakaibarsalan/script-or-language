@@ -1,0 +1,54 @@
+% Paper A: Script or Language? ICLR 2027 WORKSHOP version, SHORT (4 pages of main text). Anonymous.
+% Not for a "Tiny Papers" track (ICLR 2027: tiny/short tracks must be primarily human-authored): use it only for a
+% workshop's regular track with a 4-page limit, and only if that workshop's own AI policy allows AI-assisted research.
+% Text: sections/short_abstract.tex + sections/short_body.tex; statements and appendix shared with iclr_main.tex.
+% Build: texify --pdf --quiet iclr_short.tex
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\input{sections/macros}
+
+\title{Script or Language? A Digraphic Natural Experiment on\\Weight and KV-Cache Quantization}
+\author{Anonymous}
+
+%\iclrfinalcopy % camera-ready only, never for submission
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/short_abstract}
+\end{abstract}
+
+\input{sections/short_body}
+
+% Required by ICLR 2027; does not count toward the page limit.
+\subsection*{AI use statement}
+\input{sections/ai_use}
+
+\subsection*{Ethics statement}
+\input{sections/impact}
+
+\subsection*{Reproducibility statement}
+\input{sections/repro_statement}
+
+\bibliography{custom}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\section{Tokenizer fertility}
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{3pt}
+\input{tables/fertility}
+\caption{Tokens per Belebele passage relative to English (native / romanized), 488 passages.}
+\label{tab:fertility}
+\end{table}
+\input{sections/appendix}
+
+\end{document}

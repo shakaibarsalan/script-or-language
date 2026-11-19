@@ -1,0 +1,67 @@
+% 4-page version of the shared text. Same numbers as sections/*.tex; check_numbers.py checks this file too.
+\section{Introduction}
+Most people who run a language model on their own hardware run a quantized one: a GGUF file with 2--8-bit weights in llama.cpp \citep{llamacpp}, often with a quantized key--value (KV) cache.
+This compression hurts non-Latin-script, lower-resource languages the most \citep{marchisio2024quantization,marie2025uneven,soualhi2026tax,thomas2026lcd}, but such languages are also split into more tokens \citep{petrov2023unfairness,ahia2023cost} and less well known by the model, so these comparisons cannot say \emph{why}.
+We hold the language and content fixed and vary the script.
+Belebele \citep{bandarkar2024belebele} and Dakshina \citep{roark2020dakshina} provide the \emph{same} human-written content in native and Latin script, and our four models' tokenizers order the two scripts in opposite ways: Llama-3.1 needs $1.3$--$3.9\times$ more tokens for the native script in five of six pairs, while Gemma-3/4 need \emph{fewer} in every pair except Sinhala (Table~\ref{tab:fertility}).
+Serbian digraphia has been used in the same way to probe script invariance of sparse-autoencoder features \citep{karne2026twoscripts}; to our knowledge, this is the first evaluation of KV-cache quantization across languages and scripts.
+
+\paragraph{Related work.}
+\citet{dutta2024accuracy} argued that accuracy hides changes in compressed models and proposed flips and KL divergence, which we adopt.
+Calibrating quantizers on the target language helps at low bit-widths \citep{chimoto2026calibrating,waskito2026multilinguality}; we use no calibration data, so that no script is favoured by construction.
+KV-cache quantization \citep{liu2024kivi,hooper2024kvquant} and rotation-based outlier removal \citep{ashkboos2024quarot} are evaluated almost only in English, and KV-CoRE \citep{chen2026kvcore} measured low-rank compressibility of KV caches across languages but not quantization.
+Models perform worse on romanized than on native-script input at full precision \citep{khullar2025scriptgap,faheem2026umirage}, and internal representations are partly organized by script \citep{verma2026script,saji2025romanlens}.
+
+\section{Design}\label{sec:design}
+For a compression configuration $c$ and a passage $i$ in native script $n$ and Latin script $r$, the summed divergence $\mathrm{KL}_c(i,s)=\mathrm{KL}(p_{\text{ref}}\,\|\,p_c)$ factorizes into a token ratio and a per-token ratio:
+\begin{equation}
+\frac{\mathrm{KL}_c(i,n)}{\mathrm{KL}_c(i,r)} = \frac{T(i,n)}{T(i,r)} \times \frac{\overline{\mathrm{KL}}_c(i,n)}{\overline{\mathrm{KL}}_c(i,r)}.
+\end{equation}
+We define the residual $\rho = \ln(\text{KL ratio}/\text{token ratio})$ per language--model--dataset cell.
+If divergence grows in proportion to token count (\textbf{H-fert}), the log KL ratio regressed on the log token ratio has slope 1; a mean $\rho\neq0$ is a per-token difference between scripts.
+
+\textbf{Data.} Belebele: the lowest-numbered question of each of the 488 passages in 15 variants (English, six native/romanized pairs, Simplified/Traditional Chinese). Dakshina: 300 annotator-romanized Wikipedia sentences for each of six languages. FLORES-200 \citep{nllb2022}: 200 sentences for seven more two-script pairs, including Acehnese, Banjar and Minangkabau, where Latin is the standard orthography.
+\textbf{Models.} Llama-3.1-8B-Instruct \citep{llama3herd}, Qwen3.5-9B \citep{qwen35card}, Gemma-3-12B-it \citep{gemma3report} and Gemma-4-12B-it \citep{gemma4card}.
+\textbf{Compression.} The reference is \qeight\ with an f16 KV cache. We test \qfour, \qthree\ and \qtwo\ weights made without an importance matrix, and q8\_0/q4\_0 KV caches (plus K-only and V-only on 200 passages), all in llama.cpp with flash attention.
+\textbf{Metrics.} KL over the reference's top-32 tokens plus a rest bucket (a lower bound), and answer flips of the predicted letter.
+\textbf{Inference.} A kill test was fixed in our project plan before any model was run, and it passed. All other analyses are exploratory. CIs come from a language-cluster bootstrap. \PH{Gemma-3 numbers use 200 of the 488 passages and no Dakshina; the extension is queued for the next GPU-quota week.}
+
+\section{Results}\label{sec:results}
+\paragraph{Passage-level divergence scales with token count.}
+Across the 42 language--model--dataset points, the slope of the log KL ratio on the log token ratio is $1.08$ [$0.73$, $1.40$] at \qfour, $1.09$ [$0.75$, $1.42$] at \qthree, $1.17$ [$0.89$, $1.49$] at \qtwo\ and $1.25$ [$0.96$, $1.51$] with a q4\_0 KV cache (Figure~\ref{fig:crossover}). All CIs include 1, as H-fert predicts: the sign of the gap follows the tokenizer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.52\linewidth]{figures/crossover_q3km.pdf}
+\caption{Native/romanized KL ratio vs.\ token ratio at \qthree\ (log$_2$ axes). Filled: Belebele; open: Dakshina. Dashed: slope 1.}
+\label{fig:crossover}
+\end{figure}
+
+\paragraph{A per-token penalty for Latin-script text.}
+Excluding Sinhala, the mean $\rho$ over 35 points from 7 languages is $-0.28$ [$-0.37$, $-0.11$] at \qfour, $-0.20$ [$-0.31$, $-0.03$] at \qthree\ and $-0.28$ [$-0.37$, $-0.15$] with KV q4\_0: romanized text diverges $1.22$--$1.33\times$ more per token.
+Including Sinhala, whose native script is over-damaged on Belebele but not consistently on Dakshina, the CIs include zero.
+Romanized tokens are less predictable for the reference (mean surprisal 6.72 vs.\ 4.70 nats). Matching tokens on reference surprisal shrinks $\rho$ to $-0.16$, $-0.12$ and $-0.16$, so reference uncertainty explains about 40\% of the penalty.
+The penalty persists where Latin is the standard orthography (Acehnese, Banjar, Minangkabau: $\rho=-0.46$, $-0.40$, $-0.47$ at \qthree), and it is absent for Simplified versus Traditional Chinese ($-0.06$).
+At \qtwo, where all variants are heavily damaged, there is no penalty (Figure~\ref{fig:residual}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.52\linewidth]{figures/residual_by_config.pdf}
+\caption{Per-token residual $\rho$ by configuration. Black: raw mean over 35 points excluding Sinhala; grey: after surprisal matching; 95\% language-cluster CIs. Coloured: Sinhala. $\rho<0$: the Latin-script variant diverges more per token.}
+\label{fig:residual}
+\end{figure}
+
+\paragraph{Answer flips.}
+Among Belebele items the reference answers correctly in both scripts, \qthree\ flips romanized answers more often for every model: 9.0\% vs.\ 22.5\% for Llama-3.1, 5.4\% vs.\ 22.2\% for Qwen3.5, 3.7\% vs.\ 14.3\% for Gemma-3 and 3.7\% vs.\ 15.3\% for Gemma-4. The ratio stays between $2.2\times$ and $5.7\times$ among items with a reference margin of at least 0.5 in both scripts.
+
+\paragraph{KV-cache quantization.}
+A q8\_0 cache is close to lossless for Llama-3.1, Qwen3.5 and Gemma-3 (per-token KL 0.0008--0.0035). At q4\_0 they cost 0.0195, 0.0072 and 0.0742, while Gemma-4 reaches 0.3465, $4.7\times$ Gemma-3, with keys (0.193) and values (0.234) both contributing.
+llama.cpp's cache rotation is active, and Gemma-4 stays more sensitive on the CPU backend. This rules out a CUDA-kernel problem, but not an error in llama.cpp's Gemma-4 implementation. \PH{Independent-runtime check (MLX).}
+
+\section{Conclusion and limitations}
+Passage-level quantization damage grows in proportion to the number of tokens a script needs. On top of this, Latin-script text carries a per-token penalty that reference uncertainty explains only in part, and romanized answers flip several times as often.
+For Urdu, Perso-Arabic input diverged less than Roman Urdu in all four models at \qthree.
+A q8\_0 KV cache was close to lossless for three of the four models, while a q4\_0 cache was not, so KV-cache quantization should be validated for each model.
+
+\paragraph{Limitations.}
+\input{sections/limitations}
