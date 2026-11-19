@@ -1,0 +1,87 @@
+"""Trace every number in paper/main.tex to a result file.
+
+Sources: results/paper_numbers.json, results/w2_summary.md, results/killtest_summary.md, results/kvdiag_summary.json,
+results/w2_kv_split.txt, results/quant_versioncheck.txt, results/fertility_belebele.json (as ratios), paper/tables/*.tex.
+A number counts as traced if it (or its value x100 / /100, sign dropped, rounded to the shown precision) occurs in a
+source. Untraced numbers are printed with context for a manual check; design constants (sizes, counts) are listed in
+DESIGN and only need to match the setup.
+  python -I scripts/check_numbers.py
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.stdout.reconfigure(encoding="utf-8")
+tex = open(os.path.join(ROOT, "paper", "main.tex"), encoding="utf-8").read()
+body = "\n".join(l for l in tex.splitlines() if not l.lstrip().startswith("%"))
+body = body[body.find(r"\begin{document}"):]
+
+raw = []
+
+
+def add(x):
+    try:
+        f = float(x)
+    except (TypeError, ValueError):
+        return
+    raw.extend([f, abs(f), f * 100, abs(f) * 100])
+
+
+def walk(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            walk(k); walk(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o:
+            walk(v)
+    else:
+        add(o)
+
+
+for f in ["paper_numbers.json", "kvdiag_summary.json"]:
+    walk(json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8")))
+fert = json.load(open(os.path.join(ROOT, "results", "fertility_belebele.json"), encoding="utf-8"))
+for v in fert:
+    for t in fert[v]:
+        if t != "chars":
+            add(fert[v][t] / fert["eng_Latn"][t])
+for a in fert:
+    for b in fert:
+        for t in fert[a]:
+            if t != "chars" and t in fert[b]:
+                add(fert[a][t] / fert[b][t])
+for f in ["w2_summary.md", "killtest_summary.md", "w2_kv_split.txt", "quant_versioncheck.txt"]:
+    p = os.path.join(ROOT, "results", f)
+    if os.path.exists(p):
+        for x in re.findall(r"-?\d+\.?\d*(?:e-?\d+)?", open(p, encoding="utf-8").read()):
+            add(x)
+for p in os.listdir(os.path.join(ROOT, "paper", "tables")):
+    for x in re.findall(r"-?\d+\.\d+", open(os.path.join(ROOT, "paper", "tables", p), encoding="utf-8").read()):
+        add(x)
+
+DESIGN = {"8", "12", "9", "4", "3", "2", "1", "0", "5", "6", "7", "10", "13", "14", "15", "16", "20", "25", "32", "35",
+          "40", "42", "55", "64", "122", "200", "300", "488", "900", "2024", "2025", "2026", "3.5", "3.1", "0.3.37",
+          "3000", "3,000", "21394", "4.0", "100", "50"}
+untraced = []
+for m in re.finditer(r"(?<![\w.\\{])[-+]?\d+(?:\.\d+)?(?:,\d{3})*", body):
+    s = m.group(0).lstrip("+")
+    if s.replace("-", "") in DESIGN:
+        continue
+    try:
+        f = float(s.replace(",", ""))
+    except ValueError:
+        continue
+    d = len(s.split(".")[1]) if "." in s else 0
+    if d == 0 and abs(f) <= 100:
+        hit = any(abs(v - abs(f)) < 1e-9 for v in raw) or any(round(v, 0) == abs(f) and abs(v - round(v)) > 1e-9 for v in raw)
+    else:
+        hit = any(round(v, d) == round(abs(f), d) for v in raw)
+    if hit:
+        continue
+    ctx = body[max(0, m.start() - 50):m.end() + 30].replace("\n", " ")
+    untraced.append((s, ctx))
+print(f"numbers not traced automatically: {len(untraced)}")
+for s, c in untraced:
+    print(f"  {s:>8} | ...{c}...")
