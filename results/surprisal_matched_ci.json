@@ -1,45 +1,51 @@
 {
  "Q4_K_M|excl. Sinhala": {
-  "matched": -0.16,
-  "lo": -0.26,
-  "hi": -0.02,
-  "raw": -0.28,
-  "n": 35
+  "matched": -0.13,
+  "lo": -0.24,
+  "hi": 0.05,
+  "raw": -0.24,
+  "n": 40,
+  "share_explained_pct": 46
  },
  "Q4_K_M|all": {
-  "matched": -0.06,
-  "lo": -0.24,
-  "hi": 0.17,
-  "raw": -0.19,
-  "n": 42
+  "matched": -0.03,
+  "lo": -0.21,
+  "hi": 0.21,
+  "raw": -0.15,
+  "n": 48,
+  "share_explained_pct": 83
  },
  "Q3_K_M|excl. Sinhala": {
-  "matched": -0.12,
-  "lo": -0.22,
-  "hi": 0.03,
-  "raw": -0.2,
-  "n": 35
+  "matched": -0.08,
+  "lo": -0.2,
+  "hi": 0.1,
+  "raw": -0.17,
+  "n": 40,
+  "share_explained_pct": 51
  },
  "Q3_K_M|all": {
-  "matched": -0.01,
-  "lo": -0.19,
-  "hi": 0.23,
-  "raw": -0.11,
-  "n": 42
+  "matched": 0.02,
+  "lo": -0.17,
+  "hi": 0.28,
+  "raw": -0.08,
+  "n": 48,
+  "share_explained_pct": 129
  },
  "Q8_0-kvq4_0|excl. Sinhala": {
-  "matched": -0.16,
-  "lo": -0.25,
-  "hi": -0.04,
-  "raw": -0.28,
-  "n": 35
+  "matched": -0.14,
+  "lo": -0.24,
+  "hi": 0.01,
+  "raw": -0.26,
+  "n": 40,
+  "share_explained_pct": 45
  },
  "Q8_0-kvq4_0|all": {
-  "matched": -0.06,
-  "lo": -0.22,
-  "hi": 0.16,
-  "raw": -0.19,
-  "n": 42
+  "matched": -0.04,
+  "lo": -0.21,
+  "hi": 0.2,
+  "raw": -0.16,
+  "n": 48,
+  "share_explained_pct": 77
  },
  "flores|ace|Q3_K_M": {
   "raw": -0.46,

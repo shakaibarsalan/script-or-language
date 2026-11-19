@@ -27,7 +27,7 @@ COL = {"llama31-8b": "#1f77b4", "qwen35-9b": "#2ca02c", "gemma3-12b": "#d62728",
 DIRS = {"llama31-8b": ["results/raw/w2-llama31/results/w2main", "results/raw/w2-llama31/results/w2kv"],
         "qwen35-9b": ["results/raw/w2-qwen35/results/w2main", "results/raw/w2-qwen35/results/w2kv"],
         "gemma4-12b": ["results/raw/w2-gemma4/results/w2main", "results/raw/w2-gemma4/results/w2kv"],
-        "gemma3-12b": ["results/raw/kill/results/full"]}
+        "gemma3-12b": ["results/raw/w2-gemma3/results/w2main", "results/raw/w2-gemma3/results/w2kv"]}
 N = {}
 
 # ---------- load per-item records ----------
@@ -156,6 +156,9 @@ kv = df[(df.src == "belebele") & df.key.isin(kill_keys) & df.config.isin(["Q8_0-
 kv = kv.drop_duplicates(["model", "config", "uid"])
 kvm = kv.groupby(["model", "config"]).kl_mean.mean().unstack()
 N["kv_kl"] = {m: {c: round(float(kvm.loc[m, c]), 4) for c in kvm.columns if pd.notna(kvm.loc[m, c])} for m in kvm.index}
+# Gemma-4 over Gemma-3 (same tokenizer) and over the other two models, per KV config
+N["kv_ratio_gemma4_over"] = {o: {c: round(float(kvm.loc["gemma4-12b", c] / kvm.loc[o, c]), 1) for c in kvm.columns
+                                 if pd.notna(kvm.loc[o, c])} for o in kvm.index if o != "gemma4-12b"}
 fig, ax = plt.subplots(figsize=(4.4, 2.8))
 cfgs = [("Q8_0-kvq8_0", "K+V q8_0"), ("Q8_0-kq4_0", "K q4_0"), ("Q8_0-vq4_0", "V q4_0"), ("Q8_0-kvq4_0", "K+V q4_0")]
 w = 0.19

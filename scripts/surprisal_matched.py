@@ -21,7 +21,7 @@ from sol import data as D  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 DIRS = {"llama31-8b": "results/raw/w2-llama31/results/w2main", "qwen35-9b": "results/raw/w2-qwen35/results/w2main",
-        "gemma4-12b": "results/raw/w2-gemma4/results/w2main", "gemma3-12b": "results/raw/kill/results/full"}
+        "gemma4-12b": "results/raw/w2-gemma4/results/w2main", "gemma3-12b": "results/raw/w2-gemma3/results/w2main"}
 CFG = ["Q4_K_M", "Q3_K_M", "Q8_0-kvq4_0"]
 EDGES = np.array([0, 0.25, 0.5, 1, 2, 4, 8, 1e9])
 PAIRS = {"belebele": {k: v for k, v in D.BELEBELE_PAIRS.items() if k not in ("zho",)}, "dakshina": D.DAKSHINA_LANGS,

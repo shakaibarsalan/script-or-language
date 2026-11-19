@@ -5,11 +5,11 @@ At the level of distributional divergence over a passage, much of the difference
 
 \paragraph{But not the per-token or answer-level gap.}
 Two findings show that token count is not the whole story.
-First, per token, Latin-script text diverges more. This is only partly explained by the reference model's uncertainty, and it also appears for standard Latin orthographies.
+First, per token, Latin-script text diverges more. About half of this is explained by the reference model's uncertainty, and it also appears for standard Latin orthographies, where that explanation does not apply.
 Second, at the level of answers, romanized text is clearly more fragile, whatever the tokenizer.
 
 \paragraph{Practical advice for Urdu.}
-For Urdu, Perso-Arabic input diverged less than Roman Urdu in all four models at \qthree\ (KL ratios 0.61--0.93). This holds even for Llama-3.1, whose tokenizer needs $1.44\times$ more tokens for it.
+For Urdu on Belebele, Perso-Arabic input diverged less than Roman Urdu in all four models at \qthree\ (KL ratios 0.61--0.93). This holds even for Llama-3.1, whose tokenizer needs $1.44\times$ more tokens for it. On Dakshina's Wikipedia sentences it holds for Gemma-3 and Qwen3.5 but not for Llama-3.1 and Gemma-4 (1.10 and 1.06), so the advice rests mainly on the Belebele passages.
 
 \paragraph{Deployment.}
 A q8\_0 KV cache was close to lossless for three of the four models, while a q4\_0 cache was not. KV-cache quantization should be validated for each model.
@@ -18,7 +18,7 @@ A q8\_0 KV cache was close to lossless for three of the four models, while a q4\
 We held language and content fixed and varied the script.
 \begin{itemize}
 \item Passage-level quantization damage grows in proportion to the number of tokens a script needs.
-\item Latin-script text carries an additional per-token penalty of 20--30\% at 4 and 3 bits and with a 4-bit KV cache, excluding Sinhala. Reference uncertainty explains part of it.
+\item Latin-script text carries an additional per-token penalty of about 20--30\% at 4 and 3 bits and with a 4-bit KV cache, excluding Sinhala; it is significant at 4-bit weights and for the KV cache. Reference uncertainty explains about half of it.
 \item Answers on romanized text flip several times as often.
 \item KV-cache sensitivity varies strongly between models.
 \end{itemize}

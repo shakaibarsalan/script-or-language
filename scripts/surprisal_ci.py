@@ -23,7 +23,9 @@ for c in ["Q4_K_M", "Q3_K_M", "Q8_0-kvq4_0"]:
         bs = [np.concatenate([grp[k] for k in rng.choice(cl, len(cl))]).mean() for _ in range(10000)]
         lo, hi = np.quantile(bs, [0.025, 0.975])
         out[f"{c}|{lab}"] = dict(matched=round(x.matched_logratio.mean(), 2), lo=round(lo, 2), hi=round(hi, 2),
-                                 raw=round(x.raw_logratio.mean(), 2), n=len(x))
+                                 raw=round(x.raw_logratio.mean(), 2), n=len(x),
+                                 # share of the raw per-token penalty removed by surprisal matching, in %
+                                 share_explained_pct=round(100 * (1 - x.matched_logratio.mean() / x.raw_logratio.mean())))
         print(f"{c:12s} {lab:13s} raw={x.raw_logratio.mean():+.2f} matched={x.matched_logratio.mean():+.2f} [{lo:+.2f}, {hi:+.2f}] n={len(x)}")
 print("FLORES (first vs second script), mean over models, raw -> matched:")
 for (l, c), r in flo.groupby(["lang", "config"])[["raw_logratio", "matched_logratio"]].mean().round(2).iterrows():

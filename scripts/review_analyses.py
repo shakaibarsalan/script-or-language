@@ -120,7 +120,7 @@ for c in CFG:
 # R5 flips by reference margin
 OUT.append("\n## R5. Answer flips, reference correct in both scripts, by reference answer margin (p_top - p_second over the 4 letters)\n")
 DIRS = {"llama31-8b": "results/raw/w2-llama31/results/w2main", "qwen35-9b": "results/raw/w2-qwen35/results/w2main",
-        "gemma4-12b": "results/raw/w2-gemma4/results/w2main", "gemma3-12b": "results/raw/kill/results/full"}
+        "gemma4-12b": "results/raw/w2-gemma4/results/w2main", "gemma3-12b": "results/raw/w2-gemma3/results/w2main"}
 margin = {}
 for m, d in DIRS.items():
     for f in glob.glob(os.path.join(ROOT, d, f"{m}__Q8_0.jsonl")) + glob.glob(os.path.join(ROOT, d, f"{m}__Q8_0__s*.jsonl")):

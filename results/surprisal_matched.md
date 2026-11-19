@@ -2,12 +2,12 @@
 
 | config      | sample        |   n |   raw |   matched | share_matched_neg   |   mean_surprisal_nat |   mean_surprisal_rom |
 |:------------|:--------------|----:|------:|----------:|:--------------------|---------------------:|---------------------:|
-| Q4_K_M      | excl. Sinhala |  35 | -0.28 |     -0.16 | 27/35               |                 4.7  |                 6.72 |
-| Q4_K_M      | all           |  42 | -0.19 |     -0.06 | 29/42               |                 4.58 |                 6.84 |
-| Q3_K_M      | excl. Sinhala |  35 | -0.2  |     -0.12 | 26/35               |                 4.7  |                 6.72 |
-| Q3_K_M      | all           |  42 | -0.11 |     -0.01 | 27/42               |                 4.58 |                 6.84 |
-| Q8_0-kvq4_0 | excl. Sinhala |  35 | -0.28 |     -0.16 | 26/35               |                 4.7  |                 6.72 |
-| Q8_0-kvq4_0 | all           |  42 | -0.19 |     -0.06 | 27/42               |                 4.58 |                 6.84 |
+| Q4_K_M      | excl. Sinhala |  40 | -0.24 |     -0.13 | 30/40               |                 4.69 |                 6.68 |
+| Q4_K_M      | all           |  48 | -0.15 |     -0.03 | 32/48               |                 4.57 |                 6.79 |
+| Q3_K_M      | excl. Sinhala |  40 | -0.17 |     -0.08 | 28/40               |                 4.69 |                 6.68 |
+| Q3_K_M      | all           |  48 | -0.08 |      0.02 | 29/48               |                 4.57 |                 6.79 |
+| Q8_0-kvq4_0 | excl. Sinhala |  40 | -0.26 |     -0.14 | 29/40               |                 4.69 |                 6.68 |
+| Q8_0-kvq4_0 | all           |  48 | -0.16 |     -0.04 | 30/48               |                 4.57 |                 6.79 |
 
 Per pair at Q3_K_M:
 
@@ -70,12 +70,18 @@ Per pair at Q3_K_M:
 | gemma4-12b | Q3_K_M   | flores   | min    |           0.26 |               0.25 |       10.58 |       10.98 |
 | gemma4-12b | Q3_K_M   | flores   | taq    |           0.25 |               0.27 |       10.94 |       12.06 |
 | gemma4-12b | Q3_K_M   | flores   | arb    |           0.11 |               0.13 |        8.77 |        9.93 |
-| gemma3-12b | Q3_K_M   | belebele | urd    |          -0.27 |              -0.19 |        3.88 |        5.45 |
-| gemma3-12b | Q3_K_M   | belebele | hin    |          -0.59 |              -0.53 |        3.6  |        4.7  |
-| gemma3-12b | Q3_K_M   | belebele | ben    |          -0.27 |              -0.16 |        5.34 |        6.02 |
-| gemma3-12b | Q3_K_M   | belebele | npi    |          -0.35 |              -0.2  |        4.06 |        6.11 |
-| gemma3-12b | Q3_K_M   | belebele | sin    |           0.53 |               0.77 |        3.32 |        6.29 |
-| gemma3-12b | Q3_K_M   | belebele | arb    |          -0.45 |              -0.29 |        3.47 |        4.38 |
+| gemma3-12b | Q3_K_M   | belebele | urd    |          -0.29 |              -0.2  |        3.86 |        5.42 |
+| gemma3-12b | Q3_K_M   | belebele | hin    |          -0.58 |              -0.52 |        3.61 |        4.68 |
+| gemma3-12b | Q3_K_M   | belebele | ben    |          -0.28 |              -0.17 |        5.38 |        6.03 |
+| gemma3-12b | Q3_K_M   | belebele | npi    |          -0.33 |              -0.18 |        4.05 |        6.12 |
+| gemma3-12b | Q3_K_M   | belebele | sin    |           0.56 |               0.79 |        3.32 |        6.29 |
+| gemma3-12b | Q3_K_M   | belebele | arb    |          -0.45 |              -0.3  |        3.5  |        4.36 |
+| gemma3-12b | Q3_K_M   | dakshina | ur     |          -0.11 |              -0.06 |        4.71 |        5.69 |
+| gemma3-12b | Q3_K_M   | dakshina | sd     |           0.86 |               0.95 |        4.6  |        7.35 |
+| gemma3-12b | Q3_K_M   | dakshina | pa     |          -0.19 |               0.01 |        3.09 |        6.82 |
+| gemma3-12b | Q3_K_M   | dakshina | hi     |          -0.32 |              -0.26 |        4.88 |        5.54 |
+| gemma3-12b | Q3_K_M   | dakshina | bn     |          -0.01 |               0.1  |        5.94 |        6.54 |
+| gemma3-12b | Q3_K_M   | dakshina | si     |           0.56 |               0.72 |        3.95 |        6.77 |
 | gemma3-12b | Q3_K_M   | flores   | ace    |          -0.76 |              -0.77 |        5.94 |        6.23 |
 | gemma3-12b | Q3_K_M   | flores   | bjn    |          -0.6  |              -0.64 |        5.8  |        6.12 |
 | gemma3-12b | Q3_K_M   | flores   | kas    |           0.25 |               0.26 |        5.87 |        6.94 |
