@@ -95,6 +95,21 @@
   "OK"
  ],
  [
+  "ahia2023cost",
+  "arXiv:2305.13707",
+  "OK"
+ ],
+ [
+  "dutta2024accuracy",
+  "arXiv:2407.09141",
+  "OK"
+ ],
+ [
+  "petrov2023unfairness",
+  "arXiv:2305.15425",
+  "OK"
+ ],
+ [
   "waskito2026multilinguality",
   "https://doi.org/10.18653/2026.findings-aacl.9",
   200
@@ -152,6 +167,16 @@
  [
   "llamacpp21394",
   "https://github.com/ggml-org/llama.cpp/issues/21394",
+  200
+ ],
+ [
+  "husain2024romansetu",
+  "https://doi.org/10.18653/v1/2024.acl-long.833",
+  200
+ ],
+ [
+  "husain2024romansetu",
+  "https://aclanthology.org/2024.acl-long.833/",
   200
  ]
 ]
