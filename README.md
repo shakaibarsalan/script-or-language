@@ -37,7 +37,7 @@ Exact versions: llama.cpp commits c0159f9c (Llama-3.1, Gemma-3 quants) and a956a
 - Models are used under their own licences: the Llama 3.1 Community License, Apache-2.0 for Qwen3.5 and Gemma-4, and the Gemma Terms for Gemma-3.
 
 ## Licence
-Code: MIT (to be confirmed at release). Results and derived data: CC BY-SA 4.0.
+Code: MIT (see `LICENSE`). Results and derived data: CC BY-SA 4.0, with attribution to Belebele, FLORES-200 and Dakshina (Roark et al., 2020).
 
 ## Citation
 To be added with the arXiv identifier.
