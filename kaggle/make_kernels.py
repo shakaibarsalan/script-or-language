@@ -27,8 +27,11 @@ MODELS = {
                    "ggml-org/gemma-4-12B-it-GGUF", "gemma-4-12B-it-Q8_0.gguf", 1024),
     # 25 Nov extension (acct 1 quota): a new tokenizer family (Mistral Tekken; unsloth ships f16, not BF16)
     # and a smaller model with the Gemma-3 tokenizer.
+    # Q8_0 "local": unsloth's published Q8_0 failed to load in llama-cpp-python 0.3.37 on Kaggle (25 Nov), so the
+    # reference is made by us from the same f16 with the same llama.cpp commit (kernel sol-quant-nemo-12b-q8).
+    # n_ctx 4864: native Sinhala needs up to 4,643 Tekken tokens.
     "nemo-12b": ("mistral", "unsloth/Mistral-Nemo-Instruct-2407-GGUF", "Mistral-Nemo-Instruct-2407.f16.gguf",
-                 "unsloth/Mistral-Nemo-Instruct-2407-GGUF", "Mistral-Nemo-Instruct-2407.Q8_0.gguf", 4096),
+                 "local", "nemo-12b-Q8_0.gguf", 4864),
     "gemma3-4b": ("gemma3", "unsloth/gemma-3-4b-it-GGUF", "gemma-3-4b-it-BF16.gguf",
                   "unsloth/gemma-3-4b-it-GGUF", "gemma-3-4b-it-Q8_0.gguf", 1024),
 }
@@ -335,7 +338,7 @@ def kill_jobs(models, with_quants):
 
 def cfg_list(mk, names):
     _, _, _, q8r, q8f, _ = MODELS[mk]
-    q8 = f"hf:{q8r}::{q8f}"
+    q8 = f"/kaggle/input/**/{mk}-Q8_0.gguf" if q8r == "local" else f"hf:{q8r}::{q8f}"
     table = {"Q8_0": (q8, "f16"), "Q4_K_M": (f"/kaggle/input/**/{mk}-Q4_K_M.gguf", "f16"),
              "Q3_K_M": (f"/kaggle/input/**/{mk}-Q3_K_M.gguf", "f16"), "Q2_K": (f"/kaggle/input/**/{mk}-Q2_K.gguf", "f16"),
              "Q8_0-kvq8_0": (q8, "q8_0"), "Q8_0-kvq4_0": (q8, "q4_0"),
@@ -450,12 +453,17 @@ if __name__ == "__main__":
         write_kernel(f"sol-imat-score-{mk}", f"sol imat score {mk}",
                      KILL_TEMPLATE.format(mode="full", jobs=imat_jobs(mk), selection=sel2, worker_src=ws0),
                      gpu=True, kernel_sources=[f"{USER}/sol-imat-{mk}"], dataset_sources=[WHEEL_DATASET])
+    _f, _r, _fn, _, _, _ = MODELS["nemo-12b"]
+    write_kernel("sol-quant-nemo-12b-q8", "sol quant nemo-12b q8",
+                 QUANT_TEMPLATE.format(model="nemo-12b", repo=_r, file=_fn, types=["Q8_0"], commit=QUANT_COMMIT["nemo-12b"]),
+                 gpu=False)
     for mk in ["qwen35-9b", "gemma4-12b", "llama31-8b", "gemma3-12b", "qwen3-8b", "nemo-12b", "gemma3-4b"]:
         for mode in ["smoke", "full"]:
             slug = f"sol-w2-{mk}" + ("-smoke" if mode == "smoke" else "")
             write_kernel(slug, slug.replace("-", " "),
                          KILL_TEMPLATE.format(mode=mode, jobs=week2_jobs(mk), selection=sel2, worker_src=ws0),
-                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}"] + ([f"{USER}/sol-dakshina-prep"] if os.environ.get("SOL_USE_DAKSHINA_KERNEL") == "1" else []),
+                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}"] + ([f"{USER}/sol-quant-{mk}-q8"] if MODELS[mk][3] == "local" else [])
+                         + ([f"{USER}/sol-dakshina-prep"] if os.environ.get("SOL_USE_DAKSHINA_KERNEL") == "1" else []),
                          dataset_sources=[WHEEL_DATASET])
 
     sel = json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))
