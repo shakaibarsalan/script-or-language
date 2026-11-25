@@ -178,5 +178,10 @@
   "husain2024romansetu",
   "https://aclanthology.org/2024.acl-long.833/",
   200
+ ],
+ [
+  "mlxlm",
+  "https://github.com/ml-explore/mlx-lm",
+  200
  ]
 ]
