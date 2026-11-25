@@ -17,9 +17,31 @@
 \end{itemize}
 
 \section{Additional results}\label{app:extra}
-\PH{Per-language residual table; FLORES-200 pair table; flips by reference-margin bin for all configurations (results/review\_analyses.md).}
+Table~\ref{tab:rholang} gives the per-token residual for every language and dataset, Table~\ref{tab:floresapp} for the FLORES-200 pairs, and Table~\ref{tab:flips} the answer flips by reference margin.
+In both residual tables, $\rho=\ln(\mathrm{KL}_1/\mathrm{KL}_2)-\ln(n_1/n_2)$ for the first script listed (native) against the second (romanized or other), with sums over the passages of each language, model and dataset; $\rho<0$ means that the second script diverges more per token.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{tables/rho_by_language}
+\caption{Per-token residual $\rho$ by language and dataset (native vs.\ romanized). Left: \qthree\ for each model; right: mean over the four models for each configuration.}
+\label{tab:rholang}
+\end{table}
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{tables/flores_pairs}
+\caption{Per-token residual $\rho$ for the FLORES-200 pairs (first vs.\ second script). $^\ast$Latin is the standard orthography.}
+\label{tab:floresapp}
+\end{table}
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\input{tables/flips_margin}
+\caption{Answer flips (\%) on Belebele items that the \qeight\ reference answers correctly in both scripts, by the reference margin (probability of the top letter minus the second, over the four letters). Cells with fewer than 10 items are omitted (--).}
+\label{tab:flips}
+\end{table}
 
 \section{Reproducibility}\label{app:repro}
 Re-running Llama-3.1 on the 3,000 overlapping items in two separate Kaggle sessions reproduced every passage NLL to within $2\times10^{-4}$ nats, with identical predicted answers.
-Compute was about 25 T4 GPU-hours on Kaggle in total.
-\PH{Code and data release link (anonymized for review).}
+Compute was about 31 hours of Kaggle sessions with two T4 GPUs, plus 34 minutes on an Apple M1 Pro laptop for the MLX check.
+\appreleaselink

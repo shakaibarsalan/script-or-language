@@ -1,0 +1,13 @@
+{
+ "note": "Kaggle T4x2 session hours per Paper A run, from STATUS.md and ../COMPUTE.md (Kaggle counts quota per session, not per GPU). CPU-only kernels (quantization, KV rotation diagnostic, version check) used no GPU quota.",
+ "kaggle_t4x2_session_hours": {
+  "smoke_and_wheel_build": 1.3,
+  "kill_test_llama31_gemma3_200_passages": 4.7,
+  "week2_qwen35_9b": 6.3,
+  "week2_gemma4_12b": 7.3,
+  "week2_llama31_extension": 5.0,
+  "week2_gemma3_full": 6.5
+ },
+ "kaggle_t4x2_session_hours_total": 31.1,
+ "mlx_check_apple_m1_pro_minutes": 34
+}
