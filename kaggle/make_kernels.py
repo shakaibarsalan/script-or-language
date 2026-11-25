@@ -27,8 +27,8 @@ MODELS = {
                    "ggml-org/gemma-4-12B-it-GGUF", "gemma-4-12B-it-Q8_0.gguf", 1024),
     # 25 Nov extension (acct 1 quota): a new tokenizer family (Mistral Tekken; unsloth ships f16, not BF16)
     # and a smaller model with the Gemma-3 tokenizer.
-    # Q8_0 "local": unsloth's published Q8_0 failed to load in llama-cpp-python 0.3.37 on Kaggle (25 Nov), so the
-    # reference is made by us from the same f16 with the same llama.cpp commit (kernel sol-quant-nemo-12b-q8).
+    # Q8_0 "local" and all K-quants come from our own conversion of the HF safetensors (kernels sol-quant2-nemo-12b-q8
+    # and -kq, 26 Nov): unsloth's July-2024 f16 GGUF lacks the head-dim metadata, so quants made from it do not load.
     # n_ctx 4864: native Sinhala needs up to 4,643 Tekken tokens.
     "nemo-12b": ("mistral", "unsloth/Mistral-Nemo-Instruct-2407-GGUF", "Mistral-Nemo-Instruct-2407.f16.gguf",
                  "local", "nemo-12b-Q8_0.gguf", 4864),
@@ -145,6 +145,52 @@ def imat_jobs(mk):
     runs = [{"tag": "w2imat", "belebele": "belebele_keys", "flores": False, "dakshina": True,
              "configs": cfg_list(mk, ["Q8_0", "Q4_K_M-imat", "Q3_K_M-imat"])}]
     return {g: {"model": mk, "family": fam, "n_ctx": n_ctx, "shard": [g, 2], "runs": runs} for g in range(2)}
+
+
+CONVERT_TEMPLATE = r'''"""sol-quant2: convert HF safetensors to GGUF with the llama.cpp converter at COMMIT, then quantize (CPU only).
+Needed for Mistral-Nemo: the July-2024 f16 GGUF lacks its head-dim metadata (head_dim 128 != 5120/32), so current
+llama.cpp rejects quants made from it ("attn_q.weight has wrong shape"). Each output is load-tested with llama-simple.
+Mode {mode!r}: "q8" writes the Q8_0 reference straight from the converter; "kq" converts to BF16 in /tmp and writes the
+K-quants with llama-quantize (Kaggle keeps at most 20 GB of output, so the two halves run as separate kernels).
+"""
+import glob, os, shutil, subprocess, time
+MODEL, HF_REPO, COMMIT, MODE, TYPES = {model!r}, {hf_repo!r}, {commit!r}, {mode!r}, {types!r}
+def sh(cmd):
+    print("$", cmd, flush=True)
+    r = subprocess.run(cmd, shell=True)
+    if r.returncode != 0:
+        raise SystemExit(f"failed: {{cmd}}")
+t0 = time.time()
+sh("nproc; free -g; df -h /tmp /kaggle/working")
+sh("git clone --filter=blob:none https://github.com/ggml-org/llama.cpp /tmp/llama.cpp && git -C /tmp/llama.cpp checkout -q " + COMMIT)
+sh("cmake -S /tmp/llama.cpp -B /tmp/build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DGGML_NATIVE=ON")
+sh("cmake --build /tmp/build --target llama-quantize llama-simple -j 4")
+sh("pip install -q /tmp/llama.cpp/gguf-py transformers sentencepiece safetensors protobuf")
+from huggingface_hub import snapshot_download
+src = snapshot_download(HF_REPO, local_dir="/tmp/hf", allow_patterns=["*.safetensors", "*.json", "*.txt", "tokenizer*"])
+print("downloaded", f"{{time.time()-t0:.0f}}s", flush=True)
+def load_test(path):
+    sh(f"/tmp/build/bin/llama-simple -m {{path}} -n 2 'Hello' 2>&1 | grep -v '^llama_model_loader: - kv' | tail -12")
+if MODE == "q8":
+    out = f"/kaggle/working/{{MODEL}}-Q8_0.gguf"
+    sh(f"python /tmp/llama.cpp/convert_hf_to_gguf.py {{src}} --outtype q8_0 --outfile {{out}} 2>&1 | tail -15")
+    shutil.rmtree("/tmp/hf")
+    load_test(out)
+else:
+    bf16 = "/tmp/model-bf16.gguf"
+    sh(f"python /tmp/llama.cpp/convert_hf_to_gguf.py {{src}} --outtype bf16 --outfile {{bf16}} 2>&1 | tail -15")
+    shutil.rmtree("/tmp/hf")
+    for t in TYPES:
+        out = f"/kaggle/working/{{MODEL}}-{{t}}.gguf"
+        sh(f"/tmp/build/bin/llama-quantize {{bf16}} {{out}} {{t}} 4 2>&1 | tail -5")
+        print(t, os.path.getsize(out) / 1e9, "GB", f"{{time.time()-t0:.0f}}s", flush=True)
+    load_test(f"/kaggle/working/{{MODEL}}-{{TYPES[-1]}}.gguf")
+    os.remove(bf16)
+with open(f"/kaggle/working/QUANT_INFO_{{MODE}}.txt", "w") as f:
+    f.write(f"model={{MODEL}} source=HF {{HF_REPO}} (safetensors) converter+llama.cpp={{COMMIT}} mode={{MODE}} types={{TYPES}} imatrix=none\n")
+sh("ls -la /kaggle/working")
+print(f"total {{time.time()-t0:.0f}}s", flush=True)
+'''
 
 
 def read_src(name):
@@ -453,6 +499,10 @@ if __name__ == "__main__":
         write_kernel(f"sol-imat-score-{mk}", f"sol imat score {mk}",
                      KILL_TEMPLATE.format(mode="full", jobs=imat_jobs(mk), selection=sel2, worker_src=ws0),
                      gpu=True, kernel_sources=[f"{USER}/sol-imat-{mk}"], dataset_sources=[WHEEL_DATASET])
+    for _mode, _types in [("q8", ["Q8_0"]), ("kq", ["Q4_K_M", "Q3_K_M", "Q2_K"])]:
+        write_kernel(f"sol-quant2-nemo-12b-{_mode}", f"sol quant2 nemo-12b {_mode}",
+                     CONVERT_TEMPLATE.format(model="nemo-12b", hf_repo="unsloth/Mistral-Nemo-Instruct-2407",
+                                             commit=QUANT_COMMIT["nemo-12b"], mode=_mode, types=_types), gpu=False)
     _f, _r, _fn, _, _, _ = MODELS["nemo-12b"]
     write_kernel("sol-quant-nemo-12b-q8", "sol quant nemo-12b q8",
                  QUANT_TEMPLATE.format(model="nemo-12b", repo=_r, file=_fn, types=["Q8_0"], commit=QUANT_COMMIT["nemo-12b"]),
@@ -462,7 +512,8 @@ if __name__ == "__main__":
             slug = f"sol-w2-{mk}" + ("-smoke" if mode == "smoke" else "")
             write_kernel(slug, slug.replace("-", " "),
                          KILL_TEMPLATE.format(mode=mode, jobs=week2_jobs(mk), selection=sel2, worker_src=ws0),
-                         gpu=True, kernel_sources=[f"{USER}/sol-quant-{mk}"] + ([f"{USER}/sol-quant-{mk}-q8"] if MODELS[mk][3] == "local" else [])
+                         gpu=True, kernel_sources=([f"{USER}/sol-quant2-{mk}-q8", f"{USER}/sol-quant2-{mk}-kq"] if mk == "nemo-12b"
+                                                   else [f"{USER}/sol-quant-{mk}"])
                          + ([f"{USER}/sol-dakshina-prep"] if os.environ.get("SOL_USE_DAKSHINA_KERNEL") == "1" else []),
                          dataset_sources=[WHEEL_DATASET])
 
