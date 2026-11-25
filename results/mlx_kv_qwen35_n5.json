@@ -1,0 +1,413 @@
+{
+ "model": "qwen35-9b-mlx8",
+ "family": "qwen35",
+ "mlx_lm": "0.32.2",
+ "mlx": "0.32.5",
+ "n_passages": 5,
+ "n_items": 25,
+ "sliding_window": null,
+ "max_prompt_tokens": 550,
+ "first_ids": [
+  248045,
+  846,
+  198
+ ],
+ "bos_token_id": null,
+ "quantized_layers": {
+  "kv8_all": [
+   "3:global",
+   "7:global",
+   "11:global",
+   "15:global",
+   "19:global",
+   "23:global",
+   "27:global",
+   "31:global"
+  ],
+  "kv4_all": [
+   "3:global",
+   "7:global",
+   "11:global",
+   "15:global",
+   "19:global",
+   "23:global",
+   "27:global",
+   "31:global"
+  ],
+  "kv4_all_g32": [
+   "3:global",
+   "7:global",
+   "11:global",
+   "15:global",
+   "19:global",
+   "23:global",
+   "27:global",
+   "31:global"
+  ],
+  "kv4_global": [
+   "3:global",
+   "7:global",
+   "11:global",
+   "15:global",
+   "19:global",
+   "23:global",
+   "27:global",
+   "31:global"
+  ],
+  "kv4_sliding": [],
+  "k4_all": [
+   "3:global",
+   "7:global",
+   "11:global",
+   "15:global",
+   "19:global",
+   "23:global",
+   "27:global",
+   "31:global"
+  ],
+  "v4_all": [
+   "3:global",
+   "7:global",
+   "11:global",
+   "15:global",
+   "19:global",
+   "23:global",
+   "27:global",
+   "31:global"
+  ],
+  "kv4_all_sim": [
+   "3:global",
+   "7:global",
+   "11:global",
+   "15:global",
+   "19:global",
+   "23:global",
+   "27:global",
+   "31:global"
+  ]
+ },
+ "modes": {
+  "kv8_all": [
+   "native",
+   "all",
+   8,
+   64,
+   true,
+   true
+  ],
+  "kv4_all": [
+   "native",
+   "all",
+   4,
+   64,
+   true,
+   true
+  ],
+  "kv4_all_g32": [
+   "native",
+   "all",
+   4,
+   32,
+   true,
+   true
+  ],
+  "kv4_global": [
+   "native",
+   "global",
+   4,
+   64,
+   true,
+   true
+  ],
+  "kv4_sliding": [
+   "native",
+   "sliding",
+   4,
+   64,
+   true,
+   true
+  ],
+  "k4_all": [
+   "sim",
+   "all",
+   4,
+   64,
+   true,
+   false
+  ],
+  "v4_all": [
+   "sim",
+   "all",
+   4,
+   64,
+   false,
+   true
+  ],
+  "kv4_all_sim": [
+   "sim",
+   "all",
+   4,
+   64,
+   true,
+   true
+  ]
+ },
+ "summary": {
+  "kv8_all": {
+   "eng_Latn": {
+    "kl_top": 0.00086,
+    "kl_full": 0.00092,
+    "top1": 0.99302
+   },
+   "urd_Arab": {
+    "kl_top": 0.00091,
+    "kl_full": 0.00098,
+    "top1": 0.98282
+   },
+   "urd_Latn": {
+    "kl_top": 0.00091,
+    "kl_full": 0.00109,
+    "top1": 0.9815
+   },
+   "hin_Deva": {
+    "kl_top": 0.00079,
+    "kl_full": 0.00084,
+    "top1": 0.98682
+   },
+   "hin_Latn": {
+    "kl_top": 0.00087,
+    "kl_full": 0.001,
+    "top1": 0.97846
+   },
+   "all": {
+    "kl_top": 0.00087,
+    "kl_full": 0.00097,
+    "top1": 0.98452
+   }
+  },
+  "kv4_all": {
+   "eng_Latn": {
+    "kl_top": 0.00612,
+    "kl_full": 0.00691,
+    "top1": 0.96979
+   },
+   "urd_Arab": {
+    "kl_top": 0.01038,
+    "kl_full": 0.01131,
+    "top1": 0.96714
+   },
+   "urd_Latn": {
+    "kl_top": 0.01068,
+    "kl_full": 0.01298,
+    "top1": 0.92524
+   },
+   "hin_Deva": {
+    "kl_top": 0.00684,
+    "kl_full": 0.00753,
+    "top1": 0.94877
+   },
+   "hin_Latn": {
+    "kl_top": 0.01055,
+    "kl_full": 0.01224,
+    "top1": 0.95669
+   },
+   "all": {
+    "kl_top": 0.00891,
+    "kl_full": 0.01019,
+    "top1": 0.95352
+   }
+  },
+  "kv4_all_g32": {
+   "eng_Latn": {
+    "kl_top": 0.00476,
+    "kl_full": 0.00528,
+    "top1": 0.97125
+   },
+   "urd_Arab": {
+    "kl_top": 0.00675,
+    "kl_full": 0.00727,
+    "top1": 0.96637
+   },
+   "urd_Latn": {
+    "kl_top": 0.01081,
+    "kl_full": 0.01264,
+    "top1": 0.93235
+   },
+   "hin_Deva": {
+    "kl_top": 0.00927,
+    "kl_full": 0.00973,
+    "top1": 0.96575
+   },
+   "hin_Latn": {
+    "kl_top": 0.00643,
+    "kl_full": 0.0076,
+    "top1": 0.95884
+   },
+   "all": {
+    "kl_top": 0.0076,
+    "kl_full": 0.0085,
+    "top1": 0.95891
+   }
+  },
+  "kv4_global": {
+   "eng_Latn": {
+    "kl_top": 0.00612,
+    "kl_full": 0.00691,
+    "top1": 0.96979
+   },
+   "urd_Arab": {
+    "kl_top": 0.01038,
+    "kl_full": 0.01131,
+    "top1": 0.96714
+   },
+   "urd_Latn": {
+    "kl_top": 0.01068,
+    "kl_full": 0.01298,
+    "top1": 0.92524
+   },
+   "hin_Deva": {
+    "kl_top": 0.00684,
+    "kl_full": 0.00753,
+    "top1": 0.94877
+   },
+   "hin_Latn": {
+    "kl_top": 0.01055,
+    "kl_full": 0.01224,
+    "top1": 0.95669
+   },
+   "all": {
+    "kl_top": 0.00891,
+    "kl_full": 0.01019,
+    "top1": 0.95352
+   }
+  },
+  "kv4_sliding": {
+   "eng_Latn": {
+    "kl_top": 0.0,
+    "kl_full": 0.0,
+    "top1": 1.0
+   },
+   "urd_Arab": {
+    "kl_top": 0.0,
+    "kl_full": 0.0,
+    "top1": 1.0
+   },
+   "urd_Latn": {
+    "kl_top": 0.0,
+    "kl_full": 0.0,
+    "top1": 1.0
+   },
+   "hin_Deva": {
+    "kl_top": 0.0,
+    "kl_full": 0.0,
+    "top1": 1.0
+   },
+   "hin_Latn": {
+    "kl_top": 0.0,
+    "kl_full": 0.0,
+    "top1": 1.0
+   },
+   "all": {
+    "kl_top": 0.0,
+    "kl_full": 0.0,
+    "top1": 1.0
+   }
+  },
+  "k4_all": {
+   "eng_Latn": {
+    "kl_top": 0.00358,
+    "kl_full": 0.00393,
+    "top1": 0.96872
+   },
+   "urd_Arab": {
+    "kl_top": 0.00755,
+    "kl_full": 0.00814,
+    "top1": 0.96677
+   },
+   "urd_Latn": {
+    "kl_top": 0.00682,
+    "kl_full": 0.00795,
+    "top1": 0.93362
+   },
+   "hin_Deva": {
+    "kl_top": 0.0039,
+    "kl_full": 0.00418,
+    "top1": 0.96372
+   },
+   "hin_Latn": {
+    "kl_top": 0.00698,
+    "kl_full": 0.00775,
+    "top1": 0.96779
+   },
+   "all": {
+    "kl_top": 0.00577,
+    "kl_full": 0.00639,
+    "top1": 0.96012
+   }
+  },
+  "v4_all": {
+   "eng_Latn": {
+    "kl_top": 0.00317,
+    "kl_full": 0.00365,
+    "top1": 0.97776
+   },
+   "urd_Arab": {
+    "kl_top": 0.00389,
+    "kl_full": 0.00436,
+    "top1": 0.97998
+   },
+   "urd_Latn": {
+    "kl_top": 0.00546,
+    "kl_full": 0.00692,
+    "top1": 0.95017
+   },
+   "hin_Deva": {
+    "kl_top": 0.00775,
+    "kl_full": 0.00812,
+    "top1": 0.97158
+   },
+   "hin_Latn": {
+    "kl_top": 0.0049,
+    "kl_full": 0.00591,
+    "top1": 0.96954
+   },
+   "all": {
+    "kl_top": 0.00503,
+    "kl_full": 0.00579,
+    "top1": 0.96981
+   }
+  },
+  "kv4_all_sim": {
+   "eng_Latn": {
+    "kl_top": 0.00612,
+    "kl_full": 0.00691,
+    "top1": 0.96979
+   },
+   "urd_Arab": {
+    "kl_top": 0.01038,
+    "kl_full": 0.01131,
+    "top1": 0.96714
+   },
+   "urd_Latn": {
+    "kl_top": 0.01068,
+    "kl_full": 0.01298,
+    "top1": 0.92524
+   },
+   "hin_Deva": {
+    "kl_top": 0.00684,
+    "kl_full": 0.00753,
+    "top1": 0.94877
+   },
+   "hin_Latn": {
+    "kl_top": 0.01055,
+    "kl_full": 0.01224,
+    "top1": 0.95669
+   },
+   "all": {
+    "kl_top": 0.00891,
+    "kl_full": 0.01019,
+    "top1": 0.95352
+   }
+  }
+ }
+}

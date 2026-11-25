@@ -1,6 +1,6 @@
 """Trace every number in the paper versions (ICLR full, ICLR short, arXiv; \\input files expanded) to a result file.
 
-Sources: results/paper_numbers.json, results/w2_summary.md, results/killtest_summary.md, results/kvdiag_summary.json,
+Sources: results/paper_numbers.json, results/mlx_kv_summary.json, results/w2_summary.md, results/killtest_summary.md, results/kvdiag_summary.json,
 results/w2_kv_split.txt, results/quant_versioncheck.txt, results/fertility_belebele.json (as ratios), paper/tables/*.tex.
 A number counts as traced if it (or its value x100 / /100, sign dropped, rounded to the shown precision) occurs in a
 source. Untraced numbers are printed with context for a manual check; design constants (sizes, counts) are listed in
@@ -54,7 +54,7 @@ def walk(o):
         add(o)
 
 
-for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json"]:
+for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json", "mlx_kv_summary.json"]:
     walk(json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8")))
 fert = json.load(open(os.path.join(ROOT, "results", "fertility_belebele.json"), encoding="utf-8"))
 for v in fert:

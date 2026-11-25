@@ -56,7 +56,7 @@ Among Belebele items the reference answers correctly in both scripts, \qthree\ f
 
 \paragraph{KV-cache quantization.}
 A q8\_0 cache is close to lossless for Llama-3.1, Qwen3.5 and Gemma-3 (per-token KL 0.0008--0.0035). At q4\_0 they cost 0.0195, 0.0072 and 0.0742, while Gemma-4 reaches 0.3465, $4.7\times$ Gemma-3, with keys (0.193) and values (0.234) both contributing; against Gemma-3, which shares its tokenizer, the value cache accounts for most of the excess ($15\times$ vs.\ $3.0\times$ for keys).
-llama.cpp's cache rotation is active, and Gemma-4 stays more sensitive on the CPU backend. This rules out a CUDA-kernel problem, but not an error in llama.cpp's Gemma-4 implementation. \PH{Independent-runtime check (MLX).}
+llama.cpp's cache rotation is active, and Gemma-4 stays more sensitive on the CPU backend. An independent runtime, mlx-lm \citep{mlxlm} with its own 4-bit cache, gives the same picture on 25 items: Gemma-4's KL is $6.2\times$ Gemma-3's ($32\times$ with only values quantized, $3.0\times$ with only keys). The fragility is therefore a property of the model, not of llama.cpp.
 
 \section{Conclusion and limitations}
 Passage-level quantization damage grows in proportion to the number of tokens a script needs. On top of this, Latin-script text carries a smaller per-token penalty, about half of which reference uncertainty explains, and romanized answers flip several times as often.

@@ -20,6 +20,6 @@ We held language and content fixed and varied the script.
 \item Passage-level quantization damage grows in proportion to the number of tokens a script needs.
 \item Latin-script text carries an additional per-token penalty of about 20--30\% at 4 and 3 bits and with a 4-bit KV cache, excluding Sinhala; it is significant at 4-bit weights and for the KV cache. Reference uncertainty explains about half of it.
 \item Answers on romanized text flip several times as often.
-\item KV-cache sensitivity varies strongly between models.
+\item KV-cache sensitivity varies strongly between models; Gemma-4's value cache is fragile in two independent runtimes.
 \end{itemize}
 We will release the harness, quantized-model recipes and per-item results.

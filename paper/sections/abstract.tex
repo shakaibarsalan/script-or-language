@@ -7,4 +7,4 @@ Beyond token count, and excluding Sinhala, Latin-script text diverges $1.19$--$1
 Matching tokens on the reference model's surprisal removes about half of this per-token penalty.
 The penalty also appears in FLORES pairs where Latin is the standard orthography, where matching does not reduce it, and it is absent for Simplified versus Traditional Chinese.
 Answer flips on reading comprehension are 2.5--4.2$\times$ as frequent for romanized text at 3 bits, even among items the reference answers confidently in both scripts.
-Finally, KV-cache quantization damages Gemma-4 4.7$\times$ as much as Gemma-3 in llama.cpp; this awaits confirmation in an independent runtime.
+Finally, KV-cache quantization damages Gemma-4 4.7$\times$ as much as Gemma-3 in llama.cpp and 6.2$\times$ in an independent runtime (MLX), mostly through the value cache.

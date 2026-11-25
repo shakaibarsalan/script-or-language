@@ -92,7 +92,11 @@ Figure~\ref{fig:kv} shows the mean per-token KL of KV-cache quantization on 200 
 Earlier llama.cpp versions disabled the cache rotation for Gemma-4 \citep{llamacpp21394}, so we checked our build.
 The rotation is active, and disabling it makes Gemma-4 worse (q4\_0 English per-token KL 0.15 with rotation, 0.44 without, on the CPU backend).
 On the CPU backend Gemma-4 also remains 3--10$\times$ more sensitive than Gemma-3. Because both backends share llama.cpp's model graph, this rules out a CUDA-kernel problem but not an error in llama.cpp's Gemma-4 implementation.
-\PH{Independent-runtime check (mlx-lm quantized KV cache; all layers vs.\ global layers only).}
+We therefore repeated the comparison in an independent runtime, mlx-lm \citep{mlxlm}. It uses 8-bit MLX weights, an unquantized-cache reference and MLX's own 4-bit cache (affine, groups of 64, no rotation), on 5 Belebele passages in English, Urdu and Hindi (25 items).
+Gemma-4's per-token KL is 0.765, against 0.123 for Gemma-3 ($6.2\times$) and 0.009 for Qwen3.5; with an 8-bit cache, Gemma-4 is $12\times$ Gemma-3.
+The value cache again carries the excess: with only values quantized, Gemma-4's KL is $32\times$ Gemma-3's; with only keys, $3.0\times$.
+Quantizing only the 8 global layers, or only the 40 sliding-window layers, gives about $6\times$ in both cases.
+Two independent implementations agree, so we attribute Gemma-4's KV-cache fragility to the model, not to llama.cpp.
 Across scripts, the KV-cache residual matches the weight-quantization one.
 
 \begin{figure}[t]
