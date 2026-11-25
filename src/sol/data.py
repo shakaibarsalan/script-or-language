@@ -75,6 +75,13 @@ CHAT = {
 
 
 CHAT["qwen35"] = CHAT["qwen3"]  # Qwen3.5 uses the same chat format (checked from its chat_template.jinja)
+# Mistral-Nemo-Instruct-2407 (Tekken tokenizer): "<s>[INST]{user}[/INST]{assistant}" with no spaces
+# (checked from its tokenizer_config.json chat_template, 25 Nov 2026).
+CHAT["mistral"] = {
+    "prefix": "<s>[INST]{instr}\n\nPassage:\n",
+    "suffix": "\n\nQuestion: {q}\nA. {a1}\nB. {a2}\nC. {a3}\nD. {a4}[/INST]Answer:",
+    "plain_prefix": "<s>",
+}
 
 # Dakshina (Roy et al. 2021): native-script Wikipedia sentences with HUMAN romanizations.
 DAKSHINA_URL = "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar"

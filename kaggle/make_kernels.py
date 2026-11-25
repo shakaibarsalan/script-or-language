@@ -25,6 +25,12 @@ MODELS = {
                   "unsloth/Qwen3.5-9B-GGUF", "Qwen3.5-9B-Q8_0.gguf", 1536),
     "gemma4-12b": ("gemma4", "ggml-org/gemma-4-12B-it-GGUF", "gemma-4-12B-it-BF16.gguf",
                    "ggml-org/gemma-4-12B-it-GGUF", "gemma-4-12B-it-Q8_0.gguf", 1024),
+    # 25 Nov extension (acct 1 quota): a new tokenizer family (Mistral Tekken; unsloth ships f16, not BF16)
+    # and a smaller model with the Gemma-3 tokenizer.
+    "nemo-12b": ("mistral", "unsloth/Mistral-Nemo-Instruct-2407-GGUF", "Mistral-Nemo-Instruct-2407.f16.gguf",
+                 "unsloth/Mistral-Nemo-Instruct-2407-GGUF", "Mistral-Nemo-Instruct-2407.Q8_0.gguf", 4096),
+    "gemma3-4b": ("gemma3", "unsloth/gemma-3-4b-it-GGUF", "gemma-3-4b-it-BF16.gguf",
+                  "unsloth/gemma-3-4b-it-GGUF", "gemma-3-4b-it-Q8_0.gguf", 1024),
 }
 # llama.cpp commit used by llama-quantize per model. Kill-test models used the 0.3.19 vendor commit;
 # 2026 models need a newer llama.cpp (gemma4/qwen35), so they use the commit vendored by
@@ -32,7 +38,8 @@ MODELS = {
 # produce identical K-quants.
 LLAMA_CPP_COMMIT_NEW = "a956a852c9c8bc1fb07206364838ddef299178c0"
 QUANT_COMMIT = {"llama31-8b": LLAMA_CPP_COMMIT, "gemma3-12b": LLAMA_CPP_COMMIT, "qwen3-8b": LLAMA_CPP_COMMIT,
-                "qwen35-9b": LLAMA_CPP_COMMIT_NEW, "gemma4-12b": LLAMA_CPP_COMMIT_NEW}
+                "qwen35-9b": LLAMA_CPP_COMMIT_NEW, "gemma4-12b": LLAMA_CPP_COMMIT_NEW,
+                "nemo-12b": LLAMA_CPP_COMMIT_NEW, "gemma3-4b": LLAMA_CPP_COMMIT}
 QUANT_TYPES = ["Q4_K_M", "Q3_K_M", "Q2_K"]
 
 
@@ -80,6 +87,61 @@ with open("/kaggle/working/QUANT_INFO.txt", "w") as f:
 os.remove(src)
 sh("ls -la /kaggle/working")
 '''
+
+
+IMAT_TEMPLATE = r'''"""sol-imat: English-calibrated importance-matrix K-quants (CPU only, no GPU quota).
+Most GGUF files people download are imatrix quants calibrated mostly on English. This builds the same llama.cpp
+commit as the plain quants, computes an imatrix from the model's own Q8_0 on English Wikipedia text
+(wikitext-2-raw-v1 train, {chunks} chunks x 512 tokens), and quantizes the BF16 source to Q4_K_M and Q3_K_M with it.
+"""
+import os, subprocess, time
+MODEL = {model!r}
+SRC_REPO, SRC_FILE = {repo!r}, {file!r}
+Q8_REPO, Q8_FILE = {q8repo!r}, {q8file!r}
+COMMIT = {commit!r}
+CHUNKS = {chunks!r}
+def sh(cmd):
+    print("$", cmd, flush=True)
+    r = subprocess.run(cmd, shell=True)
+    if r.returncode != 0:
+        raise SystemExit(f"failed: {{cmd}}")
+t0 = time.time()
+sh("nproc; free -g; df -h /tmp /kaggle/working")
+sh("git clone --filter=blob:none https://github.com/ggml-org/llama.cpp /tmp/llama.cpp && git -C /tmp/llama.cpp checkout -q " + COMMIT)
+sh("cmake -S /tmp/llama.cpp -B /tmp/build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DGGML_NATIVE=ON")
+sh("cmake --build /tmp/build --target llama-quantize llama-imatrix -j 4")
+from huggingface_hub import hf_hub_download
+import pandas as pd
+pq = hf_hub_download("Salesforce/wikitext", "wikitext-2-raw-v1/train-00000-of-00001.parquet", repo_type="dataset", local_dir="/tmp/calib")
+text = "".join(t for t in pd.read_parquet(pq)["text"].tolist() if t.strip())
+open("/tmp/calib/en.txt", "w", encoding="utf-8").write(text[:1_500_000])
+print("calibration chars", min(len(text), 1_500_000), f"{{time.time()-t0:.0f}}s", flush=True)
+q8 = hf_hub_download(Q8_REPO, Q8_FILE, local_dir="/tmp/q8")
+imat = f"/kaggle/working/{{MODEL}}-imatrix-en.dat"
+sh(f"/tmp/build/bin/llama-imatrix -m {{q8}} -f /tmp/calib/en.txt -o {{imat}} -c 512 --chunks {{CHUNKS}} -t 4 -ngl 0 2>&1 | tail -25")
+print("imatrix done", f"{{time.time()-t0:.0f}}s", flush=True)
+os.remove(q8)
+src = hf_hub_download(SRC_REPO, SRC_FILE, local_dir="/tmp/src")
+for t in ["Q4_K_M", "Q3_K_M"]:
+    out = f"/kaggle/working/{{MODEL}}-{{t}}-imat.gguf"
+    sh(f"/tmp/build/bin/llama-quantize --imatrix {{imat}} {{src}} {{out}} {{t}} 4 2>&1 | tail -5")
+    print(t, os.path.getsize(out) / 1e9, "GB", f"{{time.time()-t0:.0f}}s", flush=True)
+with open("/kaggle/working/QUANT_INFO.txt", "w") as f:
+    f.write(f"model={{MODEL}} source={{SRC_REPO}}/{{SRC_FILE}} llama.cpp={{COMMIT}} types=Q4_K_M,Q3_K_M "
+            f"imatrix=wikitext-2-raw-v1 train, {{CHUNKS}} x 512 tokens, computed from {{Q8_REPO}}/{{Q8_FILE}}\n")
+os.remove(src)
+sh("ls -la /kaggle/working")
+'''
+IMAT_MODELS = ["llama31-8b", "gemma3-12b", "qwen35-9b", "gemma4-12b"]
+IMAT_CHUNKS = 80
+
+
+def imat_jobs(mk):
+    """Q8_0 reference and the two English-imatrix quants, on all 488 passages + Dakshina (both GPUs, sharded)."""
+    fam, _, _, _, _, n_ctx = MODELS[mk]
+    runs = [{"tag": "w2imat", "belebele": "belebele_keys", "flores": False, "dakshina": True,
+             "configs": cfg_list(mk, ["Q8_0", "Q4_K_M-imat", "Q3_K_M-imat"])}]
+    return {g: {"model": mk, "family": fam, "n_ctx": n_ctx, "shard": [g, 2], "runs": runs} for g in range(2)}
 
 
 def read_src(name):
@@ -277,7 +339,9 @@ def cfg_list(mk, names):
     table = {"Q8_0": (q8, "f16"), "Q4_K_M": (f"/kaggle/input/**/{mk}-Q4_K_M.gguf", "f16"),
              "Q3_K_M": (f"/kaggle/input/**/{mk}-Q3_K_M.gguf", "f16"), "Q2_K": (f"/kaggle/input/**/{mk}-Q2_K.gguf", "f16"),
              "Q8_0-kvq8_0": (q8, "q8_0"), "Q8_0-kvq4_0": (q8, "q4_0"),
-             "Q8_0-kq4_0": (q8, "k_q4_0"), "Q8_0-vq4_0": (q8, "v_q4_0")}
+             "Q8_0-kq4_0": (q8, "k_q4_0"), "Q8_0-vq4_0": (q8, "v_q4_0"),
+             "Q4_K_M-imat": (f"/kaggle/input/**/{mk}-Q4_K_M-imat.gguf", "f16"),
+             "Q3_K_M-imat": (f"/kaggle/input/**/{mk}-Q3_K_M-imat.gguf", "f16")}
     return [{"name": n, "src": table[n][0], "kv": table[n][1]} for n in names]
 
 
@@ -378,7 +442,15 @@ if __name__ == "__main__":
     kill_sel = json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))
     sel2["kill_keys"] = kill_sel["belebele_keys"]
     ws0 = read_src("data.py") + "\n\n" + read_src("score.py") + "\nimport glob\n" + WORKER_MAIN
-    for mk in ["qwen35-9b", "gemma4-12b", "llama31-8b", "gemma3-12b"]:
+    for mk in IMAT_MODELS:
+        fam, r, f, q8r, q8f, _ = MODELS[mk]
+        write_kernel(f"sol-imat-{mk}", f"sol imat {mk}",
+                     IMAT_TEMPLATE.format(model=mk, repo=r, file=f, q8repo=q8r, q8file=q8f, commit=QUANT_COMMIT[mk],
+                                          chunks=IMAT_CHUNKS), gpu=False)
+        write_kernel(f"sol-imat-score-{mk}", f"sol imat score {mk}",
+                     KILL_TEMPLATE.format(mode="full", jobs=imat_jobs(mk), selection=sel2, worker_src=ws0),
+                     gpu=True, kernel_sources=[f"{USER}/sol-imat-{mk}"], dataset_sources=[WHEEL_DATASET])
+    for mk in ["qwen35-9b", "gemma4-12b", "llama31-8b", "gemma3-12b", "qwen3-8b", "nemo-12b", "gemma3-4b"]:
         for mode in ["smoke", "full"]:
             slug = f"sol-w2-{mk}" + ("-smoke" if mode == "smoke" else "")
             write_kernel(slug, slug.replace("-", " "),
