@@ -109,7 +109,7 @@ for model in KAGGLE:
     K8 = kaggle(model, "Q8_0")
     common = [u for u in uid_all if u in K8]
     M["backend_q8"] = {"n_common": len(common),
-                       "max_abs_dnll": round(max(abs(R["Q8_0"][u]["nll"] - K8[u]["nll"]) for u in common), 4),
+                       "max_abs_dnll": round(max(abs(R["Q8_0"][u]["nll"] - K8[u]["nll"]) for u in common), 3),
                        "median_rel_dnll": round(sorted(abs(R["Q8_0"][u]["nll"] - K8[u]["nll"]) / K8[u]["nll"]
                                                        for u in common)[len(common) // 2], 6),
                        "pred_agree": round(sum(R["Q8_0"][u]["pred"] == K8[u]["pred"] for u in common) / len(common), 4)}

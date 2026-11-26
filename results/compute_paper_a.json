@@ -24,5 +24,11 @@
  },
  "kaggle_t4x2_session_hours_extension_total": 30.3,
  "kaggle_t4x2_session_hours_failed": 1.4,
- "kaggle_t4x2_session_hours_total_all": 61.4
+ "kaggle_t4x2_session_hours_total_all": 61.4,
+ "note_bf16ref": "BF16 reference check (26 Nov) on the Apple M1 Pro, llama.cpp Metal: sum of the scoring seconds in results/raw/mac-bf16ref/*_meta.json (BF16, Q8_0, Q4_K_M, Q3_K_M per model); model loading not included.",
+ "mac_m1pro_hours_bf16ref": {
+  "llama31-8b": 6.77,
+  "qwen35-9b": 5.88
+ },
+ "mac_m1pro_hours_bf16ref_total": 12.7
 }

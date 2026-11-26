@@ -23,7 +23,7 @@ P5a: max over variants of KL(BF16->Q8_0)/KL(BF16->Q4_K_M) = 0.0169 (sin_Latn); v
 | zho_Hans | 0.0141 | 0.0038 |
 | zho_Hant | 0.0140 | 0.0037 |
 
-Backend (Mac Metal vs Kaggle CUDA, Q8_0): {"n_common": 3000, "max_abs_dnll": 4.8276, "median_rel_dnll": 0.000785, "pred_agree": 0.982}
+Backend (Mac Metal vs Kaggle CUDA, Q8_0): {"n_common": 3000, "max_abs_dnll": 4.828, "median_rel_dnll": 0.000785, "pred_agree": 0.982}
 
 P5b: max |rho(BF16 ref) - rho(Q8_0 ref)| = 0.025. Holds: True
 
@@ -45,7 +45,50 @@ P5b: max |rho(BF16 ref) - rho(Q8_0 ref)| = 0.025. Holds: True
 | Q3_K_M | arb | -0.248 | -0.247 | -0.001 |
 | Q3_K_M | zho | -0.082 | -0.081 | -0.001 |
 | Q3_K_M | mean excl. sin, zho | -0.356 | -0.349 | |
-qwen35-9b: Mac runs incomplete ({'BF16': 3000, 'Q8_0': 3000, 'Q4_K_M': 0, 'Q3_K_M': 0}), skipped
 
+## qwen35-9b (200 passages, 3000 items)
 
-**Overall (llama31-8b):** P5a True (max 1.7%), P5b True (max |diff| 0.025).
+P5a: max over variants of KL(BF16->Q8_0)/KL(BF16->Q4_K_M) = 0.0237 (hin_Deva); vs Q3_K_M max 0.0088. Holds: True
+
+| variant | Q8_0/Q4_K_M | Q8_0/Q3_K_M |
+|---|---|---|
+| arb_Arab | 0.0115 | 0.0041 |
+| arb_Latn | 0.0186 | 0.0076 |
+| ben_Beng | 0.0141 | 0.0056 |
+| ben_Latn | 0.0096 | 0.0037 |
+| eng_Latn | 0.0130 | 0.0052 |
+| hin_Deva | 0.0237 | 0.0088 |
+| hin_Latn | 0.0110 | 0.0039 |
+| npi_Deva | 0.0199 | 0.0079 |
+| npi_Latn | 0.0107 | 0.0041 |
+| sin_Latn | 0.0096 | 0.0036 |
+| sin_Sinh | 0.0208 | 0.0088 |
+| urd_Arab | 0.0092 | 0.0036 |
+| urd_Latn | 0.0110 | 0.0040 |
+| zho_Hans | 0.0091 | 0.0035 |
+| zho_Hant | 0.0114 | 0.0047 |
+
+Backend (Mac Metal vs Kaggle CUDA, Q8_0): {"n_common": 3000, "max_abs_dnll": 24.069, "median_rel_dnll": 0.001544, "pred_agree": 0.9847}
+
+P5b: max |rho(BF16 ref) - rho(Q8_0 ref)| = 0.021. Holds: True
+
+| config | pair | rho, BF16 ref | rho, Q8_0 ref | diff |
+|---|---|---|---|---|
+| Q4_K_M | urd | -0.059 | -0.039 | -0.019 |
+| Q4_K_M | hin | -0.396 | -0.408 | +0.012 |
+| Q4_K_M | ben | -0.229 | -0.220 | -0.009 |
+| Q4_K_M | npi | -0.171 | -0.164 | -0.007 |
+| Q4_K_M | sin | +0.776 | +0.755 | +0.021 |
+| Q4_K_M | arb | -0.472 | -0.450 | -0.021 |
+| Q4_K_M | zho | -0.135 | -0.149 | +0.015 |
+| Q4_K_M | mean excl. sin, zho | -0.265 | -0.256 | |
+| Q3_K_M | urd | -0.114 | -0.114 | -0.000 |
+| Q3_K_M | hin | -0.439 | -0.453 | +0.014 |
+| Q3_K_M | ben | -0.261 | -0.257 | -0.004 |
+| Q3_K_M | npi | -0.201 | -0.203 | +0.002 |
+| Q3_K_M | sin | +0.669 | +0.658 | +0.012 |
+| Q3_K_M | arb | -0.336 | -0.337 | +0.001 |
+| Q3_K_M | zho | -0.085 | -0.079 | -0.006 |
+| Q3_K_M | mean excl. sin, zho | -0.270 | -0.273 | |
+
+**Overall (llama31-8b, qwen35-9b):** P5a True (max 2.4%), P5b True (max |diff| 0.025).
