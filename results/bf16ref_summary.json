@@ -1,0 +1,129 @@
+{
+ "llama31-8b": {
+  "n_items": 3000,
+  "n_passages": 200,
+  "q8_over_q4_by_variant": {
+   "arb_Arab": 0.0142,
+   "arb_Latn": 0.0156,
+   "ben_Beng": 0.0139,
+   "ben_Latn": 0.0139,
+   "eng_Latn": 0.0148,
+   "hin_Deva": 0.0136,
+   "hin_Latn": 0.0136,
+   "npi_Deva": 0.014,
+   "npi_Latn": 0.0149,
+   "sin_Latn": 0.0169,
+   "sin_Sinh": 0.0147,
+   "urd_Arab": 0.0138,
+   "urd_Latn": 0.0129,
+   "zho_Hans": 0.0141,
+   "zho_Hant": 0.014
+  },
+  "q8_over_q4_max": 0.0169,
+  "q8_over_q4_max_variant": "sin_Latn",
+  "q8_over_q3_max": 0.0052,
+  "q8_over_q4_max_pct": 1.7,
+  "q8_over_q3_max_pct": 0.5,
+  "q8_kl_mean_per_token": 0.00049,
+  "P5a_holds": true,
+  "backend_q8": {
+   "n_common": 3000,
+   "max_abs_dnll": 4.8276,
+   "median_rel_dnll": 0.000785,
+   "pred_agree": 0.982
+  },
+  "rho": {
+   "Q4_K_M": {
+    "pairs": {
+     "urd": {
+      "bf16_ref": -0.599,
+      "q8_ref": -0.594,
+      "diff": -0.005
+     },
+     "hin": {
+      "bf16_ref": -0.58,
+      "q8_ref": -0.575,
+      "diff": -0.005
+     },
+     "ben": {
+      "bf16_ref": -0.683,
+      "q8_ref": -0.685,
+      "diff": 0.001
+     },
+     "npi": {
+      "bf16_ref": 0.042,
+      "q8_ref": 0.049,
+      "diff": -0.007
+     },
+     "sin": {
+      "bf16_ref": 0.44,
+      "q8_ref": 0.415,
+      "diff": 0.025
+     },
+     "arb": {
+      "bf16_ref": -0.41,
+      "q8_ref": -0.41,
+      "diff": 0.001
+     },
+     "zho": {
+      "bf16_ref": -0.075,
+      "q8_ref": -0.079,
+      "diff": 0.004
+     }
+    },
+    "mean_excl_sin_bf16_ref": -0.446,
+    "mean_excl_sin_q8_ref": -0.443
+   },
+   "Q3_K_M": {
+    "pairs": {
+     "urd": {
+      "bf16_ref": -0.52,
+      "q8_ref": -0.51,
+      "diff": -0.009
+     },
+     "hin": {
+      "bf16_ref": -0.516,
+      "q8_ref": -0.509,
+      "diff": -0.007
+     },
+     "ben": {
+      "bf16_ref": -0.584,
+      "q8_ref": -0.58,
+      "diff": -0.004
+     },
+     "npi": {
+      "bf16_ref": 0.088,
+      "q8_ref": 0.101,
+      "diff": -0.013
+     },
+     "sin": {
+      "bf16_ref": 0.608,
+      "q8_ref": 0.616,
+      "diff": -0.008
+     },
+     "arb": {
+      "bf16_ref": -0.248,
+      "q8_ref": -0.247,
+      "diff": -0.001
+     },
+     "zho": {
+      "bf16_ref": -0.082,
+      "q8_ref": -0.081,
+      "diff": -0.001
+     }
+    },
+    "mean_excl_sin_bf16_ref": -0.356,
+    "mean_excl_sin_q8_ref": -0.349
+   }
+  },
+  "rho_max_abs_diff": 0.025,
+  "P5b_holds": true
+ },
+ "models": [
+  "llama31-8b"
+ ],
+ "P5a_holds_all": true,
+ "P5b_holds_all": true,
+ "q8_over_q4_max_pct_all": 1.7,
+ "rho_max_abs_diff_all": 0.025
+}

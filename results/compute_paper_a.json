@@ -9,5 +9,20 @@
   "week2_gemma3_full": 6.5
  },
  "kaggle_t4x2_session_hours_total": 31.1,
- "mlx_check_apple_m1_pro_minutes": 34
+ "mlx_check_apple_m1_pro_minutes": 34,
+ "note_extension": "Extension runs (25-26 Nov): session hours = last timestamp in each Kaggle kernel log (results/raw/*/sol-*.log), so slightly below Kaggle's own count. Failed runs are included.",
+ "kaggle_t4x2_session_hours_extension": {
+  "w2_qwen3_8b": 6.5,
+  "w2_nemo_12b_v3": 7.15,
+  "w2_gemma3_4b_acct3": 4.01,
+  "imat_score_llama31_8b": 2.56,
+  "imat_score_gemma3_12b": 2.74,
+  "imat_score_qwen35_9b": 2.93,
+  "imat_score_gemma4_12b": 2.93,
+  "failed_w2_gemma3_4b_v1": 1.38,
+  "failed_w2_nemo_v1_v2": 0.07
+ },
+ "kaggle_t4x2_session_hours_extension_total": 30.3,
+ "kaggle_t4x2_session_hours_failed": 1.4,
+ "kaggle_t4x2_session_hours_total_all": 61.4
 }

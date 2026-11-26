@@ -10,6 +10,7 @@
  ],
  "imat_available": [
   "gemma3-12b",
+  "gemma4-12b",
   "llama31-8b",
   "qwen35-9b"
  ],
@@ -437,69 +438,79 @@
  },
  "IMAT": {
   "Q4_K_M-imat": {
-   "n": 36,
+   "n": 48,
    "models": [
     "gemma3-12b",
+    "gemma4-12b",
     "llama31-8b",
     "qwen35-9b"
    ],
    "slope": 1.13,
    "slope_ci": [
-    0.77,
-    1.49
-   ],
-   "r_logkl_logtok": 0.8,
-   "rho_excl_sinhala": -0.27,
-   "rho_ci": [
-    -0.4,
-    -0.03
-   ],
-   "factor": 1.31,
-   "n_excl": 30,
-   "plain_rho_same_models": -0.29,
-   "kl_ratio_imat_over_plain_native": 0.68,
-   "kl_ratio_imat_over_plain_romanized": 0.657
-  },
-  "Q3_K_M-imat": {
-   "n": 36,
-   "models": [
-    "gemma3-12b",
-    "llama31-8b",
-    "qwen35-9b"
-   ],
-   "slope": 1.14,
-   "slope_ci": [
-    0.78,
-    1.51
+    0.8,
+    1.47
    ],
    "r_logkl_logtok": 0.81,
    "rho_excl_sinhala": -0.24,
    "rho_ci": [
-    -0.37,
-    0.01
+    -0.36,
+    -0.02
    ],
    "factor": 1.27,
-   "n_excl": 30,
-   "plain_rho_same_models": -0.23,
-   "kl_ratio_imat_over_plain_native": 0.813,
-   "kl_ratio_imat_over_plain_romanized": 0.821
+   "n_excl": 40,
+   "plain_rho_same_models": -0.24,
+   "kl_ratio_imat_over_plain_native": 0.632,
+   "kl_ratio_imat_over_plain_romanized": 0.622
+  },
+  "Q3_K_M-imat": {
+   "n": 48,
+   "models": [
+    "gemma3-12b",
+    "gemma4-12b",
+    "llama31-8b",
+    "qwen35-9b"
+   ],
+   "slope": 1.12,
+   "slope_ci": [
+    0.78,
+    1.47
+   ],
+   "r_logkl_logtok": 0.82,
+   "rho_excl_sinhala": -0.2,
+   "rho_ci": [
+    -0.32,
+    0.01
+   ],
+   "factor": 1.22,
+   "n_excl": 40,
+   "plain_rho_same_models": -0.17,
+   "kl_ratio_imat_over_plain_native": 0.792,
+   "kl_ratio_imat_over_plain_romanized": 0.812
   }
  },
  "IMAT_cells": {
-  "n_cells": 162,
-  "n_lower": 161,
+  "n_cells": 216,
+  "n_lower": 214,
   "max_ratio": 1.04,
   "max_cell": "qwen35-9b|Q3_K_M|belebele|ben_Latn",
   "median_by_model_config": {
    "gemma3-12b|Q3_K_M": 0.74,
    "gemma3-12b|Q4_K_M": 0.63,
+   "gemma4-12b|Q3_K_M": 0.72,
+   "gemma4-12b|Q4_K_M": 0.52,
    "llama31-8b|Q3_K_M": 0.82,
    "llama31-8b|Q4_K_M": 0.87,
    "qwen35-9b|Q3_K_M": 0.91,
    "qwen35-9b|Q4_K_M": 0.52
   },
   "median_min": 0.52,
-  "median_max": 0.91
+  "median_max": 0.91,
+  "exceptions": {
+   "gemma4-12b|Q3_K_M|dakshina|urd_Latn": 1.03,
+   "qwen35-9b|Q3_K_M|belebele|ben_Latn": 1.04
+  },
+  "exceptions_pct_min": 3,
+  "exceptions_pct_max": 4
  },
  "tok_ratio_new": {
   "qwen3-8b": {
