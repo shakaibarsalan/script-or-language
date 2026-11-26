@@ -41,6 +41,20 @@ In both residual tables, $\rho=\ln(\mathrm{KL}_1/\mathrm{KL}_2)-\ln(n_1/n_2)$ fo
 \label{tab:flips}
 \end{table}
 
+\section{Replication details}\label{app:replication}
+\paragraph{Three further models.} Qwen3-8B's older tokenizer, like Llama-3.1's, needs more tokens for the native script on Belebele ($1.46$--$3.09$); Mistral-Nemo has a fourth tokenizer (Tekken); Gemma-3-4B shares the Gemma-3 tokenizer at a third of the size. Mistral-Nemo was quantized from our own conversion of its safetensors weights, because the older converted file lacks its head-dimension metadata. Pooled over the three models (36 points), our predictions fared as follows:
+\begin{itemize}
+\item \textbf{Token count (held).} The slope is $1.04$ [$0.80$, $1.13$] at \qfour, $1.01$ [$0.70$, $1.11$] at \qthree\ and $1.10$ [$0.79$, $1.23$] with KV q4\_0; over all seven models (84 points) it is $1.06$ [$0.78$, $1.22$] at \qfour.
+\item \textbf{Answer flips (held).} At \qthree, romanized answers flip more often in every new model: 6.6\% vs.\ 22.6\% (Qwen3-8B), 10.0\% vs.\ 23.7\% (Mistral-Nemo) and 11.4\% vs.\ 30.1\% (Gemma-3-4B).
+\item \textbf{Per-token penalty (sign only).} The pooled residual is negative, as predicted, but its CIs include zero ($-0.17$ [$-0.34$, $+0.08$] at \qfour, $-0.16$ [$-0.35$, $+0.07$] with KV q4\_0), and it depends on the model: $-0.35$ for Qwen3-8B, $-0.10$ for Gemma-3-4B and $-0.04$ for Mistral-Nemo.
+\end{itemize}
+Over all seven models, the per-token residual is $-0.21$ [$-0.34$, $+0.00$] at \qfour\ (a factor of $1.23$), $-0.16$ [$-0.30$, $+0.05$] at \qthree\ and $-0.22$ [$-0.34$, $-0.03$] with KV q4\_0.
+Passage-level scaling with token count and the asymmetry in answer flips generalize; the per-token penalty is model-dependent.
+
+\paragraph{English importance matrix.} Most GGUF files in circulation are quantized with an importance matrix, usually calibrated on English. For Llama-3.1, Gemma-3 and Qwen3.5 we computed one from each model's \qeight\ on English Wikipedia text (wikitext-2 \citep{merity2016wikitext}, 80 chunks of 512 tokens) and quantized again to \qfour\ and \qthree.
+KL fell in 161 of 162 model, variant and configuration cells (median ratio to the plain quant $0.52$--$0.91$ by model and configuration); the exception, romanized Bengali for Qwen3.5 at \qthree, rose by 4\%.
+The per-token penalty is unchanged: $-0.27$ [$-0.40$, $-0.03$] with the importance matrix against $-0.29$ without at \qfour, and $-0.24$ against $-0.23$ at \qthree.
+
 \section{Reproducibility}\label{app:repro}
 Re-running Llama-3.1 on the 3,000 overlapping items in two separate Kaggle sessions reproduced every passage NLL to within $2\times10^{-4}$ nats, with identical predicted answers.
 Compute was about 31 hours of Kaggle sessions with two T4 GPUs, plus 34 minutes on an Apple M1 Pro laptop for the MLX check.

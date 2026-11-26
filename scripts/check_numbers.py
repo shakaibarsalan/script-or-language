@@ -54,7 +54,7 @@ def walk(o):
         add(o)
 
 
-for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json", "mlx_kv_summary.json", "appendix_numbers.json", "compute_paper_a.json"]:
+for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json", "mlx_kv_summary.json", "appendix_numbers.json", "compute_paper_a.json", "replication_numbers.json"]:
     walk(json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8")))
 fert = json.load(open(os.path.join(ROOT, "results", "fertility_belebele.json"), encoding="utf-8"))
 for v in fert:

@@ -132,6 +132,27 @@ def main():
                                             "kl_ratio_imat_over_plain_native": round(rn, 3), "kl_ratio_imat_over_plain_romanized": round(rr, 3)}
             L.append(f"| {ic} | {len(im)} | {s['n']} | {s['rho_excl_sinhala']:+.2f} [{s['rho_ci'][0]:+.2f}, {s['rho_ci'][1]:+.2f}] "
                      f"(plain {sp['rho_excl_sinhala']:+.2f}) | x{s['factor']:.2f} | {rn:.3f} | {rr:.3f} |")
+    # per-cell imatrix effect (model x dataset-variant x config) and the new models' token ratios (Belebele)
+    if im:
+        cells = df[df.config.isin(["Q4_K_M", "Q3_K_M", "Q4_K_M-imat", "Q3_K_M-imat"]) & df.model.isin(im)
+                   & df.src.isin(["belebele", "dakshina"])].copy()
+        cells["base"] = cells.config.str.replace("-imat", "", regex=False)
+        cells["kind"] = np.where(cells.config.str.endswith("-imat"), "imat", "plain")
+        c = cells.groupby(["model", "base", "src", "variant", "kind"]).kl_mean.mean().unstack("kind").dropna()
+        c["r"] = c.imat / c.plain
+        worst = c.r.idxmax()
+        med = c.groupby(["model", "base"]).r.median()
+        N["IMAT_cells"] = {"n_cells": int(len(c)), "n_lower": int((c.r < 1).sum()), "max_ratio": round(float(c.r.max()), 2),
+                           "max_cell": "|".join(worst), "median_by_model_config": {f"{m}|{b}": round(float(v), 2) for (m, b), v in med.items()},
+                           "median_min": round(float(med.min()), 2), "median_max": round(float(med.max()), 2)}
+        L.append("\nimatrix per cell: " + json.dumps(N["IMAT_cells"]))
+    tr = {}
+    for m in [m for m in NEW if m in have]:
+        b = df[(df.model == m) & (df.config == "Q8_0") & (df.src == "belebele")].groupby("variant").n_tok_text.sum()
+        tr[m] = {a: round(float(b[a] / b[r]), 2) for a, r in [("urd_Arab", "urd_Latn"), ("hin_Deva", "hin_Latn"), ("ben_Beng", "ben_Latn"),
+                                                                 ("npi_Deva", "npi_Latn"), ("sin_Sinh", "sin_Latn"), ("arb_Arab", "arb_Latn")]}
+    N["tok_ratio_new"] = tr
+    L.append("\nToken ratio native/romanized, Belebele (new models): " + json.dumps(tr))
     open(os.path.join(ROOT, "results", "replication.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     json.dump(N, open(os.path.join(ROOT, "results", "replication_numbers.json"), "w"), indent=1)
     print("\n".join(L))

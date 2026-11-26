@@ -1,10 +1,10 @@
 Quantized language models are reported to lose more quality in low-resource, non-Latin-script languages, but script, language, tokenizer fertility and the model's knowledge of the language are confounded.
 We use \emph{digraphic} languages, where the same human-written content exists in two scripts (Urdu in Perso-Arabic and Roman script; Hindi, Bengali, Nepali and Sinhala in native and Latin script; Arabic and Arabizi), as a natural experiment that holds language and content fixed and varies the script.
-We cross these pairs with four open-weight models whose three tokenizers order the two scripts differently: native script needs up to $3.9\times$ more tokens than romanized text for Llama-3.1, about as many for Qwen3.5 on Urdu and Hindi, and fewer for Gemma-3/4 in every pair except Sinhala.
+We cross these pairs with open-weight models whose tokenizers order the two scripts differently: native script needs up to $3.9\times$ more tokens than romanized text for Llama-3.1 and fewer for Gemma-3/4 in every pair except Sinhala.
 We measure the KL divergence of GGUF weight and llama.cpp KV-cache quantization from a \texttt{Q8\_0} reference.
-At the passage level, divergence grows in proportion to token count: the slope of the log native/romanized KL ratio on the log token ratio is $1.07$--$1.23$ (95\% CIs include 1).
-Beyond token count, and excluding Sinhala, Latin-script text diverges $1.19$--$1.29\times$ more per token than native-script text at 4- and 3-bit weights and with a 4-bit KV cache (language-clustered CIs exclude zero at 4-bit weights and for the KV cache, not at 3 bits; including Sinhala, none does).
-Matching tokens on the reference model's surprisal removes about half of this per-token penalty.
-The penalty also appears, unreduced by matching, in FLORES pairs where Latin is the standard orthography, and is absent for Simplified versus Traditional Chinese.
-At 3 bits, reading-comprehension answers on romanized text flip 2.5--4.2$\times$ as often, even among items the reference answers confidently in both scripts.
+At the passage level, divergence grows in proportion to token count: the slope of the log native/romanized KL ratio on the log token ratio is $1.07$--$1.23$ (95\% CIs include 1) in four models, and $1.01$--$1.10$ in three further models tested with predictions fixed in advance.
+Beyond token count, and excluding Sinhala, Latin-script text diverges $1.19$--$1.29\times$ more per token in the four original models (language-clustered CIs exclude zero at 4-bit weights and for the KV cache); matching tokens on reference surprisal removes about half of this, and it also appears where Latin is the standard orthography.
+In the three further models this penalty is model-dependent and absent in Mistral-Nemo; over all seven, it is significant only for the KV cache.
+At 3 bits, answers on romanized text flip 2.4--4.2$\times$ as often in all seven models.
+An English importance matrix lowers divergence for nearly every script without removing the penalty.
 Finally, a 4-bit KV cache damages Gemma-4 4.7$\times$ as much as Gemma-3 in llama.cpp and 6.2$\times$ in MLX, mostly through the value cache.

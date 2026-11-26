@@ -51,3 +51,7 @@ Answer flips at Q3_K_M (reference correct in both scripts): {"gemma3-12b": {"n":
 |---|---|---|---|---|---|---|
 | Q4_K_M-imat | 3 | 36 | -0.27 [-0.40, -0.03] (plain -0.29) | x1.31 | 0.680 | 0.657 |
 | Q3_K_M-imat | 3 | 36 | -0.24 [-0.37, +0.01] (plain -0.23) | x1.27 | 0.813 | 0.821 |
+
+imatrix per cell: {"n_cells": 162, "n_lower": 161, "max_ratio": 1.04, "max_cell": "qwen35-9b|Q3_K_M|belebele|ben_Latn", "median_by_model_config": {"gemma3-12b|Q3_K_M": 0.74, "gemma3-12b|Q4_K_M": 0.63, "llama31-8b|Q3_K_M": 0.82, "llama31-8b|Q4_K_M": 0.87, "qwen35-9b|Q3_K_M": 0.91, "qwen35-9b|Q4_K_M": 0.52}, "median_min": 0.52, "median_max": 0.91}
+
+Token ratio native/romanized, Belebele (new models): {"qwen3-8b": {"urd_Arab": 1.46, "hin_Deva": 2.31, "ben_Beng": 2.56, "npi_Deva": 2.33, "sin_Sinh": 3.09, "arb_Arab": 0.68}, "nemo-12b": {"urd_Arab": 0.86, "hin_Deva": 0.96, "ben_Beng": 1.1, "npi_Deva": 1.16, "sin_Sinh": 5.71, "arb_Arab": 0.54}, "gemma3-4b": {"urd_Arab": 0.81, "hin_Deva": 0.79, "ben_Beng": 0.68, "npi_Deva": 0.89, "sin_Sinh": 1.15, "arb_Arab": 0.64}}

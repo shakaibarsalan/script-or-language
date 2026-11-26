@@ -1,8 +1,8 @@
 \begin{itemize}
-\item \textbf{Tokenizer is confounded with model.} The fertility crossover compares different models, which also differ in training data, size and architecture. A within-model manipulation of segmentation, for example forcing finer splits of the same text, would separate the two more cleanly.
-\item \textbf{Scope.} We study four instruction-tuned 8--12B models in one runtime family. Only the KV-cache comparison was repeated in a second runtime (mlx-lm, 25 items); the weight-quantization results come from llama.cpp alone.
-\item \textbf{Quantizers.} We use uncalibrated GGUF K-quants. Many distributed GGUF files use an importance matrix, often calibrated on English, and calibrated quantizers (importance-matrix quants, GPTQ, AWQ) may change the per-script picture.
-\item \textbf{Metric.} The reference is \qeight, not BF16, and our KL is a top-32 lower bound. The gap to full-vocabulary KL may differ across scripts and vocabularies. We score fixed text and answer letters (prefill only), not free generation.
-\item \textbf{Data.} Romanized Belebele passages have one romanization each and are translations, and Dakshina romanizations come from annotators; natural romanized writing varies more.
-\item \textbf{Analysis.} Only the kill test was fixed in advance. The other analyses, including the exclusion of Sinhala, are exploratory. Several FLORES-200 pairs are near the models' floor.
+\item \textbf{Tokenizer is confounded with model.} The fertility crossover compares models that also differ in data, size and architecture; a within-model manipulation of segmentation would separate the two more cleanly.
+\item \textbf{Scope.} Seven instruction-tuned 4--12B models in one runtime family; only the KV-cache comparison was repeated in a second runtime (mlx-lm, 25 items).
+\item \textbf{Quantizers.} Besides plain K-quants we test one English importance matrix on three models; other calibration sets and quantizers (GPTQ, AWQ) may differ.
+\item \textbf{Metric.} The reference is \qeight, not BF16; our KL is a top-32 lower bound whose gap to full-vocabulary KL may differ across scripts. We score prefill only, not free generation.
+\item \textbf{Data.} Each romanized passage has a single translated or annotated romanization; natural romanized writing varies more.
+\item \textbf{Analysis.} Only the kill test and the replication predictions were fixed in advance; the rest, including excluding Sinhala, is exploratory. Several FLORES-200 pairs are near floor.
 \end{itemize}
