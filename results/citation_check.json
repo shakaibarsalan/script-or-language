@@ -110,6 +110,11 @@
   "OK"
  ],
  [
+  "merity2016wikitext",
+  "arXiv:1609.07843",
+  "OK"
+ ],
+ [
   "waskito2026multilinguality",
   "https://doi.org/10.18653/2026.findings-aacl.9",
   200
@@ -182,6 +187,11 @@
  [
   "mlxlm",
   "https://github.com/ml-explore/mlx-lm",
+  200
+ ],
+ [
+  "mistralnemo",
+  "https://mistral.ai/news/mistral-nemo",
   200
  ]
 ]
