@@ -635,152 +635,403 @@
  },
  "run8": {
   "models": [
-   "gemma3-12b"
+   "gemma3-12b",
+   "llama31-8b"
   ],
   "check_q8_rerun": {
-   "n": 10920,
+   "n": 21840,
    "max_abs_dnll": 0.0005,
    "pred_agree": 1.0
   },
   "cells": {
-   "n_cells": 54,
-   "n_lower_than_plain": 54,
+   "n_cells": 108,
+   "n_lower_than_plain": 108,
    "exceptions_vs_plain": {},
    "median_vs_plain_by_model_config": {
     "gemma3-12b|Q3_K_M": 0.675,
-    "gemma3-12b|Q4_K_M": 0.592
+    "gemma3-12b|Q4_K_M": 0.592,
+    "llama31-8b|Q3_K_M": 0.796,
+    "llama31-8b|Q4_K_M": 0.845
    }
   },
   "P9a_holds": true,
   "mean_vs_english_imat_excl_eng_zho": {
    "gemma3-12b|Q3_K_M": 0.925,
-   "gemma3-12b|Q4_K_M": 0.929
+   "gemma3-12b|Q4_K_M": 0.929,
+   "llama31-8b|Q3_K_M": 0.976,
+   "llama31-8b|Q4_K_M": 0.976
   },
   "mean_vs_english_imat_by_script": {
    "gemma3-12b|Q3_K_M|native": 0.926,
    "gemma3-12b|Q3_K_M|romanized": 0.923,
    "gemma3-12b|Q4_K_M|native": 0.942,
-   "gemma3-12b|Q4_K_M|romanized": 0.915
+   "gemma3-12b|Q4_K_M|romanized": 0.915,
+   "llama31-8b|Q3_K_M|native": 0.961,
+   "llama31-8b|Q3_K_M|romanized": 0.991,
+   "llama31-8b|Q4_K_M|native": 0.978,
+   "llama31-8b|Q4_K_M|romanized": 0.975
   },
   "english_vs_english_imat": {
    "gemma3-12b|Q3_K_M": 0.972,
-   "gemma3-12b|Q4_K_M": 1.007
+   "gemma3-12b|Q4_K_M": 1.007,
+   "llama31-8b|Q3_K_M": 1.024,
+   "llama31-8b|Q4_K_M": 0.993
   },
   "P9b_holds": true,
   "rho": {
    "Q4_K_M": {
-    "n": 12,
+    "n": 24,
     "models": [
-     "gemma3-12b"
+     "gemma3-12b",
+     "llama31-8b"
     ],
-    "slope": 2.13,
+    "slope": 1.05,
     "slope_ci": [
-     1.16,
-     3.79
+     0.72,
+     1.42
     ],
-    "r_logkl_logtok": 0.82,
-    "rho_excl_sinhala": -0.23,
+    "r_logkl_logtok": 0.79,
+    "rho_excl_sinhala": -0.29,
     "rho_ci": [
-     -0.42,
-     0.08
+     -0.44,
+     0.03
     ],
-    "factor": 1.25,
-    "n_excl": 10
+    "factor": 1.33,
+    "n_excl": 20
    },
    "Q3_K_M": {
-    "n": 12,
+    "n": 24,
     "models": [
-     "gemma3-12b"
+     "gemma3-12b",
+     "llama31-8b"
     ],
-    "slope": 2.0,
+    "slope": 1.08,
     "slope_ci": [
-     1.05,
-     3.66
-    ],
-    "r_logkl_logtok": 0.81,
-    "rho_excl_sinhala": -0.17,
-    "rho_ci": [
-     -0.36,
-     0.14
-    ],
-    "factor": 1.18,
-    "n_excl": 10
-   },
-   "Q4_K_M-imat": {
-    "n": 12,
-    "models": [
-     "gemma3-12b"
-    ],
-    "slope": 2.19,
-    "slope_ci": [
-     1.21,
-     3.94
-    ],
-    "r_logkl_logtok": 0.82,
-    "rho_excl_sinhala": -0.22,
-    "rho_ci": [
-     -0.43,
-     0.11
-    ],
-    "factor": 1.25,
-    "n_excl": 10
-   },
-   "Q3_K_M-imat": {
-    "n": 12,
-    "models": [
-     "gemma3-12b"
-    ],
-    "slope": 2.1,
-    "slope_ci": [
-     1.12,
-     3.9
+     0.73,
+     1.48
     ],
     "r_logkl_logtok": 0.8,
-    "rho_excl_sinhala": -0.21,
-    "rho_ci": [
-     -0.42,
-     0.14
-    ],
-    "factor": 1.23,
-    "n_excl": 10
-   },
-   "Q4_K_M-imatx": {
-    "n": 12,
-    "models": [
-     "gemma3-12b"
-    ],
-    "slope": 2.14,
-    "slope_ci": [
-     1.13,
-     3.93
-    ],
-    "r_logkl_logtok": 0.81,
     "rho_excl_sinhala": -0.2,
     "rho_ci": [
-     -0.41,
+     -0.37,
      0.14
     ],
     "factor": 1.22,
-    "n_excl": 10
+    "n_excl": 20
    },
-   "Q3_K_M-imatx": {
-    "n": 12,
+   "Q4_K_M-imat": {
+    "n": 24,
     "models": [
-     "gemma3-12b"
+     "gemma3-12b",
+     "llama31-8b"
     ],
-    "slope": 2.06,
+    "slope": 1.06,
     "slope_ci": [
-     1.1,
-     3.82
+     0.73,
+     1.43
     ],
-    "r_logkl_logtok": 0.81,
-    "rho_excl_sinhala": -0.2,
+    "r_logkl_logtok": 0.79,
+    "rho_excl_sinhala": -0.27,
+    "rho_ci": [
+     -0.44,
+     0.07
+    ],
+    "factor": 1.31,
+    "n_excl": 20
+   },
+   "Q3_K_M-imat": {
+    "n": 24,
+    "models": [
+     "gemma3-12b",
+     "llama31-8b"
+    ],
+    "slope": 1.09,
+    "slope_ci": [
+     0.75,
+     1.49
+    ],
+    "r_logkl_logtok": 0.79,
+    "rho_excl_sinhala": -0.23,
     "rho_ci": [
      -0.4,
-     0.14
+     0.12
     ],
-    "factor": 1.22,
-    "n_excl": 10
+    "factor": 1.26,
+    "n_excl": 20
+   },
+   "Q4_K_M-imatx": {
+    "n": 24,
+    "models": [
+     "gemma3-12b",
+     "llama31-8b"
+    ],
+    "slope": 1.04,
+    "slope_ci": [
+     0.7,
+     1.43
+    ],
+    "r_logkl_logtok": 0.78,
+    "rho_excl_sinhala": -0.25,
+    "rho_ci": [
+     -0.43,
+     0.09
+    ],
+    "factor": 1.29,
+    "n_excl": 20
+   },
+   "Q3_K_M-imatx": {
+    "n": 24,
+    "models": [
+     "gemma3-12b",
+     "llama31-8b"
+    ],
+    "slope": 1.07,
+    "slope_ci": [
+     0.73,
+     1.47
+    ],
+    "r_logkl_logtok": 0.79,
+    "rho_excl_sinhala": -0.24,
+    "rho_ci": [
+     -0.41,
+     0.11
+    ],
+    "factor": 1.27,
+    "n_excl": 20
+   }
+  },
+  "rho_by_model": {
+   "gemma3-12b": {
+    "Q4_K_M": {
+     "n": 12,
+     "models": [
+      "gemma3-12b"
+     ],
+     "slope": 2.13,
+     "slope_ci": [
+      1.16,
+      3.79
+     ],
+     "r_logkl_logtok": 0.82,
+     "rho_excl_sinhala": -0.23,
+     "rho_ci": [
+      -0.42,
+      0.08
+     ],
+     "factor": 1.25,
+     "n_excl": 10
+    },
+    "Q3_K_M": {
+     "n": 12,
+     "models": [
+      "gemma3-12b"
+     ],
+     "slope": 2.0,
+     "slope_ci": [
+      1.05,
+      3.66
+     ],
+     "r_logkl_logtok": 0.81,
+     "rho_excl_sinhala": -0.17,
+     "rho_ci": [
+      -0.36,
+      0.14
+     ],
+     "factor": 1.18,
+     "n_excl": 10
+    },
+    "Q4_K_M-imat": {
+     "n": 12,
+     "models": [
+      "gemma3-12b"
+     ],
+     "slope": 2.19,
+     "slope_ci": [
+      1.21,
+      3.94
+     ],
+     "r_logkl_logtok": 0.82,
+     "rho_excl_sinhala": -0.22,
+     "rho_ci": [
+      -0.43,
+      0.11
+     ],
+     "factor": 1.25,
+     "n_excl": 10
+    },
+    "Q3_K_M-imat": {
+     "n": 12,
+     "models": [
+      "gemma3-12b"
+     ],
+     "slope": 2.1,
+     "slope_ci": [
+      1.12,
+      3.9
+     ],
+     "r_logkl_logtok": 0.8,
+     "rho_excl_sinhala": -0.21,
+     "rho_ci": [
+      -0.42,
+      0.14
+     ],
+     "factor": 1.23,
+     "n_excl": 10
+    },
+    "Q4_K_M-imatx": {
+     "n": 12,
+     "models": [
+      "gemma3-12b"
+     ],
+     "slope": 2.14,
+     "slope_ci": [
+      1.13,
+      3.93
+     ],
+     "r_logkl_logtok": 0.81,
+     "rho_excl_sinhala": -0.2,
+     "rho_ci": [
+      -0.41,
+      0.14
+     ],
+     "factor": 1.22,
+     "n_excl": 10
+    },
+    "Q3_K_M-imatx": {
+     "n": 12,
+     "models": [
+      "gemma3-12b"
+     ],
+     "slope": 2.06,
+     "slope_ci": [
+      1.1,
+      3.82
+     ],
+     "r_logkl_logtok": 0.81,
+     "rho_excl_sinhala": -0.2,
+     "rho_ci": [
+      -0.4,
+      0.14
+     ],
+     "factor": 1.22,
+     "n_excl": 10
+    }
+   },
+   "llama31-8b": {
+    "Q4_K_M": {
+     "n": 12,
+     "models": [
+      "llama31-8b"
+     ],
+     "slope": 1.04,
+     "slope_ci": [
+      0.27,
+      1.52
+     ],
+     "r_logkl_logtok": 0.79,
+     "rho_excl_sinhala": -0.34,
+     "rho_ci": [
+      -0.55,
+      0.02
+     ],
+     "factor": 1.41,
+     "n_excl": 10
+    },
+    "Q3_K_M": {
+     "n": 12,
+     "models": [
+      "llama31-8b"
+     ],
+     "slope": 1.04,
+     "slope_ci": [
+      0.21,
+      1.57
+     ],
+     "r_logkl_logtok": 0.76,
+     "rho_excl_sinhala": -0.23,
+     "rho_ci": [
+      -0.46,
+      0.16
+     ],
+     "factor": 1.26,
+     "n_excl": 10
+    },
+    "Q4_K_M-imat": {
+     "n": 12,
+     "models": [
+      "llama31-8b"
+     ],
+     "slope": 1.02,
+     "slope_ci": [
+      0.26,
+      1.5
+     ],
+     "r_logkl_logtok": 0.78,
+     "rho_excl_sinhala": -0.31,
+     "rho_ci": [
+      -0.52,
+      0.05
+     ],
+     "factor": 1.36,
+     "n_excl": 10
+    },
+    "Q3_K_M-imat": {
+     "n": 12,
+     "models": [
+      "llama31-8b"
+     ],
+     "slope": 1.03,
+     "slope_ci": [
+      0.22,
+      1.55
+     ],
+     "r_logkl_logtok": 0.76,
+     "rho_excl_sinhala": -0.25,
+     "rho_ci": [
+      -0.47,
+      0.13
+     ],
+     "factor": 1.29,
+     "n_excl": 10
+    },
+    "Q4_K_M-imatx": {
+     "n": 12,
+     "models": [
+      "llama31-8b"
+     ],
+     "slope": 1.02,
+     "slope_ci": [
+      0.22,
+      1.51
+     ],
+     "r_logkl_logtok": 0.77,
+     "rho_excl_sinhala": -0.31,
+     "rho_ci": [
+      -0.53,
+      0.07
+     ],
+     "factor": 1.36,
+     "n_excl": 10
+    },
+    "Q3_K_M-imatx": {
+     "n": 12,
+     "models": [
+      "llama31-8b"
+     ],
+     "slope": 1.05,
+     "slope_ci": [
+      0.24,
+      1.57
+     ],
+     "r_logkl_logtok": 0.77,
+     "rho_excl_sinhala": -0.28,
+     "rho_ci": [
+      -0.49,
+      0.09
+     ],
+     "factor": 1.33,
+     "n_excl": 10
+    }
    }
   },
   "P9c_holds": true

@@ -54,22 +54,39 @@ Token ratio native/romanized (Q8_0, new languages): {"gemma3-12b": {"gu": 0.99, 
 
 P8a (top-32 >= 80% of full KL everywhere): False (min 0.554). P8b (rho within 0.05, sign kept): False (max |diff| 0.587).
 
-## Run 8: script-matched importance matrix (gemma3-12b)
+## Run 8: script-matched importance matrix (gemma3-12b, llama31-8b)
 
-Q8_0 rerun vs reference: {"n": 10920, "max_abs_dnll": 0.0005, "pred_agree": 1.0}
+Q8_0 rerun vs reference: {"n": 21840, "max_abs_dnll": 0.0005, "pred_agree": 1.0}
 
-P9a (lower than plain in every cell): True (54 of 54); exceptions {}; medians {"gemma3-12b|Q3_K_M": 0.675, "gemma3-12b|Q4_K_M": 0.592}
+P9a (lower than plain in every cell): True (108 of 108); exceptions {}; medians {"gemma3-12b|Q3_K_M": 0.675, "gemma3-12b|Q4_K_M": 0.592, "llama31-8b|Q3_K_M": 0.796, "llama31-8b|Q4_K_M": 0.845}
 
-P9b (mean KL ratio script-matched / English imatrix < 1, non-English variants): True {"gemma3-12b|Q3_K_M": 0.925, "gemma3-12b|Q4_K_M": 0.929}; by script {"gemma3-12b|Q3_K_M|native": 0.926, "gemma3-12b|Q3_K_M|romanized": 0.923, "gemma3-12b|Q4_K_M|native": 0.942, "gemma3-12b|Q4_K_M|romanized": 0.915}; English {"gemma3-12b|Q3_K_M": 0.972, "gemma3-12b|Q4_K_M": 1.007}
+P9b (mean KL ratio script-matched / English imatrix < 1, non-English variants): True {"gemma3-12b|Q3_K_M": 0.925, "gemma3-12b|Q4_K_M": 0.929, "llama31-8b|Q3_K_M": 0.976, "llama31-8b|Q4_K_M": 0.976}; by script {"gemma3-12b|Q3_K_M|native": 0.926, "gemma3-12b|Q3_K_M|romanized": 0.923, "gemma3-12b|Q4_K_M|native": 0.942, "gemma3-12b|Q4_K_M|romanized": 0.915, "llama31-8b|Q3_K_M|native": 0.961, "llama31-8b|Q3_K_M|romanized": 0.991, "llama31-8b|Q4_K_M|native": 0.978, "llama31-8b|Q4_K_M|romanized": 0.975}; English {"gemma3-12b|Q3_K_M": 0.972, "gemma3-12b|Q4_K_M": 1.007, "llama31-8b|Q3_K_M": 1.024, "llama31-8b|Q4_K_M": 0.993}
 
 | config | points | slope [95% CI] | mean rho excl. Sinhala [95% CI] | factor |
 |---|---|---|---|---|
-| Q4_K_M | 12 | 2.13 [1.16, 3.79] | -0.23 [-0.42, +0.08] | x1.25 |
-| Q3_K_M | 12 | 2.00 [1.05, 3.66] | -0.17 [-0.36, +0.14] | x1.18 |
-| Q4_K_M-imat | 12 | 2.19 [1.21, 3.94] | -0.22 [-0.43, +0.11] | x1.25 |
-| Q3_K_M-imat | 12 | 2.10 [1.12, 3.90] | -0.21 [-0.42, +0.14] | x1.23 |
-| Q4_K_M-imatx | 12 | 2.14 [1.13, 3.93] | -0.20 [-0.41, +0.14] | x1.22 |
-| Q3_K_M-imatx | 12 | 2.06 [1.10, 3.82] | -0.20 [-0.40, +0.14] | x1.22 |
+| Q4_K_M | 24 | 1.05 [0.72, 1.42] | -0.29 [-0.44, +0.03] | x1.33 |
+| Q3_K_M | 24 | 1.08 [0.73, 1.48] | -0.20 [-0.37, +0.14] | x1.22 |
+| Q4_K_M-imat | 24 | 1.06 [0.73, 1.43] | -0.27 [-0.44, +0.07] | x1.31 |
+| Q3_K_M-imat | 24 | 1.09 [0.75, 1.49] | -0.23 [-0.40, +0.12] | x1.26 |
+| Q4_K_M-imatx | 24 | 1.04 [0.70, 1.43] | -0.25 [-0.43, +0.09] | x1.29 |
+| Q3_K_M-imatx | 24 | 1.07 [0.73, 1.47] | -0.24 [-0.41, +0.11] | x1.27 |
 
 P9c (rho stays negative at Q4_K_M): True
+
+Per model (exploratory):
+
+| model | config | points | slope [95% CI] | mean rho excl. Sinhala [95% CI] | factor |
+|---|---|---|---|---|---|
+| gemma3-12b | Q4_K_M | 12 | 2.13 [1.16, 3.79] | -0.23 [-0.42, +0.08] | x1.25 |
+| gemma3-12b | Q3_K_M | 12 | 2.00 [1.05, 3.66] | -0.17 [-0.36, +0.14] | x1.18 |
+| gemma3-12b | Q4_K_M-imat | 12 | 2.19 [1.21, 3.94] | -0.22 [-0.43, +0.11] | x1.25 |
+| gemma3-12b | Q3_K_M-imat | 12 | 2.10 [1.12, 3.90] | -0.21 [-0.42, +0.14] | x1.23 |
+| gemma3-12b | Q4_K_M-imatx | 12 | 2.14 [1.13, 3.93] | -0.20 [-0.41, +0.14] | x1.22 |
+| gemma3-12b | Q3_K_M-imatx | 12 | 2.06 [1.10, 3.82] | -0.20 [-0.40, +0.14] | x1.22 |
+| llama31-8b | Q4_K_M | 12 | 1.04 [0.27, 1.52] | -0.34 [-0.55, +0.02] | x1.41 |
+| llama31-8b | Q3_K_M | 12 | 1.04 [0.21, 1.57] | -0.23 [-0.46, +0.16] | x1.26 |
+| llama31-8b | Q4_K_M-imat | 12 | 1.02 [0.26, 1.50] | -0.31 [-0.52, +0.05] | x1.36 |
+| llama31-8b | Q3_K_M-imat | 12 | 1.03 [0.22, 1.55] | -0.25 [-0.47, +0.13] | x1.29 |
+| llama31-8b | Q4_K_M-imatx | 12 | 1.02 [0.22, 1.51] | -0.31 [-0.53, +0.07] | x1.36 |
+| llama31-8b | Q3_K_M-imatx | 12 | 1.05 [0.24, 1.57] | -0.28 [-0.49, +0.09] | x1.33 |
 

@@ -210,6 +210,11 @@ def run8(base, N, L):
         s = R.stats(P, cfg)
         if s:
             M.setdefault("rho", {})[cfg] = s
+    for m in models:
+        for cfg in ["Q4_K_M", "Q3_K_M", "Q4_K_M-imat", "Q3_K_M-imat", "Q4_K_M-imatx", "Q3_K_M-imatx"]:
+            s = R.stats(P[P.model == m], cfg)
+            if s:
+                M.setdefault("rho_by_model", {}).setdefault(m, {})[cfg] = s
     M["P9c_holds"] = bool(M["rho"]["Q4_K_M-imatx"]["rho_excl_sinhala"] < 0)
     L.append(f"Q8_0 rerun vs reference: {json.dumps(M['check_q8_rerun'])}")
     L.append(f"\nP9a (lower than plain in every cell): {M['P9a_holds']} ({M['cells']['n_lower_than_plain']} of {M['cells']['n_cells']}); "
@@ -220,6 +225,11 @@ def run8(base, N, L):
     for cfg, s in M["rho"].items():
         L.append(f"| {cfg} | {s['n']} | {fmt(s)} |")
     L.append(f"\nP9c (rho stays negative at Q4_K_M): {M['P9c_holds']}\n")
+    L.append("Per model (exploratory):\n\n| model | config | points | slope [95% CI] | mean rho excl. Sinhala [95% CI] | factor |\n|---|---|---|---|---|---|")
+    for m, d in M.get("rho_by_model", {}).items():
+        for cfg, s in d.items():
+            L.append(f"| {m} | {cfg} | {s['n']} | {fmt(s)} |")
+    L.append("")
     N["run8"] = M
 
 
