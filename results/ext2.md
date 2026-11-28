@@ -54,3 +54,22 @@ Token ratio native/romanized (Q8_0, new languages): {"gemma3-12b": {"gu": 0.99, 
 
 P8a (top-32 >= 80% of full KL everywhere): False (min 0.554). P8b (rho within 0.05, sign kept): False (max |diff| 0.587).
 
+## Run 8: script-matched importance matrix (gemma3-12b)
+
+Q8_0 rerun vs reference: {"n": 10920, "max_abs_dnll": 0.0005, "pred_agree": 1.0}
+
+P9a (lower than plain in every cell): True (54 of 54); exceptions {}; medians {"gemma3-12b|Q3_K_M": 0.675, "gemma3-12b|Q4_K_M": 0.592}
+
+P9b (mean KL ratio script-matched / English imatrix < 1, non-English variants): True {"gemma3-12b|Q3_K_M": 0.925, "gemma3-12b|Q4_K_M": 0.929}; by script {"gemma3-12b|Q3_K_M|native": 0.926, "gemma3-12b|Q3_K_M|romanized": 0.923, "gemma3-12b|Q4_K_M|native": 0.942, "gemma3-12b|Q4_K_M|romanized": 0.915}; English {"gemma3-12b|Q3_K_M": 0.972, "gemma3-12b|Q4_K_M": 1.007}
+
+| config | points | slope [95% CI] | mean rho excl. Sinhala [95% CI] | factor |
+|---|---|---|---|---|
+| Q4_K_M | 12 | 2.13 [1.16, 3.79] | -0.23 [-0.42, +0.08] | x1.25 |
+| Q3_K_M | 12 | 2.00 [1.05, 3.66] | -0.17 [-0.36, +0.14] | x1.18 |
+| Q4_K_M-imat | 12 | 2.19 [1.21, 3.94] | -0.22 [-0.43, +0.11] | x1.25 |
+| Q3_K_M-imat | 12 | 2.10 [1.12, 3.90] | -0.21 [-0.42, +0.14] | x1.23 |
+| Q4_K_M-imatx | 12 | 2.14 [1.13, 3.93] | -0.20 [-0.41, +0.14] | x1.22 |
+| Q3_K_M-imatx | 12 | 2.06 [1.10, 3.82] | -0.20 [-0.40, +0.14] | x1.22 |
+
+P9c (rho stays negative at Q4_K_M): True
+
