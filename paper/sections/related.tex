@@ -9,7 +9,7 @@ None of these studies hold the language fixed while varying the script.
 
 \paragraph{Calibration language and mixed precision.}
 Calibrating quantizers on the target language helps, especially at low bit-widths \citep{chimoto2026calibrating,marie2025uneven,waskito2026multilinguality}, and language-targeted mixed precision lets 2-bit models approach 3-bit quality \citep{waskito2026multilinguality}.
-We use quantizers \emph{without} calibration data (no importance matrix), so that no script is favoured by construction.
+We use quantizers \emph{without} calibration data (no importance matrix), so that no script is favoured.
 
 \paragraph{KV-cache compression.}
 KV-cache quantization \citep{liu2024kivi,hooper2024kvquant} and rotation-based outlier removal \citep{ashkboos2024quarot} are evaluated almost only on English benchmarks.

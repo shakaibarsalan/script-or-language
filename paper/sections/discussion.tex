@@ -1,7 +1,7 @@
 \section{Discussion}
 \paragraph{Tokens explain most of the passage-level gap.}
 Our results narrow the claim that non-Latin scripts suffer more under quantization.
-At the level of distributional divergence over a passage, much of the difference between scripts is accounted for by token count: a script that needs more tokens for the same content accumulates proportionally more divergence.
+At the level of distributional divergence over a passage, much of the difference between scripts is accounted for by token count: a script that needs more tokens for the same content accumulates more divergence, in proportion for most of our languages but only about half as fast on six Dakshina languages added later.
 
 \paragraph{But not the per-token or answer-level gap.}
 Two findings show that token count is not the whole story.
@@ -14,10 +14,10 @@ For Urdu on Belebele, Perso-Arabic input diverged less than Roman Urdu in all fo
 \section{Conclusion}
 We held language and content fixed and varied the script.
 \begin{itemize}
-\item Passage-level quantization damage grows in proportion to the number of tokens a script needs.
-\item Latin-script text carries a per-token penalty of about 20--30\% in four models (Sinhala excluded), half explained by reference uncertainty; across seven models it is model-dependent.
+\item Passage-level damage grows with the number of tokens a script needs, mostly in proportion.
+\item Latin-script text carries a per-token penalty of about 20--30\% in four models (Sinhala excluded), half explained by reference uncertainty; it is model-dependent (16\% over all 13 languages).
 \item Answers on romanized text flip several times as often in all seven models.
-\item An English importance matrix lowers divergence for nearly every script and leaves the per-token penalty unchanged.
+\item An English importance matrix lowers divergence for nearly every script but leaves the penalty unchanged.
 \item KV-cache sensitivity varies strongly between models, so a quantized cache should be validated per model; Gemma-4's value cache is fragile in two runtimes.
 \end{itemize}
 We will release the harness, quantized-model recipes and per-item results.

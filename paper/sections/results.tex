@@ -97,7 +97,7 @@ Gemma-4's per-token KL is 0.765, against 0.123 for Gemma-3 ($6.2\times$) and 0.0
 The value cache again carries the excess: with only values quantized, Gemma-4's KL is $32\times$ Gemma-3's; with only keys, $3.0\times$.
 Quantizing only the 8 global layers, or only the 40 sliding-window layers, gives about $6\times$ in both cases.
 Two independent implementations agree, so we attribute Gemma-4's KV-cache fragility to the model, not to llama.cpp.
-Across scripts, the KV-cache residual matches the weight-quantization one.
+Across scripts, the KV-cache residual matches the weight residual.
 
 \begin{figure}[t]
 \centering
@@ -108,5 +108,6 @@ Across scripts, the KV-cache residual matches the weight-quantization one.
 
 \subsection{Replication and importance-matrix quantization}\label{sec:replication}
 For three further models (36 points), two of three predictions held: the slope is $1.04$ [$0.80$, $1.13$] at \qfour, and at \qthree\ romanized answers flip more often in every new model ($2.4$--$3.4\times$).
-The per-token residual held only in sign: $-0.17$ [$-0.34$, $+0.08$] pooled, $-0.35$ for Qwen3-8B and $-0.04$ for Mistral-Nemo. Over all seven models it is $-0.21$ [$-0.34$, $+0.00$] at \qfour\ and $-0.22$ [$-0.34$, $-0.03$] with KV q4\_0.
+The per-token residual held only in sign: $-0.17$ [$-0.34$, $+0.08$] pooled, $-0.35$ for Qwen3-8B and $-0.04$ for Mistral-Nemo.
+On six more Dakshina languages, run for all seven models, the residual is negative as predicted ($-0.06$ [$-0.11$, $-0.01$] at \qfour), but the slope is $0.52$ [$0.42$, $0.66$], against our prediction of 1. Over all seven models and 13 languages, the residual is $-0.15$ [$-0.25$, $-0.02$] at \qfour\ and $-0.16$ [$-0.26$, $-0.04$] with KV q4\_0.
 An English importance matrix, tested on the four original models, lowered KL in 214 of 216 model, variant and configuration cells and left the penalty unchanged ($-0.24$ with and without it at \qfour; Appendix~\ref{app:replication}).

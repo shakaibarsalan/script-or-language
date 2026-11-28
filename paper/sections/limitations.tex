@@ -1,5 +1,5 @@
 \begin{itemize}
-\item \textbf{Tokenizer is confounded with model.} The fertility crossover compares models that also differ in data, size and architecture; a within-model manipulation of segmentation would separate the two more cleanly.
+\item \textbf{Tokenizer is confounded with model.} The fertility crossover compares models that also differ in data, size and architecture; a within-model change of segmentation would separate them.
 \item \textbf{Scope.} Seven instruction-tuned 4--12B models in one runtime family; only the KV-cache comparison was repeated in a second runtime (mlx-lm, 25 items).
 \item \textbf{Quantizers.} Besides plain K-quants we test one English importance matrix on the four original models; other calibration sets and quantizers (GPTQ, AWQ) may differ.
 \item \textbf{Metric.} The reference is \qeight\ (a BF16 reference moves $\rho$ by at most $0.025$ in two models; Appendix~\ref{app:replication}); KL is a top-32 lower bound whose gap to full-vocabulary KL may differ across scripts. We score prefill only.
