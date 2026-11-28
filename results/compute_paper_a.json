@@ -24,11 +24,20 @@
  },
  "kaggle_t4x2_session_hours_extension_total": 30.3,
  "kaggle_t4x2_session_hours_failed": 1.4,
- "kaggle_t4x2_session_hours_total_all": 61.4,
+ "kaggle_t4x2_session_hours_total_all": 78.6,
  "note_bf16ref": "BF16 reference check (26 Nov) on the Apple M1 Pro, llama.cpp Metal: sum of the scoring seconds in results/raw/mac-bf16ref/*_meta.json (BF16, Q8_0, Q4_K_M, Q3_K_M per model); model loading not included.",
  "mac_m1pro_hours_bf16ref": {
   "llama31-8b": 6.77,
   "qwen35-9b": 5.88
  },
- "mac_m1pro_hours_bf16ref_total": 12.7
+ "mac_m1pro_hours_bf16ref_total": 12.7,
+ "note_ext2": "Second extension runs (28-29 Nov): session hours = last timestamp in each Kaggle kernel log (results/raw/*/sol-*.log). Copies deleted while still QUEUED never ran and used no quota; CPU-only kernels (Dakshina prep, quantization, imatrix builds) used no GPU quota. No failed GPU runs.",
+ "kaggle_t4x2_session_hours_ext2": {
+  "dak2_six_more_languages_7_models": 3.82,
+  "fullkl_llama31_8b": 3.56,
+  "fullkl_gemma3_12b": 4.61,
+  "imatx_score_gemma3_12b": 2.7,
+  "imatx_score_llama31_8b": 2.51
+ },
+ "kaggle_t4x2_session_hours_ext2_total": 17.2
 }

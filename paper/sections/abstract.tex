@@ -1,10 +1,10 @@
-Quantized language models are reported to lose more quality in low-resource, non-Latin-script languages, but script, language, tokenizer fertility and the model's knowledge of the language are confounded.
-We use \emph{digraphic} languages, where the same human-written content exists in two scripts (Urdu in Perso-Arabic and Roman script; Hindi, Bengali, Nepali and Sinhala in native and Latin script; Arabic and Arabizi), as a natural experiment that holds language and content fixed and varies the script.
+Quantized language models reportedly lose more quality in low-resource, non-Latin-script languages, but script, language, tokenizer fertility and the model's knowledge of the language are confounded.
+We use \emph{digraphic} languages, where the same human-written content exists in two scripts (Urdu in Perso-Arabic and Roman script; Hindi, Bengali, Nepali and Sinhala in native and Latin script; Arabic and Arabizi), as a natural experiment that fixes language and content and varies the script.
 We cross these pairs with open-weight models whose tokenizers order the two scripts differently: native script needs up to $3.9\times$ more tokens than romanized text for Llama-3.1 and fewer for Gemma-3/4 in every pair except Sinhala.
 We measure the KL divergence of GGUF weight and llama.cpp KV-cache quantization from a \texttt{Q8\_0} reference.
 At the passage level, divergence grows with token count: the slope of the log native/romanized KL ratio on the log token ratio is $1.07$--$1.23$ (95\% CIs include 1) in four models and $1.01$--$1.10$ in three others, but only $0.41$--$0.63$ on six added languages (predictions fixed in advance).
 Beyond token count, and excluding Sinhala, Latin-script text diverges $1.19$--$1.29\times$ more per token in the four original models (language-clustered CIs exclude zero at 4-bit weights and for the KV cache); matching tokens on reference surprisal removes about half of this, and it also appears where Latin is the standard orthography.
-In the three further models it is model-dependent (absent in Mistral-Nemo); over seven models and 13 languages, its CIs exclude zero at 4-bit weights and for the KV cache.
-At 3 bits, answers on romanized text flip 2.4--4.2$\times$ as often in all seven models.
-An English importance matrix lowers divergence for nearly every script without removing the penalty.
+In three further models it is model-dependent (absent in Mistral-Nemo); over seven models and 13 languages, its CIs again exclude zero in both settings.
+At 3 bits, romanized answers flip 2.4--4.2$\times$ as often in all seven models.
+Importance matrices (English or script-matched) lower divergence but keep the penalty, which full-vocabulary KL enlarges in two models.
 A 4-bit KV cache damages Gemma-4 4.7$\times$ as much as Gemma-3 in llama.cpp and 6.2$\times$ in MLX, mostly through the value cache.
