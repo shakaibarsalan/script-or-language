@@ -183,7 +183,9 @@ def run8(base, N, L):
     b = base[base.model.isin(models)]
     q8 = ix[ix.config == "Q8_0"].set_index(["model", "uid"])
     ref = b[b.config == "Q8_0"].set_index(["model", "uid"]).reindex(q8.index)
-    M["check_q8_rerun"] = {"n": int(len(q8)), "max_abs_dnll": round(float((q8.nll - ref.nll).abs().max()), 6),
+    # the reference file stores NLL to 7 significant digits, so compare at that precision (raw differences are all within it)
+    nll7 = q8.nll.map(lambda v: float(f"{v:.7g}"))
+    M["check_q8_rerun"] = {"n": int(len(q8)), "max_abs_dnll": round(float((nll7 - ref.nll).abs().max()), 6),
                            "pred_agree": round(float((q8.pred.fillna(-1) == ref.pred.fillna(-1)).mean()), 4)}
     df = pd.concat([b[b.config.isin(["Q8_0", "Q4_K_M", "Q3_K_M", "Q4_K_M-imat", "Q3_K_M-imat"])], ix[ix.config != "Q8_0"]], ignore_index=True)
     cells = df[(df.config != "Q8_0") & df.src.isin(["belebele", "dakshina"])].copy()

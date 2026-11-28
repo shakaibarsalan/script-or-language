@@ -640,7 +640,7 @@
   ],
   "check_q8_rerun": {
    "n": 21840,
-   "max_abs_dnll": 0.0005,
+   "max_abs_dnll": 0.0,
    "pred_agree": 1.0
   },
   "cells": {

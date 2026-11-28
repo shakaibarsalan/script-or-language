@@ -56,7 +56,7 @@ P8a (top-32 >= 80% of full KL everywhere): False (min 0.554). P8b (rho within 0.
 
 ## Run 8: script-matched importance matrix (gemma3-12b, llama31-8b)
 
-Q8_0 rerun vs reference: {"n": 21840, "max_abs_dnll": 0.0005, "pred_agree": 1.0}
+Q8_0 rerun vs reference: {"n": 21840, "max_abs_dnll": 0.0, "pred_agree": 1.0}
 
 P9a (lower than plain in every cell): True (108 of 108); exceptions {}; medians {"gemma3-12b|Q3_K_M": 0.675, "gemma3-12b|Q4_K_M": 0.592, "llama31-8b|Q3_K_M": 0.796, "llama31-8b|Q4_K_M": 0.845}
 
