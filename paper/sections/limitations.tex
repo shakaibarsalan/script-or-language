@@ -1,7 +1,7 @@
 \begin{itemize}
 \item \textbf{Tokenizer is confounded with model.} The fertility crossover compares models that also differ in data, size and architecture; a within-model change of segmentation would separate them.
 \item \textbf{Scope.} Seven instruction-tuned 4--12B models in one runtime family; only the KV-cache comparison was repeated in a second runtime (mlx-lm, 25 items).
-\item \textbf{Quantizers.} Besides plain K-quants we test one English importance matrix on the four original models; other calibration sets and quantizers (GPTQ, AWQ) may differ.
+\item \textbf{Quantizers.} Besides plain K-quants we test English and script-matched importance matrices (on four and two models); other quantizers (GPTQ, AWQ) may differ.
 \item \textbf{Metric.} The reference is \qeight\ (a BF16 reference moves $\rho$ by at most $0.025$ in two models; Appendix~\ref{app:replication}); KL is a top-32 lower bound whose gap to full-vocabulary KL may differ across scripts. We score prefill only.
 \item \textbf{Data.} Each romanized passage has a single romanization; natural romanized writing varies more.
 \item \textbf{Analysis.} Only the kill test and the predictions in Appendix~\ref{app:replication} were fixed in advance; the rest, including excluding Sinhala, is exploratory. Several FLORES-200 pairs are near floor.

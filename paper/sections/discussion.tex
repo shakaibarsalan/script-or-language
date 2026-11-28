@@ -17,7 +17,7 @@ We held language and content fixed and varied the script.
 \item Passage-level damage grows with the number of tokens a script needs, mostly in proportion.
 \item Latin-script text carries a per-token penalty of about 20--30\% in four models (Sinhala excluded), half explained by reference uncertainty; it is model-dependent (16\% over all 13 languages).
 \item Answers on romanized text flip several times as often in all seven models.
-\item An English importance matrix lowers divergence for nearly every script but leaves the penalty unchanged.
+\item An importance matrix, English or script-matched, lowers divergence for nearly every script but leaves the penalty in place.
 \item KV-cache sensitivity varies strongly between models, so a quantized cache should be validated per model; Gemma-4's value cache is fragile in two runtimes.
 \end{itemize}
 We will release the harness, quantized-model recipes and per-item results.
