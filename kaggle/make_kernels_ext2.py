@@ -21,6 +21,8 @@ sys.path.insert(0, HERE)
 import make_kernels as K  # noqa: E402  (templates, MODELS, cfg_list; importing writes nothing)
 
 A1, A2 = "KAGGLE_USER_1", "KAGGLE_USER_2"
+# accounts 5 and 6 rebuild their own inputs with CPU kernels (their outputs are private)
+A5, A6 = "KAGGLE_USER_5", "KAGGLE_USER_6"
 
 
 def wheel(user):
@@ -429,7 +431,15 @@ if __name__ == "__main__":
         write(A1, "", f"sol-fullkl-{mk}",
               K.KILL_TEMPLATE.format(mode="full", jobs={"0,1": fullkl_job(mk)}, selection=sel2, worker_src=WS_FULLKL),
               gpu=True, kernel_sources=quant_sources(A1, [mk]), dataset_sources=[wheel(A1)])
-    # run 8 (acct 2)
+    # run 7 first copy (acct 6): plain quants rebuilt on CPU, then the same GPU kernel
+    for mk in FULLKL_MODELS:
+        fam, r, f, _, _, _ = K.MODELS[mk]
+        write(A6, "acct6", f"sol-quant-{mk}",
+              K.QUANT_TEMPLATE.format(model=mk, repo=r, file=f, types=["Q4_K_M", "Q3_K_M"], commit=K.QUANT_COMMIT[mk]), gpu=False)
+        write(A6, "acct6", f"sol-fullkl-{mk}",
+              K.KILL_TEMPLATE.format(mode="full", jobs={"0,1": fullkl_job(mk)}, selection=sel2, worker_src=WS_FULLKL),
+              gpu=True, kernel_sources=[f"{A6}/sol-quant-{mk}"], dataset_sources=[wheel(A6)])
+    # run 8 (acct 2, and the first copy on acct 5, whose wheel dataset also holds dakshina_sel.json)
     eval_flores = sorted(set(D.BELEBELE_VARIANTS) | set(D.FLORES_VARIANTS))
     for mk in IMATX_MODELS:
         fam, r, f, q8r, q8f, _ = K.MODELS[mk]
@@ -440,3 +450,10 @@ if __name__ == "__main__":
         write(A2, "acct2", f"sol-imatx-score-{mk}",
               K.KILL_TEMPLATE.format(mode="full", jobs=imatx_jobs(mk), selection=sel2, worker_src=WS2), gpu=True,
               kernel_sources=[f"{A2}/sol-imatx-{mk}", f"{A2}/sol-dakshina-prep"], dataset_sources=[wheel(A2)])
+        write(A5, "acct5", f"sol-imatx-{mk}",
+              IMATX_TEMPLATE.format(model=mk, repo=r, file=f, q8repo=q8r, q8file=q8f, commit=K.QUANT_COMMIT[mk],
+                                    chunks=K.IMAT_CHUNKS, per_bucket=200, eval_flores=eval_flores),
+              gpu=False, dataset_sources=[wheel(A5)])
+        write(A5, "acct5", f"sol-imatx-score-{mk}",
+              K.KILL_TEMPLATE.format(mode="full", jobs=imatx_jobs(mk), selection=sel2, worker_src=WS2), gpu=True,
+              kernel_sources=[f"{A5}/sol-imatx-{mk}"], dataset_sources=[wheel(A5)])
