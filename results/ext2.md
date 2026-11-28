@@ -26,3 +26,31 @@ rho on the new languages by language (mean over models): {"Q4_K_M": {"gujarati":
 
 Token ratio native/romanized (Q8_0, new languages): {"gemma3-12b": {"gu": 0.99, "kn": 1.01, "ml": 0.95, "mr": 0.82, "ta": 0.73, "te": 1.0}, "gemma3-4b": {"gu": 0.99, "kn": 1.01, "ml": 0.95, "mr": 0.82, "ta": 0.73, "te": 1.0}, "gemma4-12b": {"gu": 0.99, "kn": 1.01, "ml": 0.95, "mr": 0.82, "ta": 0.73, "te": 1.0}, "llama31-8b": {"gu": 3.58, "kn": 4.05, "ml": 3.97, "mr": 1.42, "ta": 3.21, "te": 4.13}, "nemo-12b": {"gu": 1.32, "kn": 1.08, "ml": 1.2, "mr": 1.16, "ta": 0.98, "te": 1.18}, "qwen3-8b": {"gu": 3.13, "kn": 3.17, "ml": 3.19, "mr": 2.36, "ta": 2.56, "te": 3.46}, "qwen35-9b": {"gu": 1.52, "kn": 1.52, "ml": 1.45, "mr": 1.28, "ta": 1.18, "te": 1.51}}
 
+## Run 7: full-vocabulary KL (200 kill-test passages x 15 variants)
+
+### llama31-8b Q3_K_M: top-32/full KL 0.554-0.996 by variant (min sin_Latn); rho max |full - top32| 0.587; mean rho excl. Sinhala -0.349 (top-32) vs -0.573 (full); tail mass/token first vs second script [0.0703, 0.2752]; check vs week-2 {"median_abs_rel": 0.0, "max_abs_rel": 0.0, "same_tokens": true}
+
+| pair | rho top-32 | rho full | diff |
+|---|---|---|---|
+| urd | -0.510 | -0.669 | -0.158 |
+| hin | -0.509 | -0.645 | -0.136 |
+| ben | -0.580 | -1.006 | -0.426 |
+| npi | +0.101 | -0.199 | -0.299 |
+| sin | +0.616 | +0.029 | -0.587 |
+| arb | -0.247 | -0.347 | -0.100 |
+| zho | -0.081 | -0.086 | -0.005 |
+
+### llama31-8b Q4_K_M: top-32/full KL 0.558-0.996 by variant (min sin_Latn); rho max |full - top32| 0.579; mean rho excl. Sinhala -0.443 (top-32) vs -0.666 (full); tail mass/token first vs second script [0.0703, 0.2752]; check vs week-2 {"median_abs_rel": 0.0, "max_abs_rel": 0.0, "same_tokens": true}
+
+| pair | rho top-32 | rho full | diff |
+|---|---|---|---|
+| urd | -0.594 | -0.755 | -0.161 |
+| hin | -0.575 | -0.714 | -0.139 |
+| ben | -0.685 | -1.100 | -0.415 |
+| npi | +0.049 | -0.257 | -0.306 |
+| sin | +0.415 | -0.164 | -0.579 |
+| arb | -0.410 | -0.507 | -0.097 |
+| zho | -0.079 | -0.084 | -0.005 |
+
+P8a (top-32 >= 80% of full KL everywhere): False (min 0.554). P8b (rho within 0.05, sign kept): False (max |diff| 0.587).
+

@@ -439,5 +439,198 @@
     "te": 1.51
    }
   }
+ },
+ "run7": {
+  "llama31-8b|Q3_K_M": {
+   "n_items": 3000,
+   "n_passages": 200,
+   "check_top32_vs_week2": {
+    "median_abs_rel": 0.0,
+    "max_abs_rel": 0.0,
+    "same_tokens": true
+   },
+   "full_ge_top32_all_items": true,
+   "top32_over_full_by_variant": {
+    "arb_Arab": 0.833,
+    "arb_Latn": 0.754,
+    "ben_Beng": 0.996,
+    "ben_Latn": 0.65,
+    "eng_Latn": 0.826,
+    "hin_Deva": 0.927,
+    "hin_Latn": 0.81,
+    "npi_Deva": 0.9,
+    "npi_Latn": 0.667,
+    "sin_Latn": 0.554,
+    "sin_Sinh": 0.996,
+    "urd_Arab": 0.884,
+    "urd_Latn": 0.755,
+    "zho_Hans": 0.833,
+    "zho_Hant": 0.829
+   },
+   "top32_over_full_min": 0.554,
+   "top32_over_full_min_variant": "sin_Latn",
+   "top32_over_full_max": 0.996,
+   "tail_mass_per_token_by_variant": {
+    "arb_Arab": 0.1557,
+    "arb_Latn": 0.2196,
+    "ben_Beng": 0.0023,
+    "ben_Latn": 0.359,
+    "eng_Latn": 0.0917,
+    "hin_Deva": 0.0475,
+    "hin_Latn": 0.1589,
+    "npi_Deva": 0.078,
+    "npi_Latn": 0.3491,
+    "sin_Latn": 0.4591,
+    "sin_Sinh": 0.0019,
+    "urd_Arab": 0.0747,
+    "urd_Latn": 0.2371,
+    "zho_Hans": 0.132,
+    "zho_Hant": 0.1434
+   },
+   "tail_mass_mean_first_vs_second": [
+    0.0703,
+    0.2752
+   ],
+   "rho": {
+    "urd": {
+     "top32": -0.51,
+     "full": -0.669,
+     "diff": -0.158
+    },
+    "hin": {
+     "top32": -0.509,
+     "full": -0.645,
+     "diff": -0.136
+    },
+    "ben": {
+     "top32": -0.58,
+     "full": -1.006,
+     "diff": -0.426
+    },
+    "npi": {
+     "top32": 0.101,
+     "full": -0.199,
+     "diff": -0.299
+    },
+    "sin": {
+     "top32": 0.616,
+     "full": 0.029,
+     "diff": -0.587
+    },
+    "arb": {
+     "top32": -0.247,
+     "full": -0.347,
+     "diff": -0.1
+    },
+    "zho": {
+     "top32": -0.081,
+     "full": -0.086,
+     "diff": -0.005
+    }
+   },
+   "rho_mean_excl_sin": {
+    "top32": -0.349,
+    "full": -0.573
+   },
+   "rho_max_abs_diff": 0.587
+  },
+  "llama31-8b|Q4_K_M": {
+   "n_items": 3000,
+   "n_passages": 200,
+   "check_top32_vs_week2": {
+    "median_abs_rel": 0.0,
+    "max_abs_rel": 0.0,
+    "same_tokens": true
+   },
+   "full_ge_top32_all_items": true,
+   "top32_over_full_by_variant": {
+    "arb_Arab": 0.822,
+    "arb_Latn": 0.746,
+    "ben_Beng": 0.996,
+    "ben_Latn": 0.658,
+    "eng_Latn": 0.817,
+    "hin_Deva": 0.921,
+    "hin_Latn": 0.802,
+    "npi_Deva": 0.892,
+    "npi_Latn": 0.657,
+    "sin_Latn": 0.558,
+    "sin_Sinh": 0.996,
+    "urd_Arab": 0.876,
+    "urd_Latn": 0.746,
+    "zho_Hans": 0.824,
+    "zho_Hant": 0.82
+   },
+   "top32_over_full_min": 0.558,
+   "top32_over_full_min_variant": "sin_Latn",
+   "top32_over_full_max": 0.996,
+   "tail_mass_per_token_by_variant": {
+    "arb_Arab": 0.1557,
+    "arb_Latn": 0.2196,
+    "ben_Beng": 0.0023,
+    "ben_Latn": 0.359,
+    "eng_Latn": 0.0917,
+    "hin_Deva": 0.0475,
+    "hin_Latn": 0.1589,
+    "npi_Deva": 0.078,
+    "npi_Latn": 0.3491,
+    "sin_Latn": 0.4591,
+    "sin_Sinh": 0.0019,
+    "urd_Arab": 0.0747,
+    "urd_Latn": 0.2371,
+    "zho_Hans": 0.132,
+    "zho_Hant": 0.1434
+   },
+   "tail_mass_mean_first_vs_second": [
+    0.0703,
+    0.2752
+   ],
+   "rho": {
+    "urd": {
+     "top32": -0.594,
+     "full": -0.755,
+     "diff": -0.161
+    },
+    "hin": {
+     "top32": -0.575,
+     "full": -0.714,
+     "diff": -0.139
+    },
+    "ben": {
+     "top32": -0.685,
+     "full": -1.1,
+     "diff": -0.415
+    },
+    "npi": {
+     "top32": 0.049,
+     "full": -0.257,
+     "diff": -0.306
+    },
+    "sin": {
+     "top32": 0.415,
+     "full": -0.164,
+     "diff": -0.579
+    },
+    "arb": {
+     "top32": -0.41,
+     "full": -0.507,
+     "diff": -0.097
+    },
+    "zho": {
+     "top32": -0.079,
+     "full": -0.084,
+     "diff": -0.005
+    }
+   },
+   "rho_mean_excl_sin": {
+    "top32": -0.443,
+    "full": -0.666
+   },
+   "rho_max_abs_diff": 0.579
+  },
+  "top32_over_full_min_all": 0.554,
+  "top32_over_full_min_all_pct": 55,
+  "rho_max_abs_diff_all": 0.587,
+  "P8a_holds": false,
+  "P8b_holds": false
  }
 }
