@@ -28,6 +28,30 @@ Token ratio native/romanized (Q8_0, new languages): {"gemma3-12b": {"gu": 0.99, 
 
 ## Run 7: full-vocabulary KL (200 kill-test passages x 15 variants)
 
+### gemma3-12b Q3_K_M: top-32/full KL 0.725-0.982 by variant (min sin_Latn); rho max |full - top32| 0.304; mean rho excl. Sinhala -0.387 (top-32) vs -0.462 (full); tail mass/token first vs second script [0.0337, 0.1233]; check vs week-2 {"median_abs_rel": 0.0, "max_abs_rel": 0.0, "same_tokens": true}
+
+| pair | rho top-32 | rho full | diff |
+|---|---|---|---|
+| urd | -0.271 | -0.340 | -0.069 |
+| hin | -0.586 | -0.620 | -0.034 |
+| ben | -0.271 | -0.381 | -0.110 |
+| npi | -0.354 | -0.463 | -0.109 |
+| sin | +0.532 | +0.228 | -0.304 |
+| arb | -0.451 | -0.507 | -0.056 |
+| zho | -0.101 | -0.097 | +0.004 |
+
+### gemma3-12b Q4_K_M: top-32/full KL 0.747-0.982 by variant (min sin_Latn); rho max |full - top32| 0.274; mean rho excl. Sinhala -0.468 (top-32) vs -0.541 (full); tail mass/token first vs second script [0.0337, 0.1233]; check vs week-2 {"median_abs_rel": 0.0, "max_abs_rel": 0.0, "same_tokens": true}
+
+| pair | rho top-32 | rho full | diff |
+|---|---|---|---|
+| urd | -0.386 | -0.453 | -0.066 |
+| hin | -0.636 | -0.667 | -0.031 |
+| ben | -0.359 | -0.465 | -0.106 |
+| npi | -0.408 | -0.511 | -0.103 |
+| sin | +0.559 | +0.285 | -0.274 |
+| arb | -0.551 | -0.609 | -0.058 |
+| zho | -0.127 | -0.122 | +0.005 |
+
 ### llama31-8b Q3_K_M: top-32/full KL 0.554-0.996 by variant (min sin_Latn); rho max |full - top32| 0.587; mean rho excl. Sinhala -0.349 (top-32) vs -0.573 (full); tail mass/token first vs second script [0.0703, 0.2752]; check vs week-2 {"median_abs_rel": 0.0, "max_abs_rel": 0.0, "same_tokens": true}
 
 | pair | rho top-32 | rho full | diff |
