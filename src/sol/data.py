@@ -87,6 +87,10 @@ CHAT["mistral"] = {
 DAKSHINA_URL = "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar"
 DAKSHINA_LANGS = {"ur": ("urd_Arab", "urd_Latn"), "sd": ("snd_Arab", "snd_Latn"), "pa": ("pan_Guru", "pan_Latn"),
                   "hi": ("hin_Deva", "hin_Latn"), "bn": ("ben_Beng", "ben_Latn"), "si": ("sin_Sinh", "sin_Latn")}
+# Second extension (28 Nov, run 6 in EXTENSION-25NOV.md): six more Dakshina languages, kept apart so that the
+# paper's main analyses (which iterate DAKSHINA_LANGS) are unchanged.
+DAKSHINA_LANGS_EXT = {"gu": ("guj_Gujr", "guj_Latn"), "kn": ("kan_Knda", "kan_Latn"), "ml": ("mal_Mlym", "mal_Latn"),
+                      "mr": ("mar_Deva", "mar_Latn"), "ta": ("tam_Taml", "tam_Latn"), "te": ("tel_Telu", "tel_Latn")}
 
 
 def fetch(url, path):
@@ -184,7 +188,7 @@ def build_dakshina_items(dak, family):
     pre = CHAT[family]["plain_prefix"]
     items = []
     for lang, rows in dak.items():
-        nat_v, rom_v = DAKSHINA_LANGS[lang]
+        nat_v, rom_v = {**DAKSHINA_LANGS, **DAKSHINA_LANGS_EXT}[lang]
         for r in rows:
             items.append({"src": "dakshina", "variant": nat_v, "key": str(r["idx"]), "prefix": pre,
                           "text": r["native"], "suffix": "", "answer": 0})
