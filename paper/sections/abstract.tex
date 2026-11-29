@@ -1,5 +1,5 @@
-Quantized language models are reported to lose more quality in non-Latin-script languages.
-Holding language and content fixed, we find that passage-level damage mostly follows token count, so whichever script a model's tokenizer splits into more tokens loses more, yet answers in the Latin-script version flip several times as often in every model, including Llama-3.1, whose tokenizer splits the native script more.
+Quantized language models are reported to lose more quality in non-Latin-script languages, but we find that, with language and content held fixed, passage-level damage mostly follows token count: whichever script a model's tokenizer splits into more tokens loses more.
+Yet answers in the Latin-script version flip several times as often in every model, including Llama-3.1, whose tokenizer splits the native script more.
 We use \emph{digraphic} languages, where the same human-written content exists in two scripts (Urdu, Hindi, Bengali, Nepali and Sinhala in native and Latin script; Arabic and Arabizi), and seven open-weight models whose tokenizers disagree on which script needs more tokens.
 Under GGUF weight and llama.cpp KV-cache quantization, the native/romanized ratio of KL divergence from a \texttt{Q8\_0} reference grows with the token ratio, with a slope near 1 for the original languages (95\% CIs include 1) but only about 0.5 on six languages added later, against our prediction.
 At 3 bits, romanized answers flip 2.4--4.2$\times$ as often in all seven models.
