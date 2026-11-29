@@ -4,5 +4,5 @@
 \item \textbf{Quantizers.} Besides plain K-quants we test English and script-matched importance matrices (on four and two models); other quantizers (GPTQ, AWQ) may differ.
 \item \textbf{Metric.} The reference is \qeight\ (a BF16 reference moves $\rho$ by at most $0.025$), and KL is a top-32 lower bound (full-vocabulary KL makes the penalty larger); both checks are on two models (Appendix~\ref{app:replication}). We score prefill only.
 \item \textbf{Data.} Each romanized passage has a single romanization; natural romanized writing varies more.
-\item \textbf{Analysis.} Only the kill test and the predictions in Appendix~\ref{app:replication} were fixed in advance; the rest, including excluding Sinhala, is exploratory. Several FLORES-200 pairs are near floor.
+\item \textbf{Analysis.} Only the kill test and the predictions in Appendix~\ref{app:replication} were fixed in advance; the rest, including excluding Sinhala, is exploratory. Several FLORES-200 languages are barely known to the models.
 \end{itemize}

@@ -1,6 +1,6 @@
 \section{Introduction}
 Quantization hurts some languages more than others, and non-Latin-script, lower-resource languages are reported to lose the most \citep{marchisio2024quantization,marie2025uneven,soualhi2026tax,thomas2026lcd}.
-We show that, with language and content held fixed, this is mostly a matter of token count: the script that a model's tokenizer splits into more tokens accumulates more divergence, whichever script that is, and beyond token count it is the Latin-script version, not the native one, that is more fragile.
+We show that, with language and content held fixed, passage-level damage mostly follows token count: the script that a model's tokenizer splits into more tokens accumulates more divergence, whichever script that is. Answers, however, flip several times as often in the Latin-script version, even for a tokenizer that splits the native script more.
 The question matters because most people who run a language model on their own laptop or phone run a quantized one: a GGUF file with 2--8-bit weights in llama.cpp \citep{llamacpp}, often with a quantized key--value (KV) cache.
 Earlier comparisons could not say \emph{why} some languages suffer more, since a language written in a non-Latin script is usually also lower-resource for the model, is split into more tokens \citep{petrov2023unfairness,ahia2023cost}, and is less well known by the full-precision model.
 
