@@ -1,11 +1,11 @@
 \section{Discussion}
 \paragraph{Tokens explain most of the passage-level gap.}
 Our results narrow the claim that non-Latin scripts suffer more under quantization.
-At the level of distributional divergence over a passage, much of the difference between scripts is accounted for by token count: a script that needs more tokens for the same content accumulates more divergence, in proportion for most of our languages but only about half as fast on six Dakshina languages added later.
+At the level of distributional divergence over a passage, much of the difference between scripts is accounted for by token count: a script that needs more tokens for the same content accumulates more divergence, in proportion for most of our languages but only about half as fast on six Dakshina languages added later. This evidence comes from comparing models: tokenizer and model change together, so it shows that the gap follows token count, not that segmentation alone causes it.
 
 \paragraph{But not the per-token or answer-level gap.}
 Two findings show that token count is not the whole story.
-First, per token, Latin-script text diverges more in the four original models. About half of this is explained by the reference model's uncertainty, and it also appears for standard Latin orthographies, where that explanation does not apply. It does not hold in every model, however: it is absent in Mistral-Nemo and weak in Gemma-4 and Gemma-3-4B.
+First, per token, Latin-script text diverges more in the four original models. About half of this is explained by the reference model's uncertainty, and after matching the rest is no longer significant, so we cannot fully separate script from the model's weaker familiarity with romanized text. It does appear, unreduced by matching, for standard Latin orthographies, where informal spelling is not the cause. It does not hold in every model, however: it is absent in Mistral-Nemo and weak in Gemma-4 and Gemma-3-4B.
 Second, at the level of answers, romanized text is clearly more fragile, whatever the tokenizer, in all seven models.
 
 \paragraph{Practical advice for Urdu.}

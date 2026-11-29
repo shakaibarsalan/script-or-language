@@ -19,23 +19,12 @@ We use the lowest-numbered question of every passage (488 items per variant) and
 Question and options are in the same variant as the passage.
 \textbf{Dakshina} \citep{roark2020dakshina} contains Wikipedia sentences romanized by annotators.
 We sample 300 test sentences of 8--40 words (seed 0) for each of Urdu, Sindhi, Punjabi (Gurmukhi), Hindi, Bengali and Sinhala.
-\textbf{FLORES-200} \citep{nllb2022} devtest provides seven more two-script pairs, of which we use 200 sentences:
-\begin{itemize}
-\item Acehnese, Banjar, Kanuri and Minangkabau in Arabic and Latin; Latin is the standard orthography for Acehnese, Banjar and Minangkabau;
-\item Kashmiri in Arabic and Devanagari;
-\item Tamasheq in Tifinagh and Latin;
-\item Arabic and romanized Arabic.
-\end{itemize}
+\textbf{FLORES-200} \citep{nllb2022} devtest provides seven more two-script pairs, of which we use 200 sentences: Acehnese, Banjar, Kanuri and Minangkabau in Arabic and Latin (Latin is the standard orthography for all but Kanuri), Kashmiri in Arabic and Devanagari, Tamasheq in Tifinagh and Latin, and Arabic and romanized Arabic.
 All data are CC-BY-SA-4.0.
 
 \subsection{Models and tokenizers}
 We use Llama-3.1-8B-Instruct \citep{llama3herd}, Qwen3.5-9B \citep{qwen35card}, Gemma-3-12B-it \citep{gemma3report} and Gemma-4-12B-it \citep{gemma4card}, which have three distinct tokenizers (Gemma-3 and Gemma-4 share one).
-Native/romanized token ratios (Table~\ref{tab:fertility}) are as follows; Arabic script needs fewer tokens than Arabizi for every tokenizer:
-\begin{itemize}
-\item Llama-3.1: $1.32$--$3.88$ (Arabic: $0.68$);
-\item Qwen3.5: $0.97$--$1.75$ (Arabic: $0.56$);
-\item Gemma-3/4: $0.64$--$0.89$, except Sinhala ($1.15$).
-\end{itemize}
+Native/romanized token ratios (Table~\ref{tab:fertility}) are $1.32$--$3.88$ for Llama-3.1, $0.97$--$1.75$ for Qwen3.5 and $0.64$--$0.89$ for Gemma-3/4 (Sinhala $1.15$); Arabic script needs fewer tokens than Arabizi for every tokenizer ($0.68$ for Llama-3.1, $0.56$ for Qwen3.5).
 Because tokenizer and model change together, the crossover separates script from token count only across models, not within one model; we return to this in the Limitations.
 Three further models form a replication set (\S\ref{sec:replication}): Qwen3-8B \citep{qwen3report}, Mistral-Nemo-12B \citep{mistralnemo} and Gemma-3-4B.
 

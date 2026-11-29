@@ -10,7 +10,7 @@ The sign of the gap follows the tokenizer:
 \end{itemize}
 Across the 48 language--model--dataset points from Belebele and Dakshina, the slope of the log KL ratio on the log token ratio is $1.07$ [$0.72$, $1.41$] at \qfour, $1.09$ [$0.74$, $1.43$] at \qthree, $1.17$ [$0.88$, $1.51$] at \qtwo\ and $1.23$ [$0.93$, $1.51$] with a q4\_0 KV cache. All CIs include 1, as H-fert predicts.
 $\rho$ is only weakly correlated with the token ratio ($r=0.09$--$0.30$).
-At the level of whole passages, then, a script that needs more tokens for the same content accumulates proportionally more divergence.
+At the level of whole passages, then, a script that needs more tokens for the same content accumulates more divergence, consistent with proportional growth; the CIs are wide, and on six languages added later the slope is lower (\S\ref{sec:replication}).
 The intercepts are negative at \qfour\ ($-0.16$ [$-0.33$, $+0.06$]) and with KV q4\_0 ($-0.20$ [$-0.33$, $-0.03$]); only the second CI excludes zero.
 Some native/romanized differences are larger than token counts predict: Llama-3.1 needs $1.44$ and $1.32\times$ more tokens for native Urdu and Hindi, yet these diverge \emph{less} than their romanized counterparts (KL ratios $0.88$ and $0.80$).
 

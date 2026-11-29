@@ -1,14 +1,15 @@
 % 4-page version of the shared text. Same numbers as sections/*.tex; check_numbers.py checks this file too.
 \section{Introduction}
-Most people who run a language model on their own hardware run a quantized one: a GGUF file with 2--8-bit weights in llama.cpp \citep{llamacpp}, often with a quantized key--value (KV) cache.
-This compression hurts non-Latin-script, lower-resource languages the most \citep{marchisio2024quantization,marie2025uneven,soualhi2026tax,thomas2026lcd}, but such languages are also split into more tokens \citep{petrov2023unfairness,ahia2023cost} and less well known by the model, so these comparisons cannot say \emph{why}.
+Quantization is reported to hurt non-Latin-script, lower-resource languages the most \citep{marchisio2024quantization,marie2025uneven,soualhi2026tax,thomas2026lcd}.
+We show that, with language and content held fixed, this is mostly a matter of token count: the script that a model's tokenizer splits into more tokens accumulates more divergence, whichever script that is, and beyond token count the Latin-script version, not the native one, is more fragile.
+Earlier comparisons could not say \emph{why}, since such languages are also split into more tokens \citep{petrov2023unfairness,ahia2023cost} and less well known by the model. The question matters because most people who run a model on their own hardware run a quantized one: a GGUF file with 2--8-bit weights in llama.cpp \citep{llamacpp}, often with a quantized key--value (KV) cache.
 We hold the language and content fixed and vary the script.
 Belebele \citep{bandarkar2024belebele} and Dakshina \citep{roark2020dakshina} provide the \emph{same} human-written content in native and Latin script, and our four models' tokenizers order the two scripts in opposite ways: Llama-3.1 needs $1.3$--$3.9\times$ more tokens for the native script in five of six pairs, while Gemma-3/4 need \emph{fewer} in every pair except Sinhala (Table~\ref{tab:fertility}).
 Serbian digraphia has been used in the same way to probe script invariance of sparse-autoencoder features \citep{karne2026twoscripts}; to our knowledge, this is the first evaluation of KV-cache quantization across languages and scripts.
 
 \paragraph{Related work.}
 \citet{dutta2024accuracy} argued that accuracy hides changes in compressed models and proposed flips and KL divergence, which we adopt.
-Calibrating quantizers on the target language helps at low bit-widths \citep{chimoto2026calibrating,waskito2026multilinguality}; we use no calibration data, so that no script is favoured by construction.
+Calibrating quantizers on the target language helps at low bit-widths \citep{chimoto2026calibrating,waskito2026multilinguality}; our main quantizers use no calibration data, so that no script is favoured by construction, and importance matrices are a check.
 KV-cache quantization \citep{liu2024kivi,hooper2024kvquant} and rotation-based outlier removal \citep{ashkboos2024quarot} are evaluated almost only in English, and KV-CoRE \citep{chen2026kvcore} measured low-rank compressibility of KV caches across languages but not quantization.
 Models perform worse on romanized than on native-script input at full precision \citep{khullar2025scriptgap,faheem2026umirage}, and internal representations are partly organized by script \citep{verma2026script,saji2025romanlens}.
 
