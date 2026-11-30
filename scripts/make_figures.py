@@ -102,15 +102,15 @@ for m in MODELS:
         ax.scatter(np.log2(w.tok_ratio), np.log2(w.kl_ratio), marker=MARK[m], s=28,
                    facecolors=COL[m] if fill else "none", edgecolors=COL[m], linewidths=1,
                    label=f"{NAME[m]}" if src == "belebele" else None)
-    for r in z[(z.src == "belebele") & z.lang.isin(["urd", "sin"])].itertuples():
-        ax.annotate(r.lang, (np.log2(r.tok_ratio), np.log2(r.kl_ratio)), fontsize=6, xytext=(3, 2), textcoords="offset points")
+    for r in z[z.src == "belebele"].itertuples():  # label every Belebele point with its language
+        ax.annotate(r.lang, (np.log2(r.tok_ratio), np.log2(r.kl_ratio)), fontsize=4.5, xytext=(2, 1.5), textcoords="offset points",
+                    color=COL[m])
 lim = [-1.2, 3.2]
 ax.plot(lim, lim, color="grey", lw=0.8, ls="--", label="slope 1 (H-fert)")
 bfit, afit = np.polyfit(np.log2(y.tok_ratio), np.log2(y.kl_ratio), 1)
 xx = np.array(lim); ax.plot(xx, afit + bfit * xx, color="black", lw=0.9, label=f"OLS fit (slope {bfit:.2f})")
 ax.axhline(0, color="lightgrey", lw=0.6); ax.axvline(0, color="lightgrey", lw=0.6)
 ax.set_xlabel("log$_2$ token ratio (native / romanized)"); ax.set_ylabel("log$_2$ KL ratio (native / romanized)")
-ax.set_title("Q3_K_M, Belebele (filled) + Dakshina (open)", fontsize=9)
 ax.legend(fontsize=6.5, loc="upper left", frameon=False)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "crossover_q3km.pdf")); plt.close(fig)
 
@@ -142,7 +142,6 @@ ax.axhline(0, color="grey", lw=0.8, ls="--")
 ax.set_xticks(range(len(CFG))); ax.set_xticklabels([labels[c] for c in CFG], fontsize=8)
 ax.set_ylabel(r"$\rho$ = ln(KL ratio / token ratio)")
 ax.legend(fontsize=6, loc="upper left", frameon=False)
-ax.set_title("Residual beyond token count (95% language-cluster CIs; colour: Sinhala)", fontsize=7)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "residual_by_config.pdf")); plt.close(fig)
 
 # competence

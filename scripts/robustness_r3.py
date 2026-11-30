@@ -174,7 +174,7 @@ for ax, est in zip(axes, ["mean rho (slope 1)", "intercept (free slope)"]):
         ax.plot([i, i], [r.lo, r.hi], color=col[r.config], lw=0.6, alpha=0.45)
         ax.plot(i, r.est, "o", ms=1.8, color=col[r.config])
     ax.axhline(0, color="k", lw=0.6)
-    ax.set_title(est, fontsize=8)
+    ax.set_title({"mean rho (slope 1)": r"mean $\rho$ (slope fixed at 1)", "intercept (free slope)": "intercept (free slope)"}[est], fontsize=8)
     ax.set_xlabel("specification (sorted)")
     ax.set_xticks([])
 axes[0].set_ylabel("log ratio (native / Latin)")

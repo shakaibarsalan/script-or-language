@@ -15,6 +15,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 | `scripts/` | Subset selection (`prep_*.py`), fertility (`fertility.py`), kill test (`analyze_killtest.py`), main analysis (`analyze_main.py`, `summarize_w2.py`), figures and tables (`make_figures.py`), checks (`check_numbers.py`, `check_citations.py`), MLX cross-check (`mlx_kv_check.py`) |
 | `kaggle/make_kernels_ext2.py` | Kernels for the second extension: six more Dakshina languages, full-vocabulary KL and a script-matched importance matrix. Replace `KAGGLE_USER_<n>` with your account |
 | `scripts/replication.py`, `scripts/ext2_analysis.py` | Analyses for the replication and the second extension; the predictions fixed before these runs are in the paper's appendix |
+| `scripts/robustness_r3.py`, `robustness_r3b.py`, `flips_margin_r3.py`, `robustness_tables.py` | Robustness analyses: free-slope intercept with every language, specification curve, language fixed effects, sign-flip tests, answer flips at equal reference margin, MLX confidence intervals |
 | `data/evalsets/` | Item selections (Belebele keys, FLORES line indices) |
 | `data/dakshina/dakshina_sel.json` | The 300 × 6 Dakshina sentence pairs used (CC BY-SA 4.0, © Google; see Roark et al., 2020) |
 | `results/raw/dak2-prep/` | The 300 × 6 sentence pairs for the six added Dakshina languages (CC BY-SA 4.0, © Google) |
@@ -26,13 +27,35 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 ## Reproduce
 1. **Quantize** (CPU): `python kaggle/make_kernels.py`, then push `kaggle/sol-quant-<model>`. This runs llama.cpp `llama-quantize` from BF16 GGUF, with **no importance matrix**, to Q4_K_M, Q3_K_M and Q2_K.
 2. **Score** (GPU): push `kaggle/sol-w2-<model>` (T4×2). It installs llama-cpp-python 0.3.37 built for CUDA 13 / sm_75; the build steps are inside the kernel.
-3. **Analyse:**
-   ```
-   python scripts/analyze_main.py <result dirs>
-   python scripts/summarize_w2.py
-   python scripts/make_figures.py
-   ```
-   Each script's docstring lists its dependencies (pandas, numpy, scipy, statsmodels, matplotlib).
+3. **Analyse:** see the next section.
+
+## Reproduce every number in the paper from the released results
+No GPU is needed. Download `results_items.zip` from this repository's v1.0 release page, then run, from the repository root:
+```
+pip install numpy pandas scipy statsmodels matplotlib tabulate
+unzip results_items.zip -d results/raw
+R=results/raw
+python scripts/analyze_killtest.py $R/kill/results/full
+python scripts/killtest_kl_check.py $R/kill/results/full
+python scripts/analyze_main.py $R/w2-llama31/results/w2main $R/w2-qwen35/results/w2main $R/w2-gemma4/results/w2main $R/w2-gemma3/results/w2main
+python scripts/summarize_w2.py
+python scripts/make_figures.py
+python scripts/review_analyses.py
+python scripts/surprisal_matched.py
+python scripts/surprisal_ci.py
+python scripts/kv_split.py
+python scripts/summarize_mlx.py
+python scripts/replication.py
+python scripts/summarize_bf16ref.py
+python scripts/ext2_analysis.py
+python scripts/appendix_tables.py
+python scripts/robustness_r3.py
+python scripts/robustness_r3b.py
+python scripts/flips_margin_r3.py
+python scripts/robustness_tables.py
+python scripts/check_numbers.py
+```
+Each script rewrites its files in `results/` and `paper/`; `git diff` then shows what changed (expected: an input-path header line and the last floating-point digit of two CSV files). `surprisal_matched.py` needs the per-token arrays, which are not released (about 240 MB, available on request); without them it keeps the shipped `results/surprisal_matched.csv`, from which `surprisal_ci.py` works. `check_numbers.py` traces every number in the paper sources to these files and should end with `numbers not traced automatically: 0`.
 
 Exact versions: llama.cpp commits c0159f9c (Llama-3.1, Gemma-3 quants) and a956a852 (Qwen3.5, Gemma-4 quants, and the scorer). Both give bit-identical tensors for Llama-3.1 Q4_K_M and Q2_K (`results/quant_versioncheck.txt`).
 

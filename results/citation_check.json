@@ -115,6 +115,56 @@
   "OK"
  ],
  [
+  "cotterell2018hard",
+  "arXiv:1806.03743",
+  "OK"
+ ],
+ [
+  "mielke2019kind",
+  "arXiv:1906.04726",
+  "OK"
+ ],
+ [
+  "rust2021tokenizer",
+  "arXiv:2012.15613",
+  "OK"
+ ],
+ [
+  "ogueji2022intriguing",
+  "arXiv:2211.02738",
+  "OK"
+ ],
+ [
+  "ahia2021doublebind",
+  "arXiv:2110.03036",
+  "OK"
+ ],
+ [
+  "dettmers2022int8",
+  "arXiv:2208.07339",
+  "OK"
+ ],
+ [
+  "frantar2022gptq",
+  "arXiv:2210.17323",
+  "OK"
+ ],
+ [
+  "lin2023awq",
+  "arXiv:2306.00978",
+  "OK"
+ ],
+ [
+  "xiao2022smoothquant",
+  "arXiv:2211.10438",
+  "OK"
+ ],
+ [
+  "kurtic2024bf16",
+  "arXiv:2411.02355",
+  "OK"
+ ],
+ [
   "waskito2026multilinguality",
   "https://doi.org/10.18653/2026.findings-aacl.9",
   200
