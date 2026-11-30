@@ -58,7 +58,7 @@ For the two models with full-vocabulary KL (Belebele, 200 passages), the slope i
 \begin{table}[h]
 \centering\small\setlength{\tabcolsep}{3pt}
 \input{tables/primary_estimand}
-\caption{Per-token script effect with every language kept (Belebele and Dakshina). Negative values: the Latin-script variant diverges more at equal token counts.}
+\caption{Per-token script effect with every language kept (Belebele and Dakshina). Negative values: the Latin-script variant diverges more at equal token counts. The fixed-effects slope was computed for \qfour, \qthree\ and KV q4\_0 only (--).}
 \label{tab:primary}
 \end{table}
 
@@ -76,7 +76,7 @@ For the two models with full-vocabulary KL (Belebele, 200 passages), the slope i
 \label{fig:residual}
 \end{figure}
 
-\paragraph{Surprisal matching.} For each model, configuration and pair, every passage token is binned by the reference's surprisal of the actual next token (bin edges 0, 0.25, 0.5, 1, 2, 4 and 8 nats). Within each bin we take the mean per-token KL of each script, drop bins with fewer than 20 tokens in either script, and combine the bins with weights equal to their pooled share of tokens from both scripts; the matched residual is the log ratio of the two weighted means.
+\paragraph{Surprisal matching.} For each model, configuration and pair, every passage token is binned by the reference's surprisal of the actual next token (bin edges 0, 0.25, 0.5, 1, 2, 4 and 8 nats, with a last bin for everything above 8). Within each bin we take the mean per-token KL of each script, drop bins with fewer than 20 tokens in either script, and combine the bins with weights equal to their pooled share of tokens from both scripts; the matched residual is the log ratio of the two weighted means.
 
 \paragraph{FLORES-200 token ratios.} Table~\ref{tab:florestok} gives the token ratio of each FLORES pair and its $\rho$ at \qthree, raw and adjusted by the within-language slope of the main data ($\rho_{\text{adj}}=\overline{y-b_{\text{FE}}x}$).
 

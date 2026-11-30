@@ -10,6 +10,7 @@ checked against this file if it is shared. Outcomes are in the paper (Appendix, 
 | P1-P5 (replication, English importance matrix, BF16 reference) | 402652c | 25 Nov 18:25 |
 | P6-P9 (six added languages, full-vocabulary KL, script-matched importance matrix) | db9f072 | 28 Nov 12:47 |
 | P10 (full-vocabulary KL for Qwen3.5 and Gemma-4) | 72f0ed0 | 1 Dec 01:59, before any push |
+| P11 (within-model segmentation) | 07c5247 | 1 Dec 02:31, before any push |
 
 The kill test was later run with KL instead of relative bits as the primary metric, a deviation decided after seeing
 the data and explained in the paper; the outcome was the same under both.
@@ -109,4 +110,20 @@ Gemma-3 (Sinhala kept: -0.30 -> -0.49 at Q4_K_M). Run 9 checks whether that hold
 - **P10c:** pooled over the four original models (24 pair points), the full-KL mean rho with Sinhala kept is negative
   at Q4_K_M and its language-cluster bootstrap CI (6 languages, B = 10000) excludes zero.
 - Check (not a prediction): the recomputed top-32 KL must equal the week-2 values for the same items.
+Any prediction that fails is reported as failed in the paper.
+
+---
+
+## Predictions for run 10 (within-model segmentation), fixed before any push (1 Dec 2026)
+Same model, same text, two segmentations: canonical, and split (each token of two or more characters split with
+probability 0.5, seed 0, into two canonically tokenized pieces that decode to the same bytes). Reference Q8_0 and
+quants Q4_K_M, Q3_K_M see the same segmentation. Llama-3.1-8B and Gemma-3-12B; first 100 kill-test Belebele passages x
+12 digraphic variants; top-32 + rest KL summed over the passage tokens. Purpose: test whether divergence follows token
+count when the model does not change (the review's main identification concern).
+- **P11a:** for each model and config, summed passage KL is larger with the split segmentation than with the canonical
+  one in at least 75% of items, and the ratio of sums (split / canonical) is above 1.
+- **P11b:** for each model and config, the elasticity ln(sum KL split / sum KL canonical) / ln(sum tokens split /
+  sum tokens canonical) lies between 0.5 and 1.5.
+- Reported whatever it shows, not predicted: the elasticity separately for native and romanized variants, and the
+  change in reference NLL (non-canonical input may itself make the reference less certain).
 Any prediction that fails is reported as failed in the paper.
