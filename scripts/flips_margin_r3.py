@@ -6,7 +6,8 @@ in one script is p(top letter) - p(second letter) over the four answer letters (
    margins); within each bin we take the flip rate of each script and weight the bins by their pooled share. Paired
    item bootstrap (B = 2000, seed 0) for the CI of the romanized/native ratio.
 2  Paired (conditional) logistic model on discordant pairs (exactly one script flips): logit P(the romanized one flips)
-   = b0 + b1 (m_rom - m_nat). exp(b0) is the odds ratio of a romanized flip at equal margin; Wald 95% CI.
+   = b0 + b1 (m_rom - m_nat). exp(b0) is the odds ratio of a romanized flip at equal margin; Wald 95% CI. The spline
+   version (f(m_rom) - f(m_nat), cubic spline) uses standard errors clustered by passage.
 3  The same without the two pairs whose romanized reference accuracy is near chance for some models (Sinhala, Arabic).
 4  Flip rates in the group with margin >= 0.5 in exactly one script (left out of the paper's margin table).
 5  Per model x language: the paired odds ratio at equal margin next to the token ratio (needs robustness_r3_points.csv).
@@ -98,8 +99,9 @@ def condlogit_spline(x):
         return None
     knots = np.quantile(np.concatenate([x.m_nat.values, x.m_rom.values]), [0.25, 0.5, 0.75])
     X = sm.add_constant(spline_basis(d.m_rom.values, knots) - spline_basis(d.m_nat.values, knots))
-    try:
-        r = sm.Logit(d.flip_rom.astype(float).values, X).fit(disp=0, maxiter=200)
+    try:  # cluster-robust SE by passage: each Belebele passage appears in up to six languages
+        grp = pd.factorize(d.key)[0]
+        r = sm.Logit(d.flip_rom.astype(float).values, X).fit(disp=0, maxiter=200, cov_type="cluster", cov_kwds={"groups": grp})
     except Exception:  # noqa: BLE001
         return None
     lo, hi = r.conf_int()[0]

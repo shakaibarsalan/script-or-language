@@ -1,8 +1,7 @@
 \begin{itemize}
-\item \textbf{Tokenizer is confounded with model.} The cross-model slope compares models that also differ in data, size and architecture; the within-model passage slope and the language fixed effects reduce this but do not remove it, and script is not assigned at random, so causal language would overstate the design.
-\item \textbf{Inference.} Our CIs resample 7--14 languages with the models held fixed, so they are conditional on these models and may be too narrow with so few clusters; we add exact sign-flip tests.
+\item \textbf{Tokenizer is confounded with model.} The cross-model slope compares models that also differ in data, size and architecture; the within-model slope and the fixed effects reduce this, and script is not assigned at random.
+\item \textbf{Inference.} Our CIs resample 7--14 languages with the models held fixed, so they are conditional on these models and may be too narrow with so few clusters (we add sign-flip and wild-bootstrap tests). Only the kill test and the predictions in Appendix~\ref{app:prereg} were fixed in advance; all else, including excluding Sinhala, is exploratory.
 \item \textbf{Scope.} Seven instruction-tuned 4--12B models with plain and importance-matrix K-quants in one runtime family (GPTQ or AWQ may differ); only the KV-cache comparison was repeated in mlx-lm (25 items).
 \item \textbf{Metric.} The reference is \qeight\ (BF16 moves $\rho$ by at most $0.025$), and KL is a top-32 lower bound that misses more probability on romanized text; full KL (two models) makes the penalty larger (Appendix~\ref{app:replication}). We score prefill only.
-\item \textbf{Data.} One romanization per passage, while natural romanized writing varies more; native FLORES and Wikipedia text is more likely to have been seen in training, which may lower native surprisal.
-\item \textbf{Analysis.} Only the kill test and the predictions in Appendix~\ref{app:prereg} were fixed in advance; all else, including excluding Sinhala, is exploratory.
+\item \textbf{Data.} One romanization per passage; native text is more likely to have been seen in training, which may lower native surprisal.
 \end{itemize}

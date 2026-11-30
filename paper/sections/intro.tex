@@ -14,7 +14,7 @@ We address this with three controls: matching tokens on the reference model's su
 \paragraph{Contributions.}
 \begin{itemize}
 \item A digraphic design for attributing compression damage to tokenizer fertility and to script, crossing same-language script pairs with tokenizers whose fertility ordering flips (\S\ref{sec:design}).
-\item Measurements of GGUF weight quantization (\qfour, \qthree, \qtwo) and llama.cpp KV-cache quantization (q8\_0, q4\_0, K-only, V-only) on four models, with 15 Belebele, 12 Dakshina (24 with six added languages) and 14 FLORES-200 script variants, preceded by a kill test fixed before any model was run (\S\ref{sec:killtest}), and a pre-specified replication on three more models (\S\ref{sec:replication}).
+\item Measurements of GGUF weight quantization (\qfour, \qthree, \qtwo) and llama.cpp KV-cache quantization (q8\_0, q4\_0, K-only, V-only) on four models, with 15 Belebele, 12 Dakshina and 14 FLORES-200 script variants (and 12 more Dakshina variants on seven models), preceded by a kill test fixed before any model was run (\S\ref{sec:killtest}), and a pre-specified replication on three more models (\S\ref{sec:replication}).
 \item Evidence that passage-level divergence grows with token count, that a per-token effect of script is not robust to the choice of languages and estimand, and that the romanized excess in answer flips mostly reflects the reference model's confidence (\S\ref{sec:results}, Appendix~\ref{app:robust}).
 \item To our knowledge, the first evaluation of KV-cache quantization across scripts (\S\ref{sec:kv}).
 \end{itemize}

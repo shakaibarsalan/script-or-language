@@ -8,7 +8,7 @@
 This work was carried out with extensive use of a generative AI assistant (Anthropic Claude, used through Claude Code).
 
 \textbf{Tasks with required disclosure.}
-The assistant proposed the research question and the hypotheses: the study came from an AI-assisted search for open problems, and the authors selected it from the candidates.
+The assistant proposed the research question and the hypotheses: the study came from an AI-assisted search for open problems, and \theauthors\ selected it from the candidates.
 It also designed the experiments and the analysis plan, including the kill test fixed before any model was run.
 It implemented all methods: data loading and alignment, the quantization and scoring harness, and the statistical analyses.
 It interpreted the results, including the revisions that followed the checks below.
@@ -20,9 +20,9 @@ The assistant searched and summarized the related literature, wrote the figure c
 
 \textbf{Checks.}
 A script traces every number in the paper to the result files released with the code.
-Before submission, the authors approved the text, and rerunning the analysis scripts on the per-item model outputs reproduced every number in the result files they write, up to floating-point rounding in the last digit.
+Before submission, \theauthors\ approved the text, and rerunning the analysis scripts on the per-item model outputs reproduced every number in the result files they write, up to floating-point rounding in the last digit.
 Every reference was checked against its arXiv or ACL Anthology record.
 A separate AI-assistant instance reviewed the draft critically, and the analysis was revised in response: the slope test, the language-cluster bootstrap, the surprisal matching and the controls were added, and one claim was withdrawn.
 Only the kill test and the predictions for the replication, the six added languages, full-vocabulary KL, the two importance matrices and the BF16 reference were fixed in advance; all other analyses are labelled as exploratory.
 
-The authors take responsibility for the final content of this work, including text, claims and artifacts produced with the aid of generative AI. No AI system is an author.
+Responsibility for the final content of this work, including text, claims and artifacts produced with the aid of generative AI, rests with \theauthors. No AI system is an author.

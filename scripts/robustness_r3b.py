@@ -12,6 +12,8 @@ I  corr(rho, log token ratio) with language-cluster bootstrap CIs.
 J  Leave-one-language-out ranges of the intercept and slopes.
 K  Mean rho by model with every language kept, and Gemma-4 minus Gemma-3 (same tokenizer, so same token counts).
 L  Effect sizes the primary CIs allow, as percent more per-token divergence for the Latin-script variant.
+M  Mean per-token KL by model under weight quantization (is Gemma-4 sensitive beyond its KV cache?).
+N  Sign test over the 5 MLX passages.
 Outputs results/robustness_r3b.{md,json}.
   uv run --with numpy --with pandas --with tabulate python -I scripts/robustness_r3b.py
 """
@@ -190,6 +192,26 @@ for sname in SETS:
         pct = lambda v: round(float(100 * (np.exp(-v) - 1)), 1)  # noqa: E731  (a < 0: Latin diverges more)
         N["L"][f"{sname}|{c}"] = {"point": pct(a["intercept"]), "ci": [pct(a["intercept_ci"][1]), pct(a["intercept_ci"][0])]}
         OUT.append(f"- {sname}, {CN[c]}: {pct(a['intercept']):+.1f}% [{pct(a['intercept_ci'][1]):+.1f}%, {pct(a['intercept_ci'][0]):+.1f}%]")
+
+
+# ---------------------------------------------------------------- M
+OUT.append("\n## M. Mean per-token KL by model under weight quantization (Belebele, all variants, per-item means)\n")
+it = pd.read_csv(os.path.join(ROOT, "results", "replication_items.csv.gz"), dtype={"key": str})
+it = it[(it.src == "belebele") & it.config.isin(["Q4_K_M", "Q3_K_M"])]
+mk = it.groupby(["config", "model"]).kl_mean.mean()
+N["M"] = {c: {m: round(float(v), 3) for (cc, m), v in mk.items() if cc == c} for c in ["Q4_K_M", "Q3_K_M"]}
+for c in ["Q4_K_M", "Q3_K_M"]:
+    OUT.append(f"- {c}: {N['M'][c]}; Gemma-4 / Gemma-3 = {N['M'][c]['gemma4-12b'] / N['M'][c]['gemma3-12b']:.1f}")
+    N["M"][f"{c}|g4_over_g3"] = round(N["M"][c]["gemma4-12b"] / N["M"][c]["gemma3-12b"], 1)
+
+
+# ---------------------------------------------------------------- N
+from math import comb  # noqa: E402
+A3D = json.load(open(os.path.join(ROOT, "results", "robustness_r3.json"), encoding="utf-8"))["D"]
+k = A3D["kv4_all"]["passages_g4_gt_g3"]
+p_sign = min(1.0, 2 * sum(comb(5, j) for j in range(k, 6)) / 2 ** 5)
+N["N"] = {"mlx_passages_g4_gt_g3": k, "sign_test_p_two_sided": round(p_sign, 4)}
+OUT.append(f"\n## N. MLX sign test over passages: Gemma-4 > Gemma-3 in {k}/5 passages, two-sided p = {p_sign:.4f}")
 
 open(os.path.join(ROOT, "results", "robustness_r3b.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "robustness_r3b.json"), "w", encoding="utf-8"), indent=1)

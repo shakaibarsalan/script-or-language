@@ -93,3 +93,10 @@
 - 7 models, 14 languages, Q3_K_M: +1.0% [-17.3%, +17.4%]
 - 7 models, 14 languages, Q2_K: -13.9% [-28.1%, -1.0%]
 - 7 models, 14 languages, KV q4_0: +9.4% [-7.7%, +24.6%]
+
+## M. Mean per-token KL by model under weight quantization (Belebele, all variants, per-item means)
+
+- Q4_K_M: {'gemma3-12b': 0.14, 'gemma3-4b': 0.252, 'gemma4-12b': 0.907, 'llama31-8b': 0.035, 'nemo-12b': 0.037, 'qwen3-8b': 0.066, 'qwen35-9b': 0.075}; Gemma-4 / Gemma-3 = 6.5
+- Q3_K_M: {'gemma3-12b': 0.357, 'gemma3-4b': 0.628, 'gemma4-12b': 1.915, 'llama31-8b': 0.122, 'nemo-12b': 0.13, 'qwen3-8b': 0.234, 'qwen35-9b': 0.193}; Gemma-4 / Gemma-3 = 5.4
+
+## N. MLX sign test over passages: Gemma-4 > Gemma-3 in 5/5 passages, two-sided p = 0.0625

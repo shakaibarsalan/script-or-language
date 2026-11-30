@@ -28,7 +28,7 @@
   "condlogit_spline": {
    "or_equal_margin": 0.37,
    "or_ci": [
-    0.17,
+    0.16,
     0.83
    ]
   },
@@ -68,8 +68,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.98,
    "or_ci": [
-    0.49,
-    1.99
+    0.51,
+    1.91
    ]
   },
   "ratio_20bins": 0.9,
@@ -108,8 +108,8 @@
   "condlogit_spline": {
    "or_equal_margin": 3.95,
    "or_ci": [
-    1.98,
-    7.89
+    1.32,
+    11.86
    ]
   },
   "ratio_20bins": 1.2,
@@ -148,8 +148,8 @@
   "condlogit_spline": {
    "or_equal_margin": 2.29,
    "or_ci": [
-    1.17,
-    4.49
+    1.02,
+    5.13
    ]
   },
   "ratio_20bins": 1.0,
@@ -188,8 +188,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.96,
    "or_ci": [
-    0.47,
-    1.94
+    0.45,
+    2.04
    ]
   },
   "ratio_20bins": 0.9,
@@ -228,8 +228,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.33,
    "or_ci": [
-    0.12,
-    0.95
+    0.1,
+    1.16
    ]
   },
   "ratio_20bins": 0.7,
@@ -268,8 +268,8 @@
   "condlogit_spline": {
    "or_equal_margin": 3.38,
    "or_ci": [
-    1.9,
-    6.02
+    1.58,
+    7.23
    ]
   },
   "ratio_20bins": 1.1,
@@ -308,8 +308,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.64,
    "or_ci": [
-    0.4,
-    1.04
+    0.42,
+    0.99
    ]
   },
   "ratio_20bins": 0.8,
@@ -348,8 +348,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.64,
    "or_ci": [
-    1.09,
-    2.46
+    1.06,
+    2.52
    ]
   },
   "ratio_20bins": 1.3,
@@ -388,8 +388,8 @@
   "condlogit_spline": {
    "or_equal_margin": 2.3,
    "or_ci": [
-    1.36,
-    3.89
+    1.21,
+    4.38
    ]
   },
   "ratio_20bins": 1.3,
@@ -428,8 +428,8 @@
   "condlogit_spline": {
    "or_equal_margin": 4.16,
    "or_ci": [
-    2.64,
-    6.55
+    2.18,
+    7.93
    ]
   },
   "ratio_20bins": 1.8,
@@ -468,8 +468,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.33,
    "or_ci": [
-    0.84,
-    2.11
+    0.82,
+    2.17
    ]
   },
   "ratio_20bins": 1.1,
@@ -508,8 +508,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.57,
    "or_ci": [
-    0.34,
-    0.94
+    0.33,
+    0.98
    ]
   },
   "ratio_20bins": 0.9,
@@ -548,8 +548,8 @@
   "condlogit_spline": {
    "or_equal_margin": 3.4,
    "or_ci": [
-    2.2,
-    5.26
+    1.91,
+    6.07
    ]
   },
   "ratio_20bins": 1.3,
@@ -588,8 +588,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.36,
    "or_ci": [
-    0.16,
-    0.82
+    0.15,
+    0.85
    ]
   },
   "ratio_20bins": 0.6,
@@ -662,8 +662,8 @@
   "condlogit_spline": {
    "or_equal_margin": 2.47,
    "or_ci": [
-    1.14,
-    5.34
+    0.94,
+    6.51
    ]
   },
   "ratio_20bins": 0.8,
@@ -702,8 +702,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.68,
    "or_ci": [
-    0.43,
-    6.55
+    0.37,
+    7.64
    ]
   },
   "ratio_20bins": 1.7,
@@ -742,8 +742,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.8,
    "or_ci": [
-    0.37,
-    1.76
+    0.38,
+    1.72
    ]
   },
   "ratio_20bins": 0.9,
@@ -782,8 +782,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.56,
    "or_ci": [
-    0.25,
-    1.26
+    0.26,
+    1.2
    ]
   },
   "ratio_20bins": 1.0,
@@ -822,8 +822,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.79,
    "or_ci": [
-    1.09,
-    2.94
+    0.96,
+    3.32
    ]
   },
   "ratio_20bins": 0.7,
@@ -862,8 +862,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.43,
    "or_ci": [
-    0.16,
-    1.11
+    0.15,
+    1.19
    ]
   },
   "ratio_20bins": 0.7,
@@ -936,8 +936,8 @@
   "condlogit_spline": {
    "or_equal_margin": 4.18,
    "or_ci": [
-    1.8,
-    9.72
+    1.11,
+    15.81
    ]
   },
   "ratio_20bins": 1.3,
@@ -976,8 +976,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.55,
    "or_ci": [
-    0.67,
-    3.57
+    0.51,
+    4.68
    ]
   },
   "ratio_20bins": 0.8,
@@ -1016,8 +1016,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.96,
    "or_ci": [
-    0.36,
-    2.59
+    0.32,
+    2.87
    ]
   },
   "ratio_20bins": 0.8,
@@ -1090,8 +1090,8 @@
   "condlogit_spline": {
    "or_equal_margin": 3.29,
    "or_ci": [
-    1.72,
-    6.32
+    1.42,
+    7.65
    ]
   },
   "ratio_20bins": 1.1,
@@ -1130,8 +1130,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.73,
    "or_ci": [
-    0.42,
-    1.26
+    0.44,
+    1.22
    ]
   },
   "ratio_20bins": 0.9,
@@ -1170,8 +1170,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.72,
    "or_ci": [
-    1.06,
-    2.81
+    1.01,
+    2.94
    ]
   },
   "ratio_20bins": 1.5,
@@ -1210,8 +1210,8 @@
   "condlogit_spline": {
    "or_equal_margin": 2.18,
    "or_ci": [
-    1.27,
-    3.75
+    1.12,
+    4.25
    ]
   },
   "ratio_20bins": 1.3,
@@ -1250,8 +1250,8 @@
   "condlogit_spline": {
    "or_equal_margin": 3.4,
    "or_ci": [
-    2.1,
-    5.5
+    1.82,
+    6.34
    ]
   },
   "ratio_20bins": 1.8,
@@ -1290,8 +1290,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.49,
    "or_ci": [
-    0.87,
-    2.56
+    0.83,
+    2.67
    ]
   },
   "ratio_20bins": 1.1,
@@ -1330,8 +1330,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.57,
    "or_ci": [
-    0.3,
-    1.09
+    0.28,
+    1.17
    ]
   },
   "ratio_20bins": 0.9,
@@ -1370,8 +1370,8 @@
   "condlogit_spline": {
    "or_equal_margin": 3.12,
    "or_ci": [
-    1.94,
-    5.0
+    1.73,
+    5.61
    ]
   },
   "ratio_20bins": 1.3,
@@ -1411,7 +1411,7 @@
    "or_equal_margin": 0.33,
    "or_ci": [
     0.11,
-    0.98
+    0.94
    ]
   },
   "ratio_20bins": 0.8,
@@ -1484,8 +1484,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.76,
    "or_ci": [
-    0.49,
-    6.34
+    0.53,
+    5.84
    ]
   },
   "ratio_20bins": 0.8,
@@ -1524,8 +1524,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.94,
    "or_ci": [
-    0.06,
-    14.05
+    0.15,
+    5.74
    ]
   },
   "ratio_20bins": 1.6,
@@ -1564,8 +1564,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.68,
    "or_ci": [
-    0.23,
-    2.03
+    0.22,
+    2.07
    ]
   },
   "ratio_20bins": 0.9,
@@ -1604,8 +1604,8 @@
   "condlogit_spline": {
    "or_equal_margin": 0.49,
    "or_ci": [
-    0.18,
-    1.33
+    0.17,
+    1.38
    ]
   },
   "ratio_20bins": 0.8,
@@ -1644,8 +1644,8 @@
   "condlogit_spline": {
    "or_equal_margin": 1.66,
    "or_ci": [
-    0.98,
-    2.83
+    0.88,
+    3.14
    ]
   },
   "ratio_20bins": 0.6,
@@ -1665,7 +1665,7 @@
    1.2
   ],
   "spline_or_ci_above_1": 3,
-  "spline_or_ci_below_1": 2,
+  "spline_or_ci_below_1": 1,
   "spline_or_range": [
    0.33,
    3.95
@@ -1689,7 +1689,7 @@
    1.8
   ],
   "spline_or_ci_above_1": 4,
-  "spline_or_ci_below_1": 1,
+  "spline_or_ci_below_1": 2,
   "spline_or_range": [
    0.57,
    4.16
@@ -1712,7 +1712,7 @@
    0.6,
    1.9
   ],
-  "spline_or_ci_above_1": 2,
+  "spline_or_ci_above_1": 0,
   "spline_or_ci_below_1": 1,
   "spline_or_range": [
    0.36,
