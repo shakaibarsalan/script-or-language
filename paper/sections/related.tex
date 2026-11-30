@@ -16,7 +16,7 @@ KV-cache quantization \citep{liu2024kivi,hooper2024kvquant} and rotation-based o
 KV-CoRE \citep{chen2026kvcore} measured low-rank compressibility of KV caches in 16 languages but not quantization, and learned prompt compressors fail outside English \citep{lukauskas2026lost}.
 
 \paragraph{Tokenization, script and romanization.}
-Tokenizers need very different numbers of tokens for the same content in different languages \citep{petrov2023unfairness,ahia2023cost,arimbur2026indictokentax}, which affects downstream quality \citep{rust2021tokenizer,zouhar2023noiseless} and makes cross-language comparisons depend on the normalization \citep{cotterell2018hard,mielke2019kind}, a dependence our decomposition makes explicit.
+Tokenizers need very different numbers of tokens for the same content in different languages \citep{petrov2023unfairness,ahia2023cost,arimbur2026indictokentax}, which affects downstream quality \citep{rust2021tokenizer,zouhar2023noiseless,goldman2024unpacking,schmidt2024tokenization} and has motivated script-fairer tokenizers \citep{limisiewicz2024myte,ahia2024magnet}; it also makes cross-language comparisons depend on the normalization \citep{cotterell2018hard,mielke2019kind}, a dependence our decomposition makes explicit.
 Models perform worse on romanized than on native-script input at full precision \citep{bandarkar2024belebele,khullar2025scriptgap,faheem2026umirage}, although romanization can also be used to transfer capabilities \citep{husain2024romansetu}.
 Internal representations are partly organized by script \citep{verma2026script,saji2025romanlens}.
 Serbian digraphia has been used to probe whether sparse-autoencoder features are script-invariant \citep{karne2026twoscripts}; we use the same idea for compression.

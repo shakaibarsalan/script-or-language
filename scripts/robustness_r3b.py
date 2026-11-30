@@ -73,7 +73,7 @@ OUT.append("| set | config | points | pooled slope | FE slope [95% CI] |")
 OUT.append("|---|---|---|---|---|")
 N["E"] = {}
 for sname, sub in SETS.items():
-    for c in ["Q4_K_M", "Q3_K_M", "Q8_0-kvq4_0"]:
+    for c in CFGS:
         d = sub[sub.config == c]
         b = fe_slope(d)
         ci = cluster_boot(d, fe_slope)

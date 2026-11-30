@@ -1,0 +1,58 @@
+{
+ "4 original models, 8 languages|Q4_K_M": {
+  "intercept": -0.25,
+  "ci_joint": [
+   -0.4,
+   -0.06
+  ],
+  "pct": 29.0,
+  "pct_ci": [
+   6.3,
+   48.7
+  ],
+  "wild_p": 0.068,
+  "langs": 8
+ },
+ "4 original models, 8 languages|Q3_K_M": {
+  "intercept": -0.2,
+  "ci_joint": [
+   -0.33,
+   -0.02
+  ],
+  "pct": 21.8,
+  "pct_ci": [
+   2.5,
+   39.4
+  ],
+  "wild_p": 0.081,
+  "langs": 8
+ },
+ "7 models, 14 languages|Q4_K_M": {
+  "intercept": -0.18,
+  "ci_joint": [
+   -0.3,
+   -0.02
+  ],
+  "pct": 20.2,
+  "pct_ci": [
+   2.3,
+   35.5
+  ],
+  "wild_p": 0.066,
+  "langs": 14
+ },
+ "7 models, 14 languages|Q3_K_M": {
+  "intercept": -0.14,
+  "ci_joint": [
+   -0.26,
+   0.01
+  ],
+  "pct": 15.0,
+  "pct_ci": [
+   -1.2,
+   29.4
+  ],
+  "wild_p": 0.108,
+  "langs": 14
+ }
+}

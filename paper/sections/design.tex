@@ -13,7 +13,7 @@ We take the intercept, the log KL ratio the fit predicts where both scripts need
 This difference could reflect the script itself (\textbf{H-script}) or how well the reference model predicts each script (\textbf{H-comp}).
 
 \subsection{Data}
-\textbf{Belebele} \citep{bandarkar2024belebele} contains 900 four-way reading-comprehension questions over 488 FLORES passages \citep{nllb2022} in 122 variants, including romanized Urdu, Hindi, Bengali, Nepali, Sinhala and Arabic.
+\textbf{Belebele} \citep{bandarkar2024belebele} contains 900 four-way reading-comprehension questions over 488 FLORES passages \citep{nllb2022} in 122 variants, including romanized Urdu, Hindi, Bengali, Nepali, Sinhala and Arabic; the five Indic romanizations were made by annotators with the help of a transliteration tool \citep{madhani2022aksharantar} and proofread.
 Rows are ordered differently in each variant, so we align on the passage link and question number.
 We use the lowest-numbered question of every passage (488 items per variant) and 15 variants: English, the six native/romanized pairs, and Simplified/Traditional Chinese.
 Question and options are in the same variant as the passage.
@@ -36,7 +36,7 @@ Three further models form a replication set (\S\ref{sec:replication}): Qwen3-8B 
 \end{table}
 
 \subsection{Compression configurations and scoring}
-All runs use llama.cpp through llama-cpp-python 0.3.37 \citep{llamacpp,llamacpppython} (llama.cpp commit a956a852) on NVIDIA T4 GPUs, with flash attention on in every configuration.
+All scoring runs except the BF16 and MLX checks (Appendix~\ref{app:replication}, \S\ref{sec:kv}) use llama.cpp through llama-cpp-python 0.3.37 \citep{llamacpp,llamacpppython} (llama.cpp commit a956a852) on NVIDIA T4 GPUs, with flash attention on in every configuration.
 \begin{itemize}
 \item \textbf{Reference:} \qeight\ weights with an f16 KV cache.
 \item \textbf{Weights:} \qfour, \qthree\ and \qtwo, made with \texttt{llama-quantize} from BF16 GGUF files \emph{without} an importance matrix. For Llama-3.1 and Gemma-3 we used llama.cpp commit c0159f9c, and for the 2026 models commit a956a852. The two commits produce bit-identical tensors for Llama-3.1 at \qfour\ and \qtwo.

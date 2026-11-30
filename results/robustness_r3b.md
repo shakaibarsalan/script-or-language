@@ -6,12 +6,15 @@
 |---|---|---|---|---|
 | 4 original models, 8 languages | Q4_K_M | 48 | 1.07 | 0.75 [0.51, 0.95] |
 | 4 original models, 8 languages | Q3_K_M | 48 | 1.09 | 0.81 [0.54, 1.03] |
+| 4 original models, 8 languages | Q2_K | 48 | 1.17 | 1.00 [0.81, 1.28] |
 | 4 original models, 8 languages | KV q4_0 | 48 | 1.23 | 1.00 [0.75, 1.17] |
 | 7 models, 8 languages | Q4_K_M | 84 | 1.06 | 0.71 [0.55, 0.78] |
 | 7 models, 8 languages | Q3_K_M | 84 | 1.05 | 0.70 [0.43, 0.78] |
+| 7 models, 8 languages | Q2_K | 84 | 0.98 | 0.66 [0.49, 0.72] |
 | 7 models, 8 languages | KV q4_0 | 84 | 1.17 | 0.87 [0.62, 0.97] |
 | 7 models, 14 languages | Q4_K_M | 126 | 0.89 | 0.62 [0.50, 0.71] |
 | 7 models, 14 languages | Q3_K_M | 126 | 0.84 | 0.56 [0.38, 0.69] |
+| 7 models, 14 languages | Q2_K | 126 | 0.85 | 0.60 [0.50, 0.67] |
 | 7 models, 14 languages | KV q4_0 | 126 | 1.00 | 0.75 [0.60, 0.87] |
 
 ## F. Exact sign-flip test over languages for mean rho

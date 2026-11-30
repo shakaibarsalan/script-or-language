@@ -18,6 +18,15 @@
     1.03
    ]
   },
+  "4 original models, 8 languages|Q2_K": {
+   "n": 48,
+   "pooled": 1.17,
+   "fe": 1.0,
+   "fe_ci": [
+    0.81,
+    1.28
+   ]
+  },
   "4 original models, 8 languages|Q8_0-kvq4_0": {
    "n": 48,
    "pooled": 1.23,
@@ -45,6 +54,15 @@
     0.78
    ]
   },
+  "7 models, 8 languages|Q2_K": {
+   "n": 84,
+   "pooled": 0.98,
+   "fe": 0.66,
+   "fe_ci": [
+    0.49,
+    0.72
+   ]
+  },
   "7 models, 8 languages|Q8_0-kvq4_0": {
    "n": 84,
    "pooled": 1.17,
@@ -70,6 +88,15 @@
    "fe_ci": [
     0.38,
     0.69
+   ]
+  },
+  "7 models, 14 languages|Q2_K": {
+   "n": 126,
+   "pooled": 0.85,
+   "fe": 0.6,
+   "fe_ci": [
+    0.5,
+    0.67
    ]
   },
   "7 models, 14 languages|Q8_0-kvq4_0": {
