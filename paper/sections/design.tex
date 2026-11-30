@@ -9,7 +9,7 @@ where $T$ is the number of tokens and $\overline{\mathrm{KL}}$ the mean KL per t
 We aggregate each language--model--dataset cell as a ratio of sums over its passages, and define the residual $\rho = \ln(\text{KL ratio}/\text{token ratio})$, the log per-token ratio. The mean of per-passage log ratios gives the same values within $\pm0.03$.
 Because Eq.~1 is an identity, a high correlation between the log KL ratio and the log token ratio is partly built in.
 We therefore test the fertility hypothesis \textbf{H-fert} as a \emph{slope}: if divergence grows in proportion to token count, the log KL ratio regressed on the log token ratio has slope 1 and intercept 0, and $\rho$ is uncorrelated with the token ratio.
-With slope 1, a non-zero intercept, or equivalently a mean $\rho\neq 0$, is a per-token difference between scripts; with a slope below 1, $\rho$ is negative wherever the native script is longer even without one, so we report both.
+We take the intercept, the log KL ratio the fit predicts where both scripts need the same number of tokens, as the per-token difference between scripts. The mean $\rho$ equals it only if the slope is exactly 1: with a slope below 1, $\rho$ is negative wherever the native script needs more tokens, even with no script effect.
 This difference could reflect the script itself (\textbf{H-script}) or how well the reference model predicts each script (\textbf{H-comp}).
 
 \subsection{Data}

@@ -1,0 +1,1207 @@
+{
+ "A": {
+  "4 original models, 8 languages|Q4_K_M": {
+   "n": 48,
+   "n_lang": 8,
+   "rho": -0.15,
+   "rho_ci": [
+    -0.33,
+    0.08
+   ],
+   "intercept": -0.16,
+   "intercept_ci": [
+    -0.32,
+    0.06
+   ],
+   "slope": 1.07,
+   "slope_ci": [
+    0.72,
+    1.41
+   ],
+   "boot_degenerate": 0
+  },
+  "4 original models, 8 languages|Q3_K_M": {
+   "n": 48,
+   "n_lang": 8,
+   "rho": -0.08,
+   "rho_ci": [
+    -0.27,
+    0.16
+   ],
+   "intercept": -0.09,
+   "intercept_ci": [
+    -0.26,
+    0.12
+   ],
+   "slope": 1.09,
+   "slope_ci": [
+    0.74,
+    1.43
+   ],
+   "boot_degenerate": 0
+  },
+  "4 original models, 8 languages|Q2_K": {
+   "n": 48,
+   "n_lang": 8,
+   "rho": 0.13,
+   "rho_ci": [
+    -0.05,
+    0.35
+   ],
+   "intercept": 0.1,
+   "intercept_ci": [
+    -0.04,
+    0.29
+   ],
+   "slope": 1.17,
+   "slope_ci": [
+    0.88,
+    1.5
+   ],
+   "boot_degenerate": 0
+  },
+  "4 original models, 8 languages|Q8_0-kvq4_0": {
+   "n": 48,
+   "n_lang": 8,
+   "rho": -0.16,
+   "rho_ci": [
+    -0.33,
+    0.06
+   ],
+   "intercept": -0.2,
+   "intercept_ci": [
+    -0.33,
+    -0.03
+   ],
+   "slope": 1.23,
+   "slope_ci": [
+    0.93,
+    1.51
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 8 languages|Q4_K_M": {
+   "n": 84,
+   "n_lang": 8,
+   "rho": -0.11,
+   "rho_ci": [
+    -0.31,
+    0.12
+   ],
+   "intercept": -0.13,
+   "intercept_ci": [
+    -0.3,
+    0.13
+   ],
+   "slope": 1.06,
+   "slope_ci": [
+    0.78,
+    1.22
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 8 languages|Q3_K_M": {
+   "n": 84,
+   "n_lang": 8,
+   "rho": -0.06,
+   "rho_ci": [
+    -0.26,
+    0.19
+   ],
+   "intercept": -0.07,
+   "intercept_ci": [
+    -0.25,
+    0.19
+   ],
+   "slope": 1.05,
+   "slope_ci": [
+    0.73,
+    1.21
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 8 languages|Q2_K": {
+   "n": 84,
+   "n_lang": 8,
+   "rho": 0.09,
+   "rho_ci": [
+    -0.09,
+    0.3
+   ],
+   "intercept": 0.1,
+   "intercept_ci": [
+    -0.08,
+    0.35
+   ],
+   "slope": 0.98,
+   "slope_ci": [
+    0.75,
+    1.09
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 8 languages|Q8_0-kvq4_0": {
+   "n": 84,
+   "n_lang": 8,
+   "rho": -0.11,
+   "rho_ci": [
+    -0.31,
+    0.14
+   ],
+   "intercept": -0.15,
+   "intercept_ci": [
+    -0.31,
+    0.07
+   ],
+   "slope": 1.17,
+   "slope_ci": [
+    0.88,
+    1.33
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 14 languages|Q4_K_M": {
+   "n": 126,
+   "n_lang": 14,
+   "rho": -0.1,
+   "rho_ci": [
+    -0.23,
+    0.06
+   ],
+   "intercept": -0.07,
+   "intercept_ci": [
+    -0.21,
+    0.13
+   ],
+   "slope": 0.89,
+   "slope_ci": [
+    0.64,
+    1.06
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 14 languages|Q3_K_M": {
+   "n": 126,
+   "n_lang": 14,
+   "rho": -0.05,
+   "rho_ci": [
+    -0.19,
+    0.11
+   ],
+   "intercept": -0.01,
+   "intercept_ci": [
+    -0.16,
+    0.19
+   ],
+   "slope": 0.84,
+   "slope_ci": [
+    0.55,
+    1.04
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 14 languages|Q2_K": {
+   "n": 126,
+   "n_lang": 14,
+   "rho": 0.11,
+   "rho_ci": [
+    -0.02,
+    0.24
+   ],
+   "intercept": 0.15,
+   "intercept_ci": [
+    0.01,
+    0.33
+   ],
+   "slope": 0.85,
+   "slope_ci": [
+    0.66,
+    0.97
+   ],
+   "boot_degenerate": 0
+  },
+  "7 models, 14 languages|Q8_0-kvq4_0": {
+   "n": 126,
+   "n_lang": 14,
+   "rho": -0.1,
+   "rho_ci": [
+    -0.23,
+    0.07
+   ],
+   "intercept": -0.09,
+   "intercept_ci": [
+    -0.22,
+    0.08
+   ],
+   "slope": 1.0,
+   "slope_ci": [
+    0.74,
+    1.17
+   ],
+   "boot_degenerate": 0
+  }
+ },
+ "B": {
+  "n_specs": 288,
+  "by_estimand": {
+   "intercept (free slope)": {
+    "n": 144,
+    "negative": 94,
+    "ci_below_0": 38,
+    "ci_above_0": 12,
+    "median": -0.08
+   },
+   "mean rho (slope 1)": {
+    "n": 144,
+    "negative": 111,
+    "ci_below_0": 53,
+    "ci_above_0": 9,
+    "median": -0.12
+   }
+  },
+  "no_q2": {
+   "n": 216,
+   "negative": 197,
+   "ci_below_0": 91,
+   "ci_above_0": 0
+  },
+  "by_config_estimand": {
+   "intercept (free slope)|KV q4_0": {
+    "specs": 36,
+    "negative": 34,
+    "ci_below_0": 19,
+    "ci_above_0": 0,
+    "median": -0.19,
+    "min": -0.34,
+    "max": 0.01
+   },
+   "intercept (free slope)|Q2_K": {
+    "specs": 36,
+    "negative": 4,
+    "ci_below_0": 0,
+    "ci_above_0": 12,
+    "median": 0.1,
+    "min": -0.09,
+    "max": 0.26
+   },
+   "intercept (free slope)|Q3_K_M": {
+    "specs": 36,
+    "negative": 26,
+    "ci_below_0": 6,
+    "ci_above_0": 0,
+    "median": -0.08,
+    "min": -0.3,
+    "max": 0.13
+   },
+   "intercept (free slope)|Q4_K_M": {
+    "specs": 36,
+    "negative": 30,
+    "ci_below_0": 13,
+    "ci_above_0": 0,
+    "median": -0.13,
+    "min": -0.36,
+    "max": 0.07
+   },
+   "mean rho (slope 1)|KV q4_0": {
+    "specs": 36,
+    "negative": 36,
+    "ci_below_0": 21,
+    "ci_above_0": 0,
+    "median": -0.18,
+    "min": -0.34,
+    "max": -0.05
+   },
+   "mean rho (slope 1)|Q2_K": {
+    "specs": 36,
+    "negative": 4,
+    "ci_below_0": 0,
+    "ci_above_0": 9,
+    "median": 0.08,
+    "min": -0.09,
+    "max": 0.17
+   },
+   "mean rho (slope 1)|Q3_K_M": {
+    "specs": 36,
+    "negative": 35,
+    "ci_below_0": 12,
+    "ci_above_0": 0,
+    "median": -0.11,
+    "min": -0.29,
+    "max": 0.03
+   },
+   "mean rho (slope 1)|Q4_K_M": {
+    "specs": 36,
+    "negative": 36,
+    "ci_below_0": 20,
+    "ci_above_0": 0,
+    "median": -0.18,
+    "min": -0.35,
+    "max": -0.02
+   }
+  }
+ },
+ "C": {
+  "Q4_K_M": {
+   "cells": 42,
+   "rom_more": 40,
+   "equal": 0,
+   "native_longer_cells": 20,
+   "native_longer_rom_more": 19,
+   "native_longer_nat_more": 1,
+   "native_shorter_cells": 22,
+   "native_shorter_rom_more": 21,
+   "native_longer_pooled": [
+    3.8,
+    11.4
+   ],
+   "native_longer_nat_more_list": [
+    "nemo-12b|sinhala|5.71|10.9/9.8"
+   ],
+   "corr_logflipratio_logtok": -0.29
+  },
+  "Q3_K_M": {
+   "cells": 42,
+   "rom_more": 40,
+   "equal": 0,
+   "native_longer_cells": 20,
+   "native_longer_rom_more": 19,
+   "native_longer_nat_more": 1,
+   "native_shorter_cells": 22,
+   "native_shorter_rom_more": 21,
+   "native_longer_pooled": [
+    8.1,
+    21.8
+   ],
+   "native_longer_nat_more_list": [
+    "nemo-12b|sinhala|5.71|25.0/22.8"
+   ],
+   "corr_logflipratio_logtok": -0.47
+  }
+ },
+ "C_table": [
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-12b",
+   "language": "arabic",
+   "n": 263,
+   "tok_ratio": 0.64,
+   "flip_nat": 1.1,
+   "flip_rom": 10.3
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-12b",
+   "language": "bengali",
+   "n": 284,
+   "tok_ratio": 0.68,
+   "flip_nat": 1.8,
+   "flip_rom": 10.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-12b",
+   "language": "hindi",
+   "n": 358,
+   "tok_ratio": 0.79,
+   "flip_nat": 1.4,
+   "flip_rom": 3.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-12b",
+   "language": "nepali",
+   "n": 252,
+   "tok_ratio": 0.89,
+   "flip_nat": 2.4,
+   "flip_rom": 8.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-12b",
+   "language": "sinhala",
+   "n": 154,
+   "tok_ratio": 1.15,
+   "flip_nat": 0.6,
+   "flip_rom": 10.4
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-12b",
+   "language": "urdu",
+   "n": 302,
+   "tok_ratio": 0.81,
+   "flip_nat": 1.3,
+   "flip_rom": 6.0
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-4b",
+   "language": "arabic",
+   "n": 125,
+   "tok_ratio": 0.64,
+   "flip_nat": 4.0,
+   "flip_rom": 24.0
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-4b",
+   "language": "bengali",
+   "n": 145,
+   "tok_ratio": 0.68,
+   "flip_nat": 6.2,
+   "flip_rom": 20.0
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-4b",
+   "language": "hindi",
+   "n": 221,
+   "tok_ratio": 0.79,
+   "flip_nat": 4.1,
+   "flip_rom": 13.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-4b",
+   "language": "nepali",
+   "n": 116,
+   "tok_ratio": 0.89,
+   "flip_nat": 6.0,
+   "flip_rom": 14.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-4b",
+   "language": "sinhala",
+   "n": 114,
+   "tok_ratio": 1.15,
+   "flip_nat": 7.0,
+   "flip_rom": 16.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma3-4b",
+   "language": "urdu",
+   "n": 162,
+   "tok_ratio": 0.81,
+   "flip_nat": 6.8,
+   "flip_rom": 21.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma4-12b",
+   "language": "arabic",
+   "n": 338,
+   "tok_ratio": 0.64,
+   "flip_nat": 0.9,
+   "flip_rom": 8.9
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma4-12b",
+   "language": "bengali",
+   "n": 345,
+   "tok_ratio": 0.68,
+   "flip_nat": 2.9,
+   "flip_rom": 4.1
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma4-12b",
+   "language": "hindi",
+   "n": 374,
+   "tok_ratio": 0.79,
+   "flip_nat": 3.2,
+   "flip_rom": 2.1
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma4-12b",
+   "language": "nepali",
+   "n": 335,
+   "tok_ratio": 0.89,
+   "flip_nat": 2.1,
+   "flip_rom": 7.8
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma4-12b",
+   "language": "sinhala",
+   "n": 238,
+   "tok_ratio": 1.15,
+   "flip_nat": 2.5,
+   "flip_rom": 16.8
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "gemma4-12b",
+   "language": "urdu",
+   "n": 336,
+   "tok_ratio": 0.81,
+   "flip_nat": 2.7,
+   "flip_rom": 3.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "llama31-8b",
+   "language": "arabic",
+   "n": 155,
+   "tok_ratio": 0.68,
+   "flip_nat": 2.6,
+   "flip_rom": 21.9
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "llama31-8b",
+   "language": "bengali",
+   "n": 164,
+   "tok_ratio": 2.98,
+   "flip_nat": 3.0,
+   "flip_rom": 12.8
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "llama31-8b",
+   "language": "hindi",
+   "n": 271,
+   "tok_ratio": 1.32,
+   "flip_nat": 2.6,
+   "flip_rom": 4.4
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "llama31-8b",
+   "language": "nepali",
+   "n": 154,
+   "tok_ratio": 1.36,
+   "flip_nat": 7.1,
+   "flip_rom": 11.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "llama31-8b",
+   "language": "sinhala",
+   "n": 135,
+   "tok_ratio": 3.88,
+   "flip_nat": 7.4,
+   "flip_rom": 17.8
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "llama31-8b",
+   "language": "urdu",
+   "n": 196,
+   "tok_ratio": 1.44,
+   "flip_nat": 5.6,
+   "flip_rom": 17.3
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "nemo-12b",
+   "language": "arabic",
+   "n": 135,
+   "tok_ratio": 0.54,
+   "flip_nat": 3.0,
+   "flip_rom": 12.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "nemo-12b",
+   "language": "bengali",
+   "n": 151,
+   "tok_ratio": 1.1,
+   "flip_nat": 2.0,
+   "flip_rom": 12.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "nemo-12b",
+   "language": "hindi",
+   "n": 213,
+   "tok_ratio": 0.96,
+   "flip_nat": 3.8,
+   "flip_rom": 6.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "nemo-12b",
+   "language": "nepali",
+   "n": 144,
+   "tok_ratio": 1.16,
+   "flip_nat": 4.2,
+   "flip_rom": 11.1
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "nemo-12b",
+   "language": "sinhala",
+   "n": 92,
+   "tok_ratio": 5.71,
+   "flip_nat": 10.9,
+   "flip_rom": 9.8
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "nemo-12b",
+   "language": "urdu",
+   "n": 161,
+   "tok_ratio": 0.86,
+   "flip_nat": 4.3,
+   "flip_rom": 13.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen3-8b",
+   "language": "arabic",
+   "n": 157,
+   "tok_ratio": 0.68,
+   "flip_nat": 1.9,
+   "flip_rom": 18.5
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen3-8b",
+   "language": "bengali",
+   "n": 163,
+   "tok_ratio": 2.56,
+   "flip_nat": 1.8,
+   "flip_rom": 12.9
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen3-8b",
+   "language": "hindi",
+   "n": 270,
+   "tok_ratio": 2.31,
+   "flip_nat": 3.0,
+   "flip_rom": 4.1
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen3-8b",
+   "language": "nepali",
+   "n": 152,
+   "tok_ratio": 2.33,
+   "flip_nat": 3.9,
+   "flip_rom": 13.8
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen3-8b",
+   "language": "sinhala",
+   "n": 137,
+   "tok_ratio": 3.09,
+   "flip_nat": 6.6,
+   "flip_rom": 13.1
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen3-8b",
+   "language": "urdu",
+   "n": 219,
+   "tok_ratio": 1.46,
+   "flip_nat": 2.7,
+   "flip_rom": 10.0
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen35-9b",
+   "language": "arabic",
+   "n": 222,
+   "tok_ratio": 0.56,
+   "flip_nat": 1.8,
+   "flip_rom": 22.1
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen35-9b",
+   "language": "bengali",
+   "n": 230,
+   "tok_ratio": 1.24,
+   "flip_nat": 3.5,
+   "flip_rom": 12.6
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen35-9b",
+   "language": "hindi",
+   "n": 318,
+   "tok_ratio": 1.09,
+   "flip_nat": 3.1,
+   "flip_rom": 4.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen35-9b",
+   "language": "nepali",
+   "n": 209,
+   "tok_ratio": 1.22,
+   "flip_nat": 4.3,
+   "flip_rom": 16.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen35-9b",
+   "language": "sinhala",
+   "n": 150,
+   "tok_ratio": 1.75,
+   "flip_nat": 1.3,
+   "flip_rom": 12.7
+  },
+  {
+   "config": "Q4_K_M",
+   "model": "qwen35-9b",
+   "language": "urdu",
+   "n": 279,
+   "tok_ratio": 0.97,
+   "flip_nat": 5.7,
+   "flip_rom": 10.4
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-12b",
+   "language": "arabic",
+   "n": 263,
+   "tok_ratio": 0.64,
+   "flip_nat": 1.1,
+   "flip_rom": 20.2
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-12b",
+   "language": "bengali",
+   "n": 284,
+   "tok_ratio": 0.68,
+   "flip_nat": 4.6,
+   "flip_rom": 15.1
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-12b",
+   "language": "hindi",
+   "n": 358,
+   "tok_ratio": 0.79,
+   "flip_nat": 4.5,
+   "flip_rom": 8.1
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-12b",
+   "language": "nepali",
+   "n": 252,
+   "tok_ratio": 0.89,
+   "flip_nat": 4.0,
+   "flip_rom": 16.3
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-12b",
+   "language": "sinhala",
+   "n": 154,
+   "tok_ratio": 1.15,
+   "flip_nat": 3.9,
+   "flip_rom": 20.1
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-12b",
+   "language": "urdu",
+   "n": 302,
+   "tok_ratio": 0.81,
+   "flip_nat": 2.6,
+   "flip_rom": 13.6
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-4b",
+   "language": "arabic",
+   "n": 125,
+   "tok_ratio": 0.64,
+   "flip_nat": 5.6,
+   "flip_rom": 34.4
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-4b",
+   "language": "bengali",
+   "n": 145,
+   "tok_ratio": 0.68,
+   "flip_nat": 13.1,
+   "flip_rom": 32.4
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-4b",
+   "language": "hindi",
+   "n": 221,
+   "tok_ratio": 0.79,
+   "flip_nat": 10.9,
+   "flip_rom": 21.7
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-4b",
+   "language": "nepali",
+   "n": 116,
+   "tok_ratio": 0.89,
+   "flip_nat": 13.8,
+   "flip_rom": 35.3
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-4b",
+   "language": "sinhala",
+   "n": 114,
+   "tok_ratio": 1.15,
+   "flip_nat": 14.9,
+   "flip_rom": 30.7
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma3-4b",
+   "language": "urdu",
+   "n": 162,
+   "tok_ratio": 0.81,
+   "flip_nat": 11.1,
+   "flip_rom": 32.1
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma4-12b",
+   "language": "arabic",
+   "n": 338,
+   "tok_ratio": 0.64,
+   "flip_nat": 2.1,
+   "flip_rom": 18.0
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma4-12b",
+   "language": "bengali",
+   "n": 345,
+   "tok_ratio": 0.68,
+   "flip_nat": 3.5,
+   "flip_rom": 14.2
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma4-12b",
+   "language": "hindi",
+   "n": 374,
+   "tok_ratio": 0.79,
+   "flip_nat": 5.3,
+   "flip_rom": 4.3
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma4-12b",
+   "language": "nepali",
+   "n": 335,
+   "tok_ratio": 0.89,
+   "flip_nat": 3.0,
+   "flip_rom": 18.2
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma4-12b",
+   "language": "sinhala",
+   "n": 238,
+   "tok_ratio": 1.15,
+   "flip_nat": 3.8,
+   "flip_rom": 27.7
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "gemma4-12b",
+   "language": "urdu",
+   "n": 336,
+   "tok_ratio": 0.81,
+   "flip_nat": 4.5,
+   "flip_rom": 14.0
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "llama31-8b",
+   "language": "arabic",
+   "n": 155,
+   "tok_ratio": 0.68,
+   "flip_nat": 5.2,
+   "flip_rom": 25.8
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "llama31-8b",
+   "language": "bengali",
+   "n": 164,
+   "tok_ratio": 2.98,
+   "flip_nat": 9.8,
+   "flip_rom": 23.2
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "llama31-8b",
+   "language": "hindi",
+   "n": 271,
+   "tok_ratio": 1.32,
+   "flip_nat": 5.9,
+   "flip_rom": 12.5
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "llama31-8b",
+   "language": "nepali",
+   "n": 154,
+   "tok_ratio": 1.36,
+   "flip_nat": 11.0,
+   "flip_rom": 26.0
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "llama31-8b",
+   "language": "sinhala",
+   "n": 135,
+   "tok_ratio": 3.88,
+   "flip_nat": 17.0,
+   "flip_rom": 32.6
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "llama31-8b",
+   "language": "urdu",
+   "n": 196,
+   "tok_ratio": 1.44,
+   "flip_nat": 8.7,
+   "flip_rom": 23.5
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "nemo-12b",
+   "language": "arabic",
+   "n": 135,
+   "tok_ratio": 0.54,
+   "flip_nat": 3.7,
+   "flip_rom": 25.9
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "nemo-12b",
+   "language": "bengali",
+   "n": 151,
+   "tok_ratio": 1.1,
+   "flip_nat": 9.9,
+   "flip_rom": 24.5
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "nemo-12b",
+   "language": "hindi",
+   "n": 213,
+   "tok_ratio": 0.96,
+   "flip_nat": 5.6,
+   "flip_rom": 19.2
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "nemo-12b",
+   "language": "nepali",
+   "n": 144,
+   "tok_ratio": 1.16,
+   "flip_nat": 8.3,
+   "flip_rom": 25.0
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "nemo-12b",
+   "language": "sinhala",
+   "n": 92,
+   "tok_ratio": 5.71,
+   "flip_nat": 25.0,
+   "flip_rom": 22.8
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "nemo-12b",
+   "language": "urdu",
+   "n": 161,
+   "tok_ratio": 0.86,
+   "flip_nat": 14.3,
+   "flip_rom": 26.1
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen3-8b",
+   "language": "arabic",
+   "n": 157,
+   "tok_ratio": 0.68,
+   "flip_nat": 1.3,
+   "flip_rom": 33.8
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen3-8b",
+   "language": "bengali",
+   "n": 163,
+   "tok_ratio": 2.56,
+   "flip_nat": 7.4,
+   "flip_rom": 27.6
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen3-8b",
+   "language": "hindi",
+   "n": 270,
+   "tok_ratio": 2.31,
+   "flip_nat": 8.5,
+   "flip_rom": 12.6
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen3-8b",
+   "language": "nepali",
+   "n": 152,
+   "tok_ratio": 2.33,
+   "flip_nat": 5.3,
+   "flip_rom": 24.3
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen3-8b",
+   "language": "sinhala",
+   "n": 137,
+   "tok_ratio": 3.09,
+   "flip_nat": 13.1,
+   "flip_rom": 21.2
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen3-8b",
+   "language": "urdu",
+   "n": 219,
+   "tok_ratio": 1.46,
+   "flip_nat": 4.1,
+   "flip_rom": 22.8
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen35-9b",
+   "language": "arabic",
+   "n": 222,
+   "tok_ratio": 0.56,
+   "flip_nat": 3.6,
+   "flip_rom": 32.0
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen35-9b",
+   "language": "bengali",
+   "n": 230,
+   "tok_ratio": 1.24,
+   "flip_nat": 3.9,
+   "flip_rom": 23.9
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen35-9b",
+   "language": "hindi",
+   "n": 318,
+   "tok_ratio": 1.09,
+   "flip_nat": 7.9,
+   "flip_rom": 11.0
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen35-9b",
+   "language": "nepali",
+   "n": 209,
+   "tok_ratio": 1.22,
+   "flip_nat": 4.3,
+   "flip_rom": 25.8
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen35-9b",
+   "language": "sinhala",
+   "n": 150,
+   "tok_ratio": 1.75,
+   "flip_nat": 7.3,
+   "flip_rom": 21.3
+  },
+  {
+   "config": "Q3_K_M",
+   "model": "qwen35-9b",
+   "language": "urdu",
+   "n": 279,
+   "tok_ratio": 0.97,
+   "flip_nat": 5.0,
+   "flip_rom": 23.3
+  }
+ ],
+ "D": {
+  "kv8_all": {
+   "ratio": 12.4,
+   "ci": [
+    8.7,
+    17.6
+   ],
+   "items": 25,
+   "items_g4_gt_g3": 25,
+   "passages_g4_gt_g3": 5,
+   "min_item_ratio": 4.3
+  },
+  "kv4_all": {
+   "ratio": 6.2,
+   "ci": [
+    4.9,
+    7.4
+   ],
+   "items": 25,
+   "items_g4_gt_g3": 25,
+   "passages_g4_gt_g3": 5,
+   "min_item_ratio": 2.4
+  },
+  "k4_all": {
+   "ratio": 3.0,
+   "ci": [
+    2.7,
+    3.4
+   ],
+   "items": 25,
+   "items_g4_gt_g3": 25,
+   "passages_g4_gt_g3": 5,
+   "min_item_ratio": 1.2
+  },
+  "v4_all": {
+   "ratio": 32.1,
+   "ci": [
+    26.1,
+    40.3
+   ],
+   "items": 25,
+   "items_g4_gt_g3": 25,
+   "passages_g4_gt_g3": 5,
+   "min_item_ratio": 11.1
+  },
+  "kv4_global": {
+   "ratio": 6.1,
+   "ci": [
+    5.3,
+    7.1
+   ],
+   "items": 25,
+   "items_g4_gt_g3": 25,
+   "passages_g4_gt_g3": 5,
+   "min_item_ratio": 2.4
+  },
+  "kv4_sliding": {
+   "ratio": 6.0,
+   "ci": [
+    5.2,
+    7.3
+   ],
+   "items": 25,
+   "items_g4_gt_g3": 25,
+   "passages_g4_gt_g3": 5,
+   "min_item_ratio": 3.0
+  }
+ }
+}

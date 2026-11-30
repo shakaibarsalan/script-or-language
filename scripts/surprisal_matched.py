@@ -75,6 +75,10 @@ for m in DIRS:
                 raw = np.log(kn.mean() / kr.mean())
                 rows.append(dict(model=m, config=c, src=src, lang=lang, raw_logratio=raw, matched_logratio=matched,
                                  surpr_nat=float(np.mean(sn)), surpr_rom=float(np.mean(sr))))
+if not rows:  # the public release has no per-token arrays (*_tok.npz); keep the shipped CSV instead of overwriting it
+    print("per-token arrays (*_tok.npz) not found: kept results/surprisal_matched.csv as shipped; "
+          "scripts/surprisal_ci.py works from it")
+    sys.exit(0)
 df = pd.DataFrame(rows)
 df.to_csv(os.path.join(ROOT, "results", "surprisal_matched.csv"), index=False)
 lines = ["# R6. Per-token KL ratio native/romanized, raw vs reference-surprisal matched (log scale; <0 = romanized worse)\n"]

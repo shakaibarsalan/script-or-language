@@ -41,6 +41,81 @@ In both residual tables, $\rho=\ln(\mathrm{KL}_1/\mathrm{KL}_2)-\ln(n_1/n_2)$ fo
 \label{tab:flips}
 \end{table}
 
+\section{Robustness analyses}\label{app:robust}
+These analyses were added after a review and are exploratory; all use the per-item results we release.
+
+\paragraph{Primary estimand.} Table~\ref{tab:primary} keeps every language. The intercept $a$ of $\ln(\mathrm{KL}_n/\mathrm{KL}_r)=a+b\ln(T_n/T_r)$ is the log KL ratio at equal token counts; the mean $\rho$ is the same quantity with $b$ fixed at 1. CIs come from the language-cluster bootstrap ($B=10{,}000$); the sign-flip $p$ is exact over all $2^K$ sign patterns of the $K$ language totals of $\rho$. The fixed-effects slope uses only variation across tokenizers within a language (and dataset).
+Figure~\ref{fig:speccurve} repeats both estimands over 144 subsets: two model sets, two language sets, four exclusions (none, Sinhala, Sindhi, both), three data sets and four configurations.
+In the 31 cells whose token ratio lies within $0.87$--$1.15$ (mostly Gemma, Mistral-Nemo and Qwen3.5 points), the mean log KL ratio is $+0.16$ at \qfour, $+0.22$ at \qthree\ and $+0.15$ with KV q4\_0.
+The correlation between $\rho$ and the log token ratio is $r=+0.09$ [$-0.46$, $+0.45$] at \qfour, $+0.11$ [$-0.47$, $+0.48$] at \qthree\ and $+0.30$ [$-0.11$, $+0.56$] with KV q4\_0.
+For the two models with full-vocabulary KL (Belebele, 200 passages), the slope is $0.97$ at \qfour\ and $1.00$ at \qthree, and the mean $\rho$ with Sinhala kept is $-0.49$ and $-0.41$, against $-0.30$ and $-0.21$ with top-32 KL. In these two models the top-32 metric therefore hides part of a per-token penalty; whether it does so in the others is open.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{3pt}
+\input{tables/primary_estimand}
+\caption{Per-token script effect with every language kept (Belebele and Dakshina). Negative values: the Latin-script variant diverges more at equal token counts.}
+\label{tab:primary}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/spec_curve.pdf}
+\caption{Specification curve: the per-token estimate (log ratio, native over Latin) and its 95\% language-cluster CI in 144 subsets, sorted, for the slope-1 and free-slope estimands. Colour: configuration.}
+\label{fig:speccurve}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/residual_by_config.pdf}
+\caption{Per-token residual $\rho$ by configuration (natural log), Sinhala excluded (exploratory). Black: raw mean over 40 points; grey: after matching tokens on reference surprisal; both with 95\% language-cluster CIs. Coloured markers: Sinhala (filled Belebele, open Dakshina). $\rho<0$: the Latin-script variant diverges more per token.}
+\label{fig:residual}
+\end{figure}
+
+\paragraph{Answer flips at equal reference margin.} Table~\ref{tab:flipsmatched} compares flips at equal reference margin in two ways. The standardized rates bin the items of both scripts by their own margin (deciles of the pooled margins) and weight the bins equally across scripts; the CI comes from a paired bootstrap over items. The odds ratio comes from a logistic model on the items where exactly one script flips, $\mathrm{logit}\,P(\text{romanized flips})=\beta_0+f(m_r)-f(m_n)$, with $f$ a cubic spline in the margin; $e^{\beta_0}$ is the odds ratio at equal margin.
+Most of the raw gap sits in items whose margin is high in one script and low in the other: for Llama-3.1 at \qfour, 523 such items flip 3.1\% native against 22.8\% romanized.
+Table~\ref{tab:flipslang} gives the raw flips per language next to the token ratio. In the paired model fitted per language and model, the odds ratio at equal margin has a median of $2.8$ over the 22 cells where the romanized text needs more tokens and $1.0$ over the 20 where the native script does (\qthree).
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\input{tables/flips_matched}
+\caption{Answer flips (Belebele, reference correct in both scripts), raw and at equal reference margin. Ratio: standardized romanized over native, 95\% paired bootstrap CI. Odds ratio: paired spline model, Wald 95\% CI (-- when too few discordant items).}
+\label{tab:flipsmatched}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\input{tables/flips_by_language}
+\caption{Answer flips (\%, native / romanized) at \qthree\ per language and model (Belebele, reference correct in both scripts), with the native/romanized token ratio in parentheses, in bold where the native script needs more tokens.}
+\label{tab:flipslang}
+\end{table}
+
+\paragraph{MLX ratios.} With only 5 passages, we give exact passage-bootstrap CIs (all $5^5$ resamples): Gemma-4 over Gemma-3 is $6.2\times$ [$4.9$, $7.4$] with a 4-bit cache, $12\times$ [$8.7$, $17.6$] with an 8-bit cache, $32\times$ [$26$, $40$] with values only and $3.0\times$ [$2.7$, $3.4$] with keys only, and Gemma-4 is higher on all 25 items in each mode.
+
+\section{Pre-specified predictions}\label{app:prereg}
+Table~\ref{tab:prereg} lists every prediction we wrote down before the corresponding runs produced output, with the date of the commit that fixed it in our private version history (the dated plan is available on request).
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.16\linewidth}p{0.5\linewidth}p{0.26\linewidth}}
+\toprule
+Fixed (commit) & Prediction & Outcome \\
+\midrule
+17 Nov, before any run & Kill test: in at least one model at \qthree\ or \qtwo, at least 3 of 6 pairs show a native--romanized gap whose CI excludes zero and that is at least 25\% of the mean damage & Held (in bits, then in KL) \\
+25 Nov & Three new models: slope CI includes 1 & Held ($1.04$ at \qfour) \\
+25 Nov & Three new models: pooled $\rho$ (Sinhala excluded) negative at \qfour\ and with KV q4\_0 & Held in sign, CIs include zero \\
+25 Nov & Three new models: romanized answers flip more at \qthree & Held (raw rates) \\
+25 Nov & English importance matrix: lower KL in every cell; $\rho$ stays negative & Failed narrowly (214 of 216); held \\
+25 Nov & BF16 reference: \qeight\ within 10\% of \qfour's divergence; $\rho$ moves by at most $0.05$ & Held (2.4\%; $0.025$) \\
+28 Nov & Six added languages: slope CI includes 1 on the new and on all points & Failed ($0.52$ on the new points) \\
+28 Nov & Six added languages: mean $\rho$ negative on the new points & Held ($-0.06$) \\
+28 Nov & Full-vocabulary KL: top-32 captures at least 80\% in every variant; $\rho$ moves by at most $0.05$ & Both failed ($0.56$; $0.59$) \\
+28 Nov & Script-matched importance matrix: lower KL in every cell, lower than English on non-English variants, $\rho$ stays negative & All held \\
+\bottomrule
+\end{tabular}
+\caption{Predictions fixed before the runs, and outcomes: six held fully, two in part and two failed.}
+\label{tab:prereg}
+\end{table}
+
 \section{Replication details}\label{app:replication}
 \paragraph{Three further models.} Qwen3-8B's older tokenizer, like Llama-3.1's, needs more tokens for the native script on Belebele ($1.46$--$3.09$); Mistral-Nemo has a fourth tokenizer (Tekken); Gemma-3-4B shares the Gemma-3 tokenizer at a third of the size. Mistral-Nemo was quantized from our own conversion of its safetensors weights, because the older converted file lacks its head-dimension metadata. Pooled over the three models (36 points), our predictions fared as follows:
 \begin{itemize}

@@ -1,12 +1,12 @@
 \section{Discussion}
-\paragraph{Tokens explain most of the passage-level gap.}
+\paragraph{Token count, not script.}
 Our results suggest a narrower reading of the claim that non-Latin scripts suffer more under quantization.
-At the level of distributional divergence over a passage, much of the difference between scripts is accounted for by token count: a script that needs more tokens for the same content accumulates more divergence, in proportion for most of our languages but only about half as fast on six Dakshina languages added later. This evidence comes from comparing models: tokenizer and model change together, so it shows that the gap follows token count, not that segmentation alone causes it.
+Over a passage, the difference between two scripts of the same content tends to follow token count: the script that a tokenizer splits more accumulates more divergence. Pooled over models the growth looks proportional, but within a language, where only the tokenizer changes, it is slower for weight quantization, and on six languages added later it was about half as fast as we had predicted. This evidence comes from comparing models: tokenizer and model change together, so it shows that the gap follows token count, not that segmentation alone causes it.
 
-\paragraph{But not the per-token or answer-level gap.}
-Two findings show that token count is not the whole story.
-First, per token, Latin-script text diverges more in the four original models. About half of this is explained by the reference model's uncertainty, and after matching the rest is no longer significant, so we cannot fully separate script from the model's weaker familiarity with romanized text. It does appear, unreduced by matching, for standard Latin orthographies, where informal spelling is not the cause. It does not hold in every model, however: it is absent in Mistral-Nemo and weak in Gemma-4 and Gemma-3-4B.
-Second, at the level of answers, romanized text is clearly more fragile in all seven models, including those whose tokenizers split the native script more.
+\paragraph{What is left for script.}
+Once token count is accounted for, we find no per-token effect of script that survives every reasonable analysis. A Latin-script penalty appears when Sinhala is left out, in the standard-orthography FLORES pairs and in the two models where we computed full-vocabulary KL, but it shrinks by about half when tokens are matched on the reference model's surprisal and is not significant when every language is kept.
+The answer-level gap is real but mostly a confidence gap: the full-precision model is less sure of its romanized answers, and less confident answers flip more. At equal confidence, romanized answers still flip more in the three Gemma models, where the romanized text also needs more tokens (and in Qwen3.5 at \qthree), and less in Llama-3.1 and Mistral-Nemo, where the native script does.
+A practical reading: when deciding whether a quantized model is safe for a language, measure its token count and its full-precision confidence on that language rather than assuming that a non-Latin script is the risk.
 
 \paragraph{Urdu.}
 On Belebele, Perso-Arabic Urdu diverged less than Roman Urdu in all four models at \qthree\ (KL ratios 0.61--0.93), even for Llama-3.1, whose tokenizer needs $1.44\times$ more tokens for it. On Dakshina this holds only for Gemma-3 and Qwen3.5 (Llama-3.1 1.10, Gemma-4 1.06), so it is not general advice.
@@ -14,10 +14,10 @@ On Belebele, Perso-Arabic Urdu diverged less than Roman Urdu in all four models 
 \section{Conclusion}
 We held language and content fixed and varied the script.
 \begin{itemize}
-\item Passage-level damage grows with the number of tokens a script needs: in proportion for the original languages, about half as fast for six added later, against our prediction.
-\item In an exploratory analysis, Latin-script text carries a per-token penalty of about 20--30\% in four models (Sinhala excluded), half explained by reference uncertainty; it is model-dependent.
-\item Answers on romanized text flip several times as often in all seven models, also where the native script needs more tokens.
-\item An importance matrix, English or script-matched, lowers divergence for nearly every script but leaves the penalty in place.
+\item Passage-level damage tends to grow with the number of tokens a script needs; within a language less than in proportion for weight quantization, and a proportional slope we predicted for six added languages was not found.
+\item A per-token effect of script is not robust: it depends on which languages are kept and on the estimand, and reference uncertainty explains much of it.
+\item Answers on romanized text flip several times as often, but mostly because the reference is less confident on them; at equal confidence the excess is model-dependent and mostly follows token count.
+\item An importance matrix, English or script-matched, lowers divergence for nearly every script but does not change these patterns.
 \item KV-cache sensitivity varies strongly between models, so a quantized cache should be validated per model; Gemma-4's value cache is fragile in two runtimes.
 \end{itemize}
 We release the harness, quantized-model recipes and per-item results with the code.

@@ -1,8 +1,9 @@
 \begin{itemize}
-\item \textbf{Tokenizer is confounded with model.} The fertility crossover compares models that also differ in data, size and architecture; a within-model change of segmentation would separate them.
+\item \textbf{Tokenizer is confounded with model.} The fertility crossover compares models that also differ in data, size and architecture; the fixed-effects slope removes differences between languages but not between models, and a within-model change of segmentation would separate them. Script is not assigned at random, so causal language would overstate the design.
+\item \textbf{Inference.} Our CIs resample 7--14 languages and treat the models as fixed, so they are conditional on these models; with so few clusters, percentile intervals can be too narrow, which is why we also report exact sign-flip tests.
 \item \textbf{Scope.} Seven instruction-tuned 4--12B models in one runtime family; only the KV-cache comparison was repeated in a second runtime (mlx-lm, 25 items).
 \item \textbf{Quantizers.} Besides plain K-quants we test English and script-matched importance matrices (on four and two models); other quantizers (GPTQ, AWQ) may differ.
-\item \textbf{Metric.} The reference is \qeight\ (a BF16 reference moves $\rho$ by at most $0.025$), and KL is a top-32 lower bound (full-vocabulary KL makes the penalty larger); both checks are on two models (Appendix~\ref{app:replication}). We score prefill only.
-\item \textbf{Data.} Each romanized passage has a single romanization; natural romanized writing varies more.
-\item \textbf{Analysis.} Only the kill test and the predictions in Appendix~\ref{app:replication} were fixed in advance; the rest, including excluding Sinhala, is exploratory. Several FLORES-200 languages are barely known to the models.
+\item \textbf{Metric.} The reference is \qeight\ (a BF16 reference moves $\rho$ by at most $0.025$), and KL is a top-32 lower bound that leaves out more of the reference's probability on romanized text; full-vocabulary KL, computed for two models, makes the per-token penalty larger (Appendices~\ref{app:replication} and~\ref{app:robust}). We score prefill only.
+\item \textbf{Data.} Each romanized passage has a single romanization; natural romanized writing varies more. Native-script FLORES and Wikipedia text is more likely to have been seen in training than its romanized version, which may lower the reference's surprisal on native text.
+\item \textbf{Analysis.} Only the kill test and the predictions in Appendix~\ref{app:prereg} were fixed in advance; the rest, including excluding Sinhala and the robustness analyses, is exploratory. Several FLORES-200 languages are barely known to the models.
 \end{itemize}

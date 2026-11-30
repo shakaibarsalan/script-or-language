@@ -1,10 +1,10 @@
 \section{Introduction}
 Quantization hurts some languages more than others, and non-Latin-script, lower-resource languages are reported to lose the most \citep{marchisio2024quantization,marie2025uneven,soualhi2026tax,thomas2026lcd}.
-We show that, with language and content held fixed, passage-level damage mostly follows token count: the script that a model's tokenizer splits into more tokens accumulates more divergence, whichever script that is. Answers, however, flip several times as often in the Latin-script version, even for a tokenizer that splits the native script more.
+We find that, with language and content held fixed, passage-level damage tends to follow token count: the script that a model's tokenizer splits into more tokens usually accumulates more divergence, whichever script that is. Beyond token count we find no robust effect of the script itself. Answers do flip several times as often in the Latin-script version, but mostly because the full-precision model is less sure of its romanized answers.
 The question matters because most people who run a language model on their own laptop or phone run a quantized one: a GGUF file with 2--8-bit weights in llama.cpp \citep{llamacpp}, often with a quantized key--value (KV) cache.
 Earlier comparisons could not say \emph{why} some languages suffer more, since a language written in a non-Latin script is usually also lower-resource for the model, is split into more tokens \citep{petrov2023unfairness,ahia2023cost}, and is less well known by the full-precision model.
 
-We study this with a natural experiment.
+We study this with a natural experiment, in the limited sense that both versions of the text already exist; the script is not assigned at random.
 Many languages are written in two scripts: Urdu in Perso-Arabic script (in the Nastaliq style) and in the Roman script used in everyday digital communication; Hindi, Bengali, Nepali and Sinhala in their native scripts and in Latin; Arabic in Arabic script and as Arabizi.
 Belebele \citep{bandarkar2024belebele} and Dakshina \citep{roark2020dakshina} provide the \emph{same} human-written content in both scripts, so comparing the two scripts of one language holds the language and the content fixed.
 To separate script from tokenizer fertility we use models whose tokenizers order the two scripts in opposite ways (Table~\ref{tab:fertility}): Llama-3.1 needs $1.3$--$3.9\times$ more tokens for the native script in five of six pairs, Qwen3.5 is close to parity for Urdu and Hindi, and Gemma-3/4 need \emph{fewer} tokens for the native script in every pair except Sinhala.
@@ -14,7 +14,7 @@ We address this with three controls: matching tokens on the reference model's su
 \paragraph{Contributions.}
 \begin{itemize}
 \item A digraphic design for attributing compression damage to tokenizer fertility and to script, crossing same-language script pairs with tokenizers whose fertility ordering flips (\S\ref{sec:design}).
-\item Measurements of GGUF weight quantization (\qfour, \qthree, \qtwo) and llama.cpp KV-cache quantization (q8\_0, q4\_0, K-only, V-only) on four models, with 15 Belebele, 12 Dakshina and 14 FLORES-200 script variants, preceded by a kill test fixed before any model was run (\S\ref{sec:killtest}), and a pre-specified replication on three more models (\S\ref{sec:replication}).
-\item Evidence that passage-level divergence scales with token count and that romanized answers flip more often in all seven models, while a per-token Latin-script penalty varies by model (\S\ref{sec:results}).
+\item Measurements of GGUF weight quantization (\qfour, \qthree, \qtwo) and llama.cpp KV-cache quantization (q8\_0, q4\_0, K-only, V-only) on four models, with 15 Belebele, 12 Dakshina (24 with six added languages) and 14 FLORES-200 script variants, preceded by a kill test fixed before any model was run (\S\ref{sec:killtest}), and a pre-specified replication on three more models (\S\ref{sec:replication}).
+\item Evidence that passage-level divergence grows with token count, that a per-token effect of script is not robust to the choice of languages and estimand, and that the romanized excess in answer flips mostly reflects the reference model's confidence (\S\ref{sec:results}, Appendix~\ref{app:robust}).
 \item To our knowledge, the first evaluation of KV-cache quantization across scripts (\S\ref{sec:kv}).
 \end{itemize}

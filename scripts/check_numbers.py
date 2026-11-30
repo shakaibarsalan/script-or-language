@@ -1,7 +1,8 @@
 """Trace every number in the paper versions (ICLR full, ICLR short, arXiv; \\input files expanded) to a result file.
 
 Sources: results/paper_numbers.json, results/mlx_kv_summary.json, results/w2_summary.md, results/killtest_summary.md, results/kvdiag_summary.json,
-results/w2_kv_split.txt, results/quant_versioncheck.txt, results/fertility_belebele.json (as ratios), results/bf16ref_summary.json, results/ext2_numbers.json, paper/tables/*.tex.
+results/w2_kv_split.txt, results/quant_versioncheck.txt, results/fertility_belebele.json (as ratios), results/bf16ref_summary.json, results/ext2_numbers.json,
+results/robustness_r3.json, results/robustness_r3b.json, results/flips_margin_r3.json, paper/tables/*.tex.
 A number counts as traced if it (or its value x100 / /100, sign dropped, rounded to the shown precision) occurs in a
 source. Untraced numbers are printed with context for a manual check; design constants (sizes, counts) are listed in
 DESIGN and only need to match the setup.
@@ -15,7 +16,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8")
 PAPER = os.path.join(ROOT, "paper")
-VERSIONS = ["iclr_main.tex", "iclr_short.tex", "arxiv_main.tex"]
+VERSIONS = [v for v in ["iclr_main.tex", "iclr_short.tex", "arxiv_main.tex"] if os.path.exists(os.path.join(PAPER, v))]  # arxiv_main.tex is not in the public release
 
 
 def flatten(path):
@@ -54,7 +55,8 @@ def walk(o):
         add(o)
 
 
-for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json", "mlx_kv_summary.json", "appendix_numbers.json", "compute_paper_a.json", "replication_numbers.json", "bf16ref_summary.json", "ext2_numbers.json"]:
+for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json", "mlx_kv_summary.json", "appendix_numbers.json", "compute_paper_a.json", "replication_numbers.json", "bf16ref_summary.json", "ext2_numbers.json",
+          "robustness_r3.json", "robustness_r3b.json", "flips_margin_r3.json"]:
     walk(json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8")))
 fert = json.load(open(os.path.join(ROOT, "results", "fertility_belebele.json"), encoding="utf-8"))
 for v in fert:

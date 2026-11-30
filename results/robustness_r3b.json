@@ -1,0 +1,797 @@
+{
+ "E": {
+  "4 original models, 8 languages|Q4_K_M": {
+   "n": 48,
+   "pooled": 1.07,
+   "fe": 0.75,
+   "fe_ci": [
+    0.51,
+    0.95
+   ]
+  },
+  "4 original models, 8 languages|Q3_K_M": {
+   "n": 48,
+   "pooled": 1.09,
+   "fe": 0.81,
+   "fe_ci": [
+    0.54,
+    1.03
+   ]
+  },
+  "4 original models, 8 languages|Q8_0-kvq4_0": {
+   "n": 48,
+   "pooled": 1.23,
+   "fe": 1.0,
+   "fe_ci": [
+    0.75,
+    1.17
+   ]
+  },
+  "7 models, 8 languages|Q4_K_M": {
+   "n": 84,
+   "pooled": 1.06,
+   "fe": 0.71,
+   "fe_ci": [
+    0.55,
+    0.78
+   ]
+  },
+  "7 models, 8 languages|Q3_K_M": {
+   "n": 84,
+   "pooled": 1.05,
+   "fe": 0.7,
+   "fe_ci": [
+    0.43,
+    0.78
+   ]
+  },
+  "7 models, 8 languages|Q8_0-kvq4_0": {
+   "n": 84,
+   "pooled": 1.17,
+   "fe": 0.87,
+   "fe_ci": [
+    0.62,
+    0.97
+   ]
+  },
+  "7 models, 14 languages|Q4_K_M": {
+   "n": 126,
+   "pooled": 0.89,
+   "fe": 0.62,
+   "fe_ci": [
+    0.5,
+    0.71
+   ]
+  },
+  "7 models, 14 languages|Q3_K_M": {
+   "n": 126,
+   "pooled": 0.84,
+   "fe": 0.56,
+   "fe_ci": [
+    0.38,
+    0.69
+   ]
+  },
+  "7 models, 14 languages|Q8_0-kvq4_0": {
+   "n": 126,
+   "pooled": 1.0,
+   "fe": 0.75,
+   "fe_ci": [
+    0.6,
+    0.87
+   ]
+  }
+ },
+ "F": {
+  "4 original models, 8 languages|Q4_K_M|included": {
+   "K": 8,
+   "mean": -0.15,
+   "p": 0.219,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.44,
+    "bengali": -0.34,
+    "hindi": -0.38,
+    "nepali": -0.16,
+    "punjabi": -0.3,
+    "sindhi": 0.42,
+    "sinhala": 0.3,
+    "urdu": -0.23
+   }
+  },
+  "4 original models, 8 languages|Q4_K_M|excluded": {
+   "K": 7,
+   "mean": -0.24,
+   "p": 0.062,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.44,
+    "bengali": -0.34,
+    "hindi": -0.38,
+    "nepali": -0.16,
+    "punjabi": -0.3,
+    "sindhi": 0.42,
+    "urdu": -0.23
+   }
+  },
+  "4 original models, 8 languages|Q3_K_M|included": {
+   "K": 8,
+   "mean": -0.08,
+   "p": 0.516,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.3,
+    "bengali": -0.28,
+    "hindi": -0.34,
+    "nepali": -0.11,
+    "punjabi": -0.25,
+    "sindhi": 0.51,
+    "sinhala": 0.38,
+    "urdu": -0.15
+   }
+  },
+  "4 original models, 8 languages|Q3_K_M|excluded": {
+   "K": 7,
+   "mean": -0.17,
+   "p": 0.141,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.3,
+    "bengali": -0.28,
+    "hindi": -0.34,
+    "nepali": -0.11,
+    "punjabi": -0.25,
+    "sindhi": 0.51,
+    "urdu": -0.15
+   }
+  },
+  "4 original models, 8 languages|Q2_K|included": {
+   "K": 8,
+   "mean": 0.13,
+   "p": 0.32,
+   "neg_langs": 3,
+   "lang_means": {
+    "arabic": 0.02,
+    "bengali": 0.03,
+    "hindi": -0.16,
+    "nepali": 0.27,
+    "punjabi": -0.04,
+    "sindhi": 0.61,
+    "sinhala": 0.55,
+    "urdu": -0.07
+   }
+  },
+  "4 original models, 8 languages|Q2_K|excluded": {
+   "K": 7,
+   "mean": 0.05,
+   "p": 0.641,
+   "neg_langs": 3,
+   "lang_means": {
+    "arabic": 0.02,
+    "bengali": 0.03,
+    "hindi": -0.16,
+    "nepali": 0.27,
+    "punjabi": -0.04,
+    "sindhi": 0.61,
+    "urdu": -0.07
+   }
+  },
+  "4 original models, 8 languages|Q8_0-kvq4_0|included": {
+   "K": 8,
+   "mean": -0.16,
+   "p": 0.203,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.44,
+    "bengali": -0.32,
+    "hindi": -0.39,
+    "nepali": -0.19,
+    "punjabi": -0.25,
+    "sindhi": 0.29,
+    "sinhala": 0.32,
+    "urdu": -0.28
+   }
+  },
+  "4 original models, 8 languages|Q8_0-kvq4_0|excluded": {
+   "K": 7,
+   "mean": -0.26,
+   "p": 0.062,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.44,
+    "bengali": -0.32,
+    "hindi": -0.39,
+    "nepali": -0.19,
+    "punjabi": -0.25,
+    "sindhi": 0.29,
+    "urdu": -0.28
+   }
+  },
+  "7 models, 8 languages|Q4_K_M|included": {
+   "K": 8,
+   "mean": -0.11,
+   "p": 0.375,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.36,
+    "bengali": -0.28,
+    "hindi": -0.44,
+    "nepali": -0.15,
+    "punjabi": -0.11,
+    "sindhi": 0.44,
+    "sinhala": 0.35,
+    "urdu": -0.23
+   }
+  },
+  "7 models, 8 languages|Q4_K_M|excluded": {
+   "K": 7,
+   "mean": -0.21,
+   "p": 0.094,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.36,
+    "bengali": -0.28,
+    "hindi": -0.44,
+    "nepali": -0.15,
+    "punjabi": -0.11,
+    "sindhi": 0.44,
+    "urdu": -0.23
+   }
+  },
+  "7 models, 8 languages|Q3_K_M|included": {
+   "K": 8,
+   "mean": -0.06,
+   "p": 0.641,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.25,
+    "bengali": -0.21,
+    "hindi": -0.42,
+    "nepali": -0.1,
+    "punjabi": -0.1,
+    "sindhi": 0.5,
+    "sinhala": 0.43,
+    "urdu": -0.18
+   }
+  },
+  "7 models, 8 languages|Q3_K_M|excluded": {
+   "K": 7,
+   "mean": -0.16,
+   "p": 0.203,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.25,
+    "bengali": -0.21,
+    "hindi": -0.42,
+    "nepali": -0.1,
+    "punjabi": -0.1,
+    "sindhi": 0.5,
+    "urdu": -0.18
+   }
+  },
+  "7 models, 8 languages|Q2_K|included": {
+   "K": 8,
+   "mean": 0.09,
+   "p": 0.398,
+   "neg_langs": 2,
+   "lang_means": {
+    "arabic": 0.02,
+    "bengali": 0.01,
+    "hindi": -0.27,
+    "nepali": 0.17,
+    "punjabi": 0.07,
+    "sindhi": 0.55,
+    "sinhala": 0.49,
+    "urdu": -0.09
+   }
+  },
+  "7 models, 8 languages|Q2_K|excluded": {
+   "K": 7,
+   "mean": 0.01,
+   "p": 0.797,
+   "neg_langs": 2,
+   "lang_means": {
+    "arabic": 0.02,
+    "bengali": 0.01,
+    "hindi": -0.27,
+    "nepali": 0.17,
+    "punjabi": 0.07,
+    "sindhi": 0.55,
+    "urdu": -0.09
+   }
+  },
+  "7 models, 8 languages|Q8_0-kvq4_0|included": {
+   "K": 8,
+   "mean": -0.11,
+   "p": 0.422,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.31,
+    "bengali": -0.27,
+    "hindi": -0.46,
+    "nepali": -0.18,
+    "punjabi": -0.08,
+    "sindhi": 0.34,
+    "sinhala": 0.42,
+    "urdu": -0.24
+   }
+  },
+  "7 models, 8 languages|Q8_0-kvq4_0|excluded": {
+   "K": 7,
+   "mean": -0.22,
+   "p": 0.094,
+   "neg_langs": 6,
+   "lang_means": {
+    "arabic": -0.31,
+    "bengali": -0.27,
+    "hindi": -0.46,
+    "nepali": -0.18,
+    "punjabi": -0.08,
+    "sindhi": 0.34,
+    "urdu": -0.24
+   }
+  },
+  "7 models, 14 languages|Q4_K_M|included": {
+   "K": 14,
+   "mean": -0.1,
+   "p": 0.258,
+   "neg_langs": 10,
+   "lang_means": {
+    "arabic": -0.36,
+    "bengali": -0.28,
+    "gujarati": 0.03,
+    "hindi": -0.44,
+    "kannada": -0.12,
+    "malayalam": -0.06,
+    "marathi": 0.0,
+    "nepali": -0.15,
+    "punjabi": -0.11,
+    "sindhi": 0.44,
+    "sinhala": 0.35,
+    "tamil": -0.07,
+    "telugu": -0.13,
+    "urdu": -0.23
+   }
+  },
+  "7 models, 14 languages|Q4_K_M|excluded": {
+   "K": 13,
+   "mean": -0.15,
+   "p": 0.057,
+   "neg_langs": 10,
+   "lang_means": {
+    "arabic": -0.36,
+    "bengali": -0.28,
+    "gujarati": 0.03,
+    "hindi": -0.44,
+    "kannada": -0.12,
+    "malayalam": -0.06,
+    "marathi": 0.0,
+    "nepali": -0.15,
+    "punjabi": -0.11,
+    "sindhi": 0.44,
+    "tamil": -0.07,
+    "telugu": -0.13,
+    "urdu": -0.23
+   }
+  },
+  "7 models, 14 languages|Q3_K_M|included": {
+   "K": 14,
+   "mean": -0.05,
+   "p": 0.52,
+   "neg_langs": 10,
+   "lang_means": {
+    "arabic": -0.25,
+    "bengali": -0.21,
+    "gujarati": 0.03,
+    "hindi": -0.42,
+    "kannada": -0.12,
+    "malayalam": -0.02,
+    "marathi": 0.01,
+    "nepali": -0.1,
+    "punjabi": -0.1,
+    "sindhi": 0.5,
+    "sinhala": 0.43,
+    "tamil": -0.05,
+    "telugu": -0.13,
+    "urdu": -0.18
+   }
+  },
+  "7 models, 14 languages|Q3_K_M|excluded": {
+   "K": 13,
+   "mean": -0.12,
+   "p": 0.12,
+   "neg_langs": 10,
+   "lang_means": {
+    "arabic": -0.25,
+    "bengali": -0.21,
+    "gujarati": 0.03,
+    "hindi": -0.42,
+    "kannada": -0.12,
+    "malayalam": -0.02,
+    "marathi": 0.01,
+    "nepali": -0.1,
+    "punjabi": -0.1,
+    "sindhi": 0.5,
+    "tamil": -0.05,
+    "telugu": -0.13,
+    "urdu": -0.18
+   }
+  },
+  "7 models, 14 languages|Q2_K|included": {
+   "K": 14,
+   "mean": 0.11,
+   "p": 0.166,
+   "neg_langs": 2,
+   "lang_means": {
+    "arabic": 0.02,
+    "bengali": 0.01,
+    "gujarati": 0.23,
+    "hindi": -0.27,
+    "kannada": 0.11,
+    "malayalam": 0.17,
+    "marathi": 0.19,
+    "nepali": 0.17,
+    "punjabi": 0.07,
+    "sindhi": 0.55,
+    "sinhala": 0.49,
+    "tamil": 0.08,
+    "telugu": 0.06,
+    "urdu": -0.09
+   }
+  },
+  "7 models, 14 languages|Q2_K|excluded": {
+   "K": 13,
+   "mean": 0.06,
+   "p": 0.331,
+   "neg_langs": 2,
+   "lang_means": {
+    "arabic": 0.02,
+    "bengali": 0.01,
+    "gujarati": 0.23,
+    "hindi": -0.27,
+    "kannada": 0.11,
+    "malayalam": 0.17,
+    "marathi": 0.19,
+    "nepali": 0.17,
+    "punjabi": 0.07,
+    "sindhi": 0.55,
+    "tamil": 0.08,
+    "telugu": 0.06,
+    "urdu": -0.09
+   }
+  },
+  "7 models, 14 languages|Q8_0-kvq4_0|included": {
+   "K": 14,
+   "mean": -0.1,
+   "p": 0.29,
+   "neg_langs": 11,
+   "lang_means": {
+    "arabic": -0.31,
+    "bengali": -0.27,
+    "gujarati": -0.01,
+    "hindi": -0.46,
+    "kannada": -0.13,
+    "malayalam": -0.01,
+    "marathi": -0.12,
+    "nepali": -0.18,
+    "punjabi": -0.08,
+    "sindhi": 0.34,
+    "sinhala": 0.42,
+    "tamil": 0.01,
+    "telugu": -0.14,
+    "urdu": -0.24
+   }
+  },
+  "7 models, 14 languages|Q8_0-kvq4_0|excluded": {
+   "K": 13,
+   "mean": -0.16,
+   "p": 0.036,
+   "neg_langs": 11,
+   "lang_means": {
+    "arabic": -0.31,
+    "bengali": -0.27,
+    "gujarati": -0.01,
+    "hindi": -0.46,
+    "kannada": -0.13,
+    "malayalam": -0.01,
+    "marathi": -0.12,
+    "nepali": -0.18,
+    "punjabi": -0.08,
+    "sindhi": 0.34,
+    "tamil": 0.01,
+    "telugu": -0.14,
+    "urdu": -0.24
+   }
+  }
+ },
+ "G": {
+  "Q4_K_M": {
+   "n": 31,
+   "mean_logklratio": 0.16,
+   "neg": 14,
+   "models": {
+    "nemo-12b": 7,
+    "gemma3-12b": 7,
+    "gemma3-4b": 7,
+    "gemma4-12b": 7,
+    "qwen35-9b": 3
+   },
+   "languages": {
+    "kannada": 4,
+    "hindi": 3,
+    "nepali": 3,
+    "sinhala": 3,
+    "urdu": 3,
+    "gujarati": 3,
+    "malayalam": 3,
+    "sindhi": 3,
+    "telugu": 3,
+    "bengali": 2,
+    "tamil": 1
+   },
+   "cells": [
+    "nemo-12b|bengali|belebele|tok 1.10|logKL -0.15",
+    "nemo-12b|hindi|belebele|tok 0.96|logKL -0.49",
+    "qwen35-9b|hindi|belebele|tok 1.09|logKL -0.30",
+    "gemma3-12b|nepali|belebele|tok 0.89|logKL -0.53",
+    "gemma3-4b|nepali|belebele|tok 0.89|logKL -0.07",
+    "gemma4-12b|nepali|belebele|tok 0.89|logKL -0.26",
+    "gemma3-12b|sinhala|belebele|tok 1.15|logKL +0.70",
+    "gemma3-4b|sinhala|belebele|tok 1.15|logKL +1.28",
+    "gemma4-12b|sinhala|belebele|tok 1.15|logKL +0.37",
+    "qwen35-9b|urdu|belebele|tok 0.97|logKL -0.11",
+    "nemo-12b|bengali|dakshina|tok 1.11|logKL +0.05",
+    "gemma3-12b|gujarati|dakshina|tok 0.99|logKL +0.29",
+    "gemma3-4b|gujarati|dakshina|tok 0.99|logKL +0.39",
+    "gemma4-12b|gujarati|dakshina|tok 0.99|logKL -0.02",
+    "nemo-12b|hindi|dakshina|tok 1.02|logKL +0.01",
+    "gemma3-12b|kannada|dakshina|tok 1.01|logKL +0.16",
+    "gemma3-4b|kannada|dakshina|tok 1.01|logKL +0.52",
+    "gemma4-12b|kannada|dakshina|tok 1.01|logKL -0.04",
+    "nemo-12b|kannada|dakshina|tok 1.08|logKL +0.23",
+    "gemma3-12b|malayalam|dakshina|tok 0.95|logKL +0.23",
+    "gemma3-4b|malayalam|dakshina|tok 0.95|logKL +0.57",
+    "gemma4-12b|malayalam|dakshina|tok 0.95|logKL -0.06",
+    "gemma3-12b|sindhi|dakshina|tok 1.08|logKL +0.90",
+    "gemma3-4b|sindhi|dakshina|tok 1.08|logKL +0.83",
+    "gemma4-12b|sindhi|dakshina|tok 1.08|logKL +0.39",
+    "nemo-12b|tamil|dakshina|tok 0.98|logKL +0.41",
+    "gemma3-12b|telugu|dakshina|tok 1.00|logKL -0.02",
+    "gemma3-4b|telugu|dakshina|tok 1.00|logKL +0.37",
+    "gemma4-12b|telugu|dakshina|tok 1.00|logKL -0.11",
+    "nemo-12b|urdu|dakshina|tok 0.89|logKL -0.21",
+    "qwen35-9b|urdu|dakshina|tok 1.01|logKL -0.42"
+   ]
+  },
+  "Q3_K_M": {
+   "n": 31,
+   "mean_logklratio": 0.22,
+   "neg": 12,
+   "models": {
+    "nemo-12b": 7,
+    "gemma3-12b": 7,
+    "gemma3-4b": 7,
+    "gemma4-12b": 7,
+    "qwen35-9b": 3
+   },
+   "languages": {
+    "kannada": 4,
+    "hindi": 3,
+    "nepali": 3,
+    "sinhala": 3,
+    "urdu": 3,
+    "gujarati": 3,
+    "malayalam": 3,
+    "sindhi": 3,
+    "telugu": 3,
+    "bengali": 2,
+    "tamil": 1
+   },
+   "cells": [
+    "nemo-12b|bengali|belebele|tok 1.10|logKL -0.01",
+    "nemo-12b|hindi|belebele|tok 0.96|logKL -0.49",
+    "qwen35-9b|hindi|belebele|tok 1.09|logKL -0.33",
+    "gemma3-12b|nepali|belebele|tok 0.89|logKL -0.45",
+    "gemma3-4b|nepali|belebele|tok 0.89|logKL +0.02",
+    "gemma4-12b|nepali|belebele|tok 0.89|logKL -0.15",
+    "gemma3-12b|sinhala|belebele|tok 1.15|logKL +0.69",
+    "gemma3-4b|sinhala|belebele|tok 1.15|logKL +1.33",
+    "gemma4-12b|sinhala|belebele|tok 1.15|logKL +0.43",
+    "qwen35-9b|urdu|belebele|tok 0.97|logKL -0.15",
+    "nemo-12b|bengali|dakshina|tok 1.11|logKL +0.20",
+    "gemma3-12b|gujarati|dakshina|tok 0.99|logKL +0.28",
+    "gemma3-4b|gujarati|dakshina|tok 0.99|logKL +0.42",
+    "gemma4-12b|gujarati|dakshina|tok 0.99|logKL +0.11",
+    "nemo-12b|hindi|dakshina|tok 1.02|logKL -0.04",
+    "gemma3-12b|kannada|dakshina|tok 1.01|logKL +0.18",
+    "gemma3-4b|kannada|dakshina|tok 1.01|logKL +0.71",
+    "gemma4-12b|kannada|dakshina|tok 1.01|logKL -0.02",
+    "nemo-12b|kannada|dakshina|tok 1.08|logKL +0.15",
+    "gemma3-12b|malayalam|dakshina|tok 0.95|logKL +0.35",
+    "gemma3-4b|malayalam|dakshina|tok 0.95|logKL +0.69",
+    "gemma4-12b|malayalam|dakshina|tok 0.95|logKL -0.03",
+    "gemma3-12b|sindhi|dakshina|tok 1.08|logKL +0.95",
+    "gemma3-4b|sindhi|dakshina|tok 1.08|logKL +0.94",
+    "gemma4-12b|sindhi|dakshina|tok 1.08|logKL +0.44",
+    "nemo-12b|tamil|dakshina|tok 0.98|logKL +0.53",
+    "gemma3-12b|telugu|dakshina|tok 1.00|logKL -0.01",
+    "gemma3-4b|telugu|dakshina|tok 1.00|logKL +0.42",
+    "gemma4-12b|telugu|dakshina|tok 1.00|logKL +0.01",
+    "nemo-12b|urdu|dakshina|tok 0.89|logKL -0.05",
+    "qwen35-9b|urdu|dakshina|tok 1.01|logKL -0.28"
+   ]
+  },
+  "Q2_K": {
+   "n": 31,
+   "mean_logklratio": 0.29,
+   "neg": 8,
+   "models": {
+    "nemo-12b": 7,
+    "gemma3-12b": 7,
+    "gemma3-4b": 7,
+    "gemma4-12b": 7,
+    "qwen35-9b": 3
+   },
+   "languages": {
+    "kannada": 4,
+    "hindi": 3,
+    "nepali": 3,
+    "sinhala": 3,
+    "urdu": 3,
+    "gujarati": 3,
+    "malayalam": 3,
+    "sindhi": 3,
+    "telugu": 3,
+    "bengali": 2,
+    "tamil": 1
+   },
+   "cells": [
+    "nemo-12b|bengali|belebele|tok 1.10|logKL +0.02",
+    "nemo-12b|hindi|belebele|tok 0.96|logKL -0.46",
+    "qwen35-9b|hindi|belebele|tok 1.09|logKL +0.01",
+    "gemma3-12b|nepali|belebele|tok 0.89|logKL -0.26",
+    "gemma3-4b|nepali|belebele|tok 0.89|logKL +0.23",
+    "gemma4-12b|nepali|belebele|tok 0.89|logKL -0.12",
+    "gemma3-12b|sinhala|belebele|tok 1.15|logKL +0.92",
+    "gemma3-4b|sinhala|belebele|tok 1.15|logKL +1.35",
+    "gemma4-12b|sinhala|belebele|tok 1.15|logKL +0.32",
+    "qwen35-9b|urdu|belebele|tok 0.97|logKL +0.01",
+    "nemo-12b|bengali|dakshina|tok 1.11|logKL +0.29",
+    "gemma3-12b|gujarati|dakshina|tok 0.99|logKL +0.43",
+    "gemma3-4b|gujarati|dakshina|tok 0.99|logKL +0.59",
+    "gemma4-12b|gujarati|dakshina|tok 0.99|logKL +0.12",
+    "nemo-12b|hindi|dakshina|tok 1.02|logKL -0.06",
+    "gemma3-12b|kannada|dakshina|tok 1.01|logKL +0.31",
+    "gemma3-4b|kannada|dakshina|tok 1.01|logKL +0.74",
+    "gemma4-12b|kannada|dakshina|tok 1.01|logKL -0.01",
+    "nemo-12b|kannada|dakshina|tok 1.08|logKL +0.34",
+    "gemma3-12b|malayalam|dakshina|tok 0.95|logKL +0.36",
+    "gemma3-4b|malayalam|dakshina|tok 0.95|logKL +0.71",
+    "gemma4-12b|malayalam|dakshina|tok 0.95|logKL -0.07",
+    "gemma3-12b|sindhi|dakshina|tok 1.08|logKL +1.01",
+    "gemma3-4b|sindhi|dakshina|tok 1.08|logKL +0.94",
+    "gemma4-12b|sindhi|dakshina|tok 1.08|logKL +0.30",
+    "nemo-12b|tamil|dakshina|tok 0.98|logKL +0.45",
+    "gemma3-12b|telugu|dakshina|tok 1.00|logKL +0.04",
+    "gemma3-4b|telugu|dakshina|tok 1.00|logKL +0.46",
+    "gemma4-12b|telugu|dakshina|tok 1.00|logKL -0.02",
+    "nemo-12b|urdu|dakshina|tok 0.89|logKL -0.04",
+    "qwen35-9b|urdu|dakshina|tok 1.01|logKL +0.10"
+   ]
+  },
+  "Q8_0-kvq4_0": {
+   "n": 31,
+   "mean_logklratio": 0.15,
+   "neg": 12,
+   "models": {
+    "nemo-12b": 7,
+    "gemma3-12b": 7,
+    "gemma3-4b": 7,
+    "gemma4-12b": 7,
+    "qwen35-9b": 3
+   },
+   "languages": {
+    "kannada": 4,
+    "hindi": 3,
+    "nepali": 3,
+    "sinhala": 3,
+    "urdu": 3,
+    "gujarati": 3,
+    "malayalam": 3,
+    "sindhi": 3,
+    "telugu": 3,
+    "bengali": 2,
+    "tamil": 1
+   },
+   "cells": [
+    "nemo-12b|bengali|belebele|tok 1.10|logKL +0.05",
+    "nemo-12b|hindi|belebele|tok 0.96|logKL -0.48",
+    "qwen35-9b|hindi|belebele|tok 1.09|logKL -0.05",
+    "gemma3-12b|nepali|belebele|tok 0.89|logKL -0.53",
+    "gemma3-4b|nepali|belebele|tok 0.89|logKL -0.19",
+    "gemma4-12b|nepali|belebele|tok 0.89|logKL -0.20",
+    "gemma3-12b|sinhala|belebele|tok 1.15|logKL +0.49",
+    "gemma3-4b|sinhala|belebele|tok 1.15|logKL +1.18",
+    "gemma4-12b|sinhala|belebele|tok 1.15|logKL +0.55",
+    "qwen35-9b|urdu|belebele|tok 0.97|logKL -0.15",
+    "nemo-12b|bengali|dakshina|tok 1.11|logKL +0.12",
+    "gemma3-12b|gujarati|dakshina|tok 0.99|logKL +0.20",
+    "gemma3-4b|gujarati|dakshina|tok 0.99|logKL +0.19",
+    "gemma4-12b|gujarati|dakshina|tok 0.99|logKL -0.13",
+    "nemo-12b|hindi|dakshina|tok 1.02|logKL +0.08",
+    "gemma3-12b|kannada|dakshina|tok 1.01|logKL +0.16",
+    "gemma3-4b|kannada|dakshina|tok 1.01|logKL +0.59",
+    "gemma4-12b|kannada|dakshina|tok 1.01|logKL -0.30",
+    "nemo-12b|kannada|dakshina|tok 1.08|logKL +0.34",
+    "gemma3-12b|malayalam|dakshina|tok 0.95|logKL +0.37",
+    "gemma3-4b|malayalam|dakshina|tok 0.95|logKL +0.61",
+    "gemma4-12b|malayalam|dakshina|tok 0.95|logKL -0.30",
+    "gemma3-12b|sindhi|dakshina|tok 1.08|logKL +0.71",
+    "gemma3-4b|sindhi|dakshina|tok 1.08|logKL +0.67",
+    "gemma4-12b|sindhi|dakshina|tok 1.08|logKL +0.32",
+    "nemo-12b|tamil|dakshina|tok 0.98|logKL +0.85",
+    "gemma3-12b|telugu|dakshina|tok 1.00|logKL +0.00",
+    "gemma3-4b|telugu|dakshina|tok 1.00|logKL +0.27",
+    "gemma4-12b|telugu|dakshina|tok 1.00|logKL -0.35",
+    "nemo-12b|urdu|dakshina|tok 0.89|logKL -0.08",
+    "qwen35-9b|urdu|dakshina|tok 1.01|logKL -0.47"
+   ]
+  }
+ },
+ "H": {
+  "Q4_K_M|top-32": {
+   "slope": 1.24,
+   "intercept": -0.33,
+   "rho_all": -0.3,
+   "rho_excl_sin": -0.46
+  },
+  "Q4_K_M|full": {
+   "slope": 0.97,
+   "intercept": -0.49,
+   "rho_all": -0.49,
+   "rho_excl_sin": -0.6
+  },
+  "Q3_K_M|top-32": {
+   "slope": 1.26,
+   "intercept": -0.25,
+   "rho_all": -0.21,
+   "rho_excl_sin": -0.37
+  },
+  "Q3_K_M|full": {
+   "slope": 1.0,
+   "intercept": -0.41,
+   "rho_all": -0.41,
+   "rho_excl_sin": -0.52
+  }
+ },
+ "I": {
+  "Q4_K_M": {
+   "r": 0.09,
+   "ci": [
+    -0.46,
+    0.45
+   ]
+  },
+  "Q3_K_M": {
+   "r": 0.11,
+   "ci": [
+    -0.47,
+    0.48
+   ]
+  },
+  "Q2_K": {
+   "r": 0.22,
+   "ci": [
+    -0.23,
+    0.51
+   ]
+  },
+  "Q8_0-kvq4_0": {
+   "r": 0.3,
+   "ci": [
+    -0.11,
+    0.56
+   ]
+  }
+ }
+}
