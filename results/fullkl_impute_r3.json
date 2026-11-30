@@ -1,0 +1,172 @@
+{
+ "validation": {
+  "Q4_K_M|llama31-8b->gemma3-12b": {
+   "mae_imputed": 0.067,
+   "mae_top32": 0.106,
+   "mean_rho": [
+    -0.3,
+    -0.34,
+    -0.4
+   ]
+  },
+  "Q4_K_M|gemma3-12b->llama31-8b": {
+   "mae_imputed": 0.059,
+   "mae_top32": 0.283,
+   "mean_rho": [
+    -0.3,
+    -0.56,
+    -0.58
+   ]
+  },
+  "Q3_K_M|llama31-8b->gemma3-12b": {
+   "mae_imputed": 0.064,
+   "mae_top32": 0.114,
+   "mean_rho": [
+    -0.23,
+    -0.28,
+    -0.35
+   ]
+  },
+  "Q3_K_M|gemma3-12b->llama31-8b": {
+   "mae_imputed": 0.054,
+   "mae_top32": 0.284,
+   "mean_rho": [
+    -0.19,
+    -0.47,
+    -0.47
+   ]
+  }
+ },
+ "beta|Q4_K_M": [
+  -0.3127,
+  0.0129,
+  -0.0624,
+  -0.0263
+ ],
+ "beta|Q3_K_M": [
+  -0.2309,
+  0.0297,
+  -0.0609,
+  -0.0312
+ ],
+ "primary": {
+  "4 original models, 8 languages|Q4_K_M": {
+   "intercept": -0.25,
+   "ci": [
+    -0.4,
+    -0.07
+   ],
+   "slope": 0.78,
+   "rho": -0.29,
+   "rho_ci": [
+    -0.42,
+    -0.13
+   ],
+   "pct": 29.0,
+   "pct_ci": [
+    7.3,
+    49.2
+   ]
+  },
+  "4 original models, 8 languages|Q3_K_M": {
+   "intercept": -0.2,
+   "ci": [
+    -0.33,
+    -0.02
+   ],
+   "slope": 0.81,
+   "rho": -0.23,
+   "rho_ci": [
+    -0.36,
+    -0.07
+   ],
+   "pct": 21.8,
+   "pct_ci": [
+    2.0,
+    39.1
+   ]
+  },
+  "7 models, 14 languages|Q4_K_M": {
+   "intercept": -0.18,
+   "ci": [
+    -0.3,
+    -0.02
+   ],
+   "slope": 0.7,
+   "rho": -0.26,
+   "rho_ci": [
+    -0.36,
+    -0.16
+   ],
+   "pct": 20.2,
+   "pct_ci": [
+    2.0,
+    35.0
+   ]
+  },
+  "7 models, 14 languages|Q3_K_M": {
+   "intercept": -0.14,
+   "ci": [
+    -0.25,
+    0.02
+   ],
+   "slope": 0.64,
+   "rho": -0.23,
+   "rho_ci": [
+    -0.33,
+    -0.13
+   ],
+   "pct": 15.0,
+   "pct_ci": [
+    -2.0,
+    28.4
+   ]
+  }
+ },
+ "run9_pred": {
+  "qwen35-9b|Q4_K_M": {
+   "rho": {
+    "urd": -0.18,
+    "hin": -0.47,
+    "ben": -0.41,
+    "npi": -0.39,
+    "sin": 0.27,
+    "arb": -0.44
+   },
+   "mean": -0.27
+  },
+  "qwen35-9b|Q3_K_M": {
+   "rho": {
+    "urd": -0.24,
+    "hin": -0.5,
+    "ben": -0.44,
+    "npi": -0.42,
+    "sin": 0.17,
+    "arb": -0.33
+   },
+   "mean": -0.29
+  },
+  "gemma4-12b|Q4_K_M": {
+   "rho": {
+    "urd": -0.01,
+    "hin": -0.24,
+    "ben": -0.27,
+    "npi": -0.12,
+    "sin": 0.14,
+    "arb": -0.32
+   },
+   "mean": -0.14
+  },
+  "gemma4-12b|Q3_K_M": {
+   "rho": {
+    "urd": 0.1,
+    "hin": -0.21,
+    "ben": -0.23,
+    "npi": -0.03,
+    "sin": 0.18,
+    "arb": -0.14
+   },
+   "mean": -0.05
+  }
+ }
+}
