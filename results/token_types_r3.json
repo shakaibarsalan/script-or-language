@@ -1,0 +1,449 @@
+{
+ "llama31-8b": {
+  "arb_Arab": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 161.0,
+   "cont_share": 0.556,
+   "kl_init": 0.0277,
+   "kl_cont": 0.0365,
+   "kl_share_cont": 0.623
+  },
+  "arb_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 236.0,
+   "cont_share": 0.628,
+   "kl_init": 0.0382,
+   "kl_cont": 0.0543,
+   "kl_share_cont": 0.706
+  },
+  "ben_Beng": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 562.5,
+   "cont_share": 0.752,
+   "kl_init": 0.0215,
+   "kl_cont": 0.0233,
+   "kl_share_cont": 0.767
+  },
+  "ben_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 188.9,
+   "cont_share": 0.622,
+   "kl_init": 0.0294,
+   "kl_cont": 0.0549,
+   "kl_share_cont": 0.754
+  },
+  "hin_Deva": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 245.6,
+   "cont_share": 0.62,
+   "kl_init": 0.0263,
+   "kl_cont": 0.0269,
+   "kl_share_cont": 0.625
+  },
+  "hin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 186.4,
+   "cont_share": 0.507,
+   "kl_init": 0.0423,
+   "kl_cont": 0.0511,
+   "kl_share_cont": 0.554
+  },
+  "npi_Deva": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 251.0,
+   "cont_share": 0.729,
+   "kl_init": 0.0385,
+   "kl_cont": 0.0504,
+   "kl_share_cont": 0.779
+  },
+  "npi_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 184.8,
+   "cont_share": 0.632,
+   "kl_init": 0.0319,
+   "kl_cont": 0.052,
+   "kl_share_cont": 0.736
+  },
+  "sin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 219.5,
+   "cont_share": 0.65,
+   "kl_init": 0.0162,
+   "kl_cont": 0.0279,
+   "kl_share_cont": 0.762
+  },
+  "sin_Sinh": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 851.9,
+   "cont_share": 0.748,
+   "kl_init": 0.0219,
+   "kl_cont": 0.0411,
+   "kl_share_cont": 0.847
+  },
+  "urd_Arab": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 299.7,
+   "cont_share": 0.608,
+   "kl_init": 0.032,
+   "kl_cont": 0.0275,
+   "kl_share_cont": 0.571
+  },
+  "urd_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 208.7,
+   "cont_share": 0.519,
+   "kl_init": 0.0459,
+   "kl_cont": 0.0574,
+   "kl_share_cont": 0.574
+  }
+ },
+ "qwen35-9b": {
+  "arb_Arab": {
+   "items": 465,
+   "skipped": 23,
+   "tok_per_passage": 127.4,
+   "cont_share": 0.442,
+   "kl_init": 0.0802,
+   "kl_cont": 0.0628,
+   "kl_share_cont": 0.383
+  },
+  "arb_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 230.1,
+   "cont_share": 0.618,
+   "kl_init": 0.13,
+   "kl_cont": 0.1095,
+   "kl_share_cont": 0.577
+  },
+  "ben_Beng": {
+   "items": 23,
+   "skipped": 465,
+   "tok_per_passage": 173.1,
+   "cont_share": 0.681,
+   "kl_init": 0.0717,
+   "kl_cont": 0.1228,
+   "kl_share_cont": 0.785
+  },
+  "ben_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 183.1,
+   "cont_share": 0.61,
+   "kl_init": 0.0945,
+   "kl_cont": 0.0831,
+   "kl_share_cont": 0.579
+  },
+  "hin_Deva": {
+   "items": 361,
+   "skipped": 127,
+   "tok_per_passage": 193.2,
+   "cont_share": 0.53,
+   "kl_init": 0.0619,
+   "kl_cont": 0.0581,
+   "kl_share_cont": 0.514
+  },
+  "hin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 181.3,
+   "cont_share": 0.493,
+   "kl_init": 0.0882,
+   "kl_cont": 0.0922,
+   "kl_share_cont": 0.504
+  },
+  "npi_Deva": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 216.9,
+   "cont_share": 0.686,
+   "kl_init": 0.0748,
+   "kl_cont": 0.0611,
+   "kl_share_cont": 0.641
+  },
+  "npi_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 177.3,
+   "cont_share": 0.616,
+   "kl_init": 0.0833,
+   "kl_cont": 0.0717,
+   "kl_share_cont": 0.58
+  },
+  "sin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 211.4,
+   "cont_share": 0.637,
+   "kl_init": 0.046,
+   "kl_cont": 0.0419,
+   "kl_share_cont": 0.615
+  },
+  "sin_Sinh": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 369.7,
+   "cont_share": 0.771,
+   "kl_init": 0.0741,
+   "kl_cont": 0.0926,
+   "kl_share_cont": 0.808
+  },
+  "urd_Arab": {
+   "items": 481,
+   "skipped": 7,
+   "tok_per_passage": 194.8,
+   "cont_share": 0.485,
+   "kl_init": 0.0883,
+   "kl_cont": 0.0805,
+   "kl_share_cont": 0.462
+  },
+  "urd_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 201.9,
+   "cont_share": 0.502,
+   "kl_init": 0.0936,
+   "kl_cont": 0.089,
+   "kl_share_cont": 0.49
+  }
+ },
+ "gemma3-12b": {
+  "arb_Arab": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 142.8,
+   "cont_share": 0.499,
+   "kl_init": 0.1128,
+   "kl_cont": 0.0933,
+   "kl_share_cont": 0.452
+  },
+  "arb_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 224.6,
+   "cont_share": 0.609,
+   "kl_init": 0.1551,
+   "kl_cont": 0.1866,
+   "kl_share_cont": 0.652
+  },
+  "ben_Beng": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 117.3,
+   "cont_share": 0.394,
+   "kl_init": 0.1855,
+   "kl_cont": 0.1357,
+   "kl_share_cont": 0.322
+  },
+  "ben_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 172.5,
+   "cont_share": 0.586,
+   "kl_init": 0.2371,
+   "kl_cont": 0.2463,
+   "kl_share_cont": 0.595
+  },
+  "hin_Deva": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 127.1,
+   "cont_share": 0.266,
+   "kl_init": 0.0825,
+   "kl_cont": 0.0846,
+   "kl_share_cont": 0.271
+  },
+  "hin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 160.7,
+   "cont_share": 0.428,
+   "kl_init": 0.1478,
+   "kl_cont": 0.1644,
+   "kl_share_cont": 0.454
+  },
+  "npi_Deva": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 147.9,
+   "cont_share": 0.54,
+   "kl_init": 0.1586,
+   "kl_cont": 0.1208,
+   "kl_share_cont": 0.472
+  },
+  "npi_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 165.4,
+   "cont_share": 0.589,
+   "kl_init": 0.2049,
+   "kl_cont": 0.2117,
+   "kl_share_cont": 0.597
+  },
+  "sin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 195.1,
+   "cont_share": 0.607,
+   "kl_init": 0.0837,
+   "kl_cont": 0.1057,
+   "kl_share_cont": 0.661
+  },
+  "sin_Sinh": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 223.9,
+   "cont_share": 0.654,
+   "kl_init": 0.1939,
+   "kl_cont": 0.1589,
+   "kl_share_cont": 0.608
+  },
+  "urd_Arab": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 148.0,
+   "cont_share": 0.32,
+   "kl_init": 0.1101,
+   "kl_cont": 0.1282,
+   "kl_share_cont": 0.354
+  },
+  "urd_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 182.7,
+   "cont_share": 0.45,
+   "kl_init": 0.1707,
+   "kl_cont": 0.1782,
+   "kl_share_cont": 0.461
+  }
+ },
+ "gemma4-12b": {
+  "arb_Arab": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 142.8,
+   "cont_share": 0.499,
+   "kl_init": 0.7679,
+   "kl_cont": 0.8178,
+   "kl_share_cont": 0.515
+  },
+  "arb_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 224.6,
+   "cont_share": 0.609,
+   "kl_init": 1.2514,
+   "kl_cont": 1.1138,
+   "kl_share_cont": 0.581
+  },
+  "ben_Beng": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 117.3,
+   "cont_share": 0.394,
+   "kl_init": 0.802,
+   "kl_cont": 0.7266,
+   "kl_share_cont": 0.37
+  },
+  "ben_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 172.5,
+   "cont_share": 0.586,
+   "kl_init": 1.1563,
+   "kl_cont": 1.0711,
+   "kl_share_cont": 0.567
+  },
+  "hin_Deva": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 127.1,
+   "cont_share": 0.266,
+   "kl_init": 0.7919,
+   "kl_cont": 0.601,
+   "kl_share_cont": 0.216
+  },
+  "hin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 160.7,
+   "cont_share": 0.428,
+   "kl_init": 0.9998,
+   "kl_cont": 0.9671,
+   "kl_share_cont": 0.42
+  },
+  "npi_Deva": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 147.9,
+   "cont_share": 0.54,
+   "kl_init": 0.8694,
+   "kl_cont": 0.9403,
+   "kl_share_cont": 0.559
+  },
+  "npi_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 165.4,
+   "cont_share": 0.589,
+   "kl_init": 1.1236,
+   "kl_cont": 0.9997,
+   "kl_share_cont": 0.56
+  },
+  "sin_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 195.1,
+   "cont_share": 0.607,
+   "kl_init": 1.1625,
+   "kl_cont": 0.9379,
+   "kl_share_cont": 0.555
+  },
+  "sin_Sinh": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 223.9,
+   "cont_share": 0.654,
+   "kl_init": 1.2595,
+   "kl_cont": 1.3056,
+   "kl_share_cont": 0.662
+  },
+  "urd_Arab": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 148.0,
+   "cont_share": 0.32,
+   "kl_init": 1.1667,
+   "kl_cont": 1.0191,
+   "kl_share_cont": 0.291
+  },
+  "urd_Latn": {
+   "items": 488,
+   "skipped": 0,
+   "tok_per_passage": 182.7,
+   "cont_share": 0.45,
+   "kl_init": 1.14,
+   "kl_cont": 1.1362,
+   "kl_share_cont": 0.45
+  }
+ },
+ "summary": {
+  "cells": 48,
+  "cont_lower": 23,
+  "median_ratio_cont_over_init": 1.02,
+  "pairs": 24,
+  "longer_has_more_continuation": 23
+ }
+}
