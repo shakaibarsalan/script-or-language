@@ -15,7 +15,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 | `scripts/` | Subset selection (`prep_*.py`), fertility (`fertility.py`), kill test (`analyze_killtest.py`), main analysis (`analyze_main.py`, `summarize_w2.py`), figures and tables (`make_figures.py`), checks (`check_numbers.py`, `check_citations.py`), MLX cross-check (`mlx_kv_check.py`) |
 | `kaggle/make_kernels_ext2.py` | Kernels for the second extension: six more Dakshina languages, full-vocabulary KL and a script-matched importance matrix. Replace `KAGGLE_USER_<n>` with your account |
 | `scripts/replication.py`, `scripts/ext2_analysis.py` | Analyses for the replication and the second extension; the predictions fixed before these runs are in the paper's appendix |
-| `scripts/robustness_r3.py`, `robustness_r3b.py`, `flips_margin_r3.py`, `robustness_tables.py` | Robustness analyses: free-slope intercept with every language, specification curve, language fixed effects, sign-flip tests, answer flips at equal reference margin, MLX confidence intervals |
+| `scripts/robustness_r3.py`, `robustness_r3b.py`, `flips_margin_r3.py`, `robustness_tables.py`, `within_model_r3.py` | Robustness analyses: free-slope intercept with every language, specification curve, language fixed effects, sign-flip tests, answer flips at equal reference margin, MLX confidence intervals, the within-model passage-level slope |
 | `data/evalsets/` | Item selections (Belebele keys, FLORES line indices) |
 | `data/dakshina/dakshina_sel.json` | The 300 × 6 Dakshina sentence pairs used (CC BY-SA 4.0, © Google; see Roark et al., 2020) |
 | `results/raw/dak2-prep/` | The 300 × 6 sentence pairs for the six added Dakshina languages (CC BY-SA 4.0, © Google) |
@@ -53,6 +53,7 @@ python scripts/robustness_r3.py
 python scripts/robustness_r3b.py
 python scripts/flips_margin_r3.py
 python scripts/robustness_tables.py
+python scripts/within_model_r3.py
 python scripts/check_numbers.py
 ```
 Each script rewrites its files in `results/` and `paper/`; `git diff` then shows what changed (expected: an input-path header line and the last floating-point digit of two CSV files). `surprisal_matched.py` needs the per-token arrays, which are not released (about 240 MB, available on request); without them it keeps the shipped `results/surprisal_matched.csv`, from which `surprisal_ci.py` works. `check_numbers.py` traces every number in the paper sources to these files and should end with `numbers not traced automatically: 0`.

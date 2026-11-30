@@ -65,3 +65,31 @@
 - Q3_K_M: r = +0.11 [-0.47, +0.48]
 - Q2_K: r = +0.22 [-0.23, +0.51]
 - KV q4_0: r = +0.30 [-0.11, +0.56]
+
+## J. Leave-one-language-out ranges (4 original models, 8 languages)
+
+- Q4_K_M: intercept -0.23..-0.11; pooled slope 0.88..1.20; FE slope 0.66..0.80
+- Q3_K_M: intercept -0.16..-0.04; pooled slope 0.87..1.21; FE slope 0.69..0.87
+- Q2_K: intercept +0.05..+0.16; pooled slope 0.98..1.27; FE slope 0.90..1.10
+- KV q4_0: intercept -0.26..-0.16; pooled slope 1.03..1.33; FE slope 0.89..1.04
+
+## K. Mean rho by model, every language kept (Belebele + Dakshina, original 8 languages), and the same-tokenizer contrast
+
+- Q4_K_M: mean rho by model {'gemma3-12b': -0.09, 'gemma3-4b': 0.08, 'gemma4-12b': -0.04, 'llama31-8b': -0.23, 'nemo-12b': 0.01, 'qwen3-8b': -0.31, 'qwen35-9b': -0.22}; Gemma-4 minus Gemma-3 (same tokenizer, same token counts): mean +0.05, higher in 9/12 language x dataset cells
+- Q3_K_M: mean rho by model {'gemma3-12b': -0.05, 'gemma3-4b': 0.15, 'gemma4-12b': 0.04, 'llama31-8b': -0.11, 'nemo-12b': 0.1, 'qwen3-8b': -0.35, 'qwen35-9b': -0.19}; Gemma-4 minus Gemma-3 (same tokenizer, same token counts): mean +0.09, higher in 8/12 language x dataset cells
+- KV q4_0: mean rho by model {'gemma3-12b': -0.15, 'gemma3-4b': -0.03, 'gemma4-12b': -0.08, 'llama31-8b': -0.11, 'nemo-12b': 0.13, 'qwen3-8b': -0.22, 'qwen35-9b': -0.3}; Gemma-4 minus Gemma-3 (same tokenizer, same token counts): mean +0.08, higher in 8/12 language x dataset cells
+
+## L. Effect sizes allowed by the primary CIs: Latin-script per-token divergence relative to native, in percent
+
+- 4 original models, 8 languages, Q4_K_M: +17.4% [-5.8%, +37.7%]
+- 4 original models, 8 languages, Q3_K_M: +9.4% [-11.3%, +29.7%]
+- 4 original models, 8 languages, Q2_K: -9.5% [-25.2%, +4.1%]
+- 4 original models, 8 languages, KV q4_0: +22.1% [+3.0%, +39.1%]
+- 7 models, 8 languages, Q4_K_M: +13.9% [-12.2%, +35.0%]
+- 7 models, 8 languages, Q3_K_M: +7.3% [-17.3%, +28.4%]
+- 7 models, 8 languages, Q2_K: -9.5% [-29.5%, +8.3%]
+- 7 models, 8 languages, KV q4_0: +16.2% [-6.8%, +36.3%]
+- 7 models, 14 languages, Q4_K_M: +7.3% [-12.2%, +23.4%]
+- 7 models, 14 languages, Q3_K_M: +1.0% [-17.3%, +17.4%]
+- 7 models, 14 languages, Q2_K: -13.9% [-28.1%, -1.0%]
+- 7 models, 14 languages, KV q4_0: +9.4% [-7.7%, +24.6%]

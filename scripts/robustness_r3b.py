@@ -9,6 +9,9 @@ G  Near-parity cells: points whose token ratio is within 0.87-1.15 (|ln ratio| <
 H  Full-vocabulary KL (run 7: Llama-3.1 and Gemma-3-12B, 200 Belebele passages): slope and Sinhala-included mean rho
    with top-32 and with full KL.
 I  corr(rho, log token ratio) with language-cluster bootstrap CIs.
+J  Leave-one-language-out ranges of the intercept and slopes.
+K  Mean rho by model with every language kept, and Gemma-4 minus Gemma-3 (same tokenizer, so same token counts).
+L  Effect sizes the primary CIs allow, as percent more per-token divergence for the Latin-script variant.
 Outputs results/robustness_r3b.{md,json}.
   uv run --with numpy --with pandas --with tabulate python -I scripts/robustness_r3b.py
 """
@@ -144,6 +147,49 @@ for c in CFGS:
     ci = cluster_boot(d, lambda z: float(np.corrcoef(z.rho, z.x)[0, 1]))
     N["I"][c] = {"r": round(r, 2), "ci": ci}
     OUT.append(f"- {CN[c]}: r = {r:+.2f} [{ci[0]:+.2f}, {ci[1]:+.2f}]")
+
+
+# ---------------------------------------------------------------- J
+OUT.append("\n## J. Leave-one-language-out ranges (4 original models, 8 languages)\n")
+N["J"] = {}
+for c in CFGS:
+    d = d0[d0.config == c]
+    ic, sl, fe = [], [], []
+    for L in sorted(d.language.unique()):
+        e = d[d.language != L]
+        b, a = np.polyfit(e.x, e.y, 1)
+        ic.append(float(a)); sl.append(float(b)); fe.append(fe_slope(e))
+    N["J"][c] = {"intercept": [round(min(ic), 2), round(max(ic), 2)], "slope": [round(min(sl), 2), round(max(sl), 2)],
+                 "fe_slope": [round(min(fe), 2), round(max(fe), 2)]}
+    OUT.append(f"- {CN[c]}: intercept {min(ic):+.2f}..{max(ic):+.2f}; pooled slope {min(sl):.2f}..{max(sl):.2f}; FE slope {min(fe):.2f}..{max(fe):.2f}")
+
+# ---------------------------------------------------------------- K
+OUT.append("\n## K. Mean rho by model, every language kept (Belebele + Dakshina, original 8 languages), and the same-tokenizer contrast\n")
+N["K"] = {}
+d8 = P[~P.language.isin(ADDED)]
+for c in ["Q4_K_M", "Q3_K_M", "Q8_0-kvq4_0"]:
+    d = d8[d8.config == c]
+    bym = {m: round(float(x.rho.mean()), 2) for m, x in d.groupby("model")}
+    g3 = d[d.model == "gemma3-12b"].set_index(["language", "src"]).rho
+    g4 = d[d.model == "gemma4-12b"].set_index(["language", "src"]).rho
+    j = g3.index.intersection(g4.index)
+    diff = (g4.loc[j] - g3.loc[j])
+    N["K"][c] = {"by_model": bym, "gemma4_minus_gemma3": {"mean": round(float(diff.mean()), 2), "n": int(len(j)),
+                 "gemma4_higher": int((diff > 0).sum()), "range": [round(float(diff.min()), 2), round(float(diff.max()), 2)]}}
+    OUT.append(f"- {CN[c]}: mean rho by model {bym}; Gemma-4 minus Gemma-3 (same tokenizer, same token counts): mean "
+               f"{diff.mean():+.2f}, higher in {(diff > 0).sum()}/{len(j)} language x dataset cells")
+
+
+# ---------------------------------------------------------------- L
+OUT.append("\n## L. Effect sizes allowed by the primary CIs: Latin-script per-token divergence relative to native, in percent\n")
+A3 = json.load(open(os.path.join(ROOT, "results", "robustness_r3.json"), encoding="utf-8"))["A"]
+N["L"] = {}
+for sname in SETS:
+    for c in CFGS:
+        a = A3[f"{sname}|{c}"]
+        pct = lambda v: round(float(100 * (np.exp(-v) - 1)), 1)  # noqa: E731  (a < 0: Latin diverges more)
+        N["L"][f"{sname}|{c}"] = {"point": pct(a["intercept"]), "ci": [pct(a["intercept_ci"][1]), pct(a["intercept_ci"][0])]}
+        OUT.append(f"- {sname}, {CN[c]}: {pct(a['intercept']):+.1f}% [{pct(a['intercept_ci'][1]):+.1f}%, {pct(a['intercept_ci'][0]):+.1f}%]")
 
 open(os.path.join(ROOT, "results", "robustness_r3b.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "robustness_r3b.json"), "w", encoding="utf-8"), indent=1)

@@ -41,13 +41,17 @@ In both residual tables, $\rho=\ln(\mathrm{KL}_1/\mathrm{KL}_2)-\ln(n_1/n_2)$ fo
 \label{tab:flips}
 \end{table}
 
+\paragraph{Urdu.}
+On Belebele, Perso-Arabic Urdu diverged less than Roman Urdu in all four models at \qthree\ (KL ratios 0.61--0.93), even for Llama-3.1, whose tokenizer needs $1.44\times$ more tokens for it. On Dakshina this holds only for Gemma-3 and Qwen3.5 (Llama-3.1 1.10, Gemma-4 1.06), so it is not general advice.
+
 \section{Robustness analyses}\label{app:robust}
 These analyses were added after a review and are exploratory; all use the per-item results we release.
 
 \paragraph{Primary estimand.} Table~\ref{tab:primary} keeps every language. The intercept $a$ of $\ln(\mathrm{KL}_n/\mathrm{KL}_r)=a+b\ln(T_n/T_r)$ is the log KL ratio at equal token counts; the mean $\rho$ is the same quantity with $b$ fixed at 1. CIs come from the language-cluster bootstrap ($B=10{,}000$); the sign-flip $p$ is exact over all $2^K$ sign patterns of the $K$ language totals of $\rho$. The fixed-effects slope uses only variation across tokenizers within a language (and dataset).
-Figure~\ref{fig:speccurve} repeats both estimands over 144 subsets: two model sets, two language sets, four exclusions (none, Sinhala, Sindhi, both), three data sets and four configurations.
+Figure~\ref{fig:speccurve} repeats both estimands over 144 subsets: two model sets, two language sets, four exclusions (none, Sinhala, Sindhi, both), three data sets and four configurations would give 192, but the added languages exist only in Dakshina (so no Belebele-only subsets with them) and Sindhi only in Dakshina (so excluding it from Belebele changes nothing), which leaves 144, or 288 estimates with both estimands and 216 without \qtwo.
 In the 31 cells whose token ratio lies within $0.87$--$1.15$ (mostly Gemma, Mistral-Nemo and Qwen3.5 points), the mean log KL ratio is $+0.16$ at \qfour, $+0.22$ at \qthree\ and $+0.15$ with KV q4\_0.
 The correlation between $\rho$ and the log token ratio is $r=+0.09$ [$-0.46$, $+0.45$] at \qfour, $+0.11$ [$-0.47$, $+0.48$] at \qthree\ and $+0.30$ [$-0.11$, $+0.56$] with KV q4\_0.
+Within one model, language and dataset, the per-passage log KL ratio regressed on the per-passage log token ratio (fixed effects for each model, language and dataset; passages with a KL below $10^{-3}$ in either script left out) has a slope of $1.38$ at \qfour, $1.26$ at \qthree, $1.14$ at \qtwo\ and $1.40$ with KV q4\_0 over the four original models (1.10--1.28 over all seven models and 14 languages), and $1.14$--$1.60$ for each original model at \qfour.
 For the two models with full-vocabulary KL (Belebele, 200 passages), the slope is $0.97$ at \qfour\ and $1.00$ at \qthree, and the mean $\rho$ with Sinhala kept is $-0.49$ and $-0.41$, against $-0.30$ and $-0.21$ with top-32 KL. In these two models the top-32 metric therefore hides part of a per-token penalty; whether it does so in the others is open.
 
 \begin{table}[h]
@@ -70,6 +74,8 @@ For the two models with full-vocabulary KL (Belebele, 200 passages), the slope i
 \caption{Per-token residual $\rho$ by configuration (natural log), Sinhala excluded (exploratory). Black: raw mean over 40 points; grey: after matching tokens on reference surprisal; both with 95\% language-cluster CIs. Coloured markers: Sinhala (filled Belebele, open Dakshina). $\rho<0$: the Latin-script variant diverges more per token.}
 \label{fig:residual}
 \end{figure}
+
+\paragraph{Surprisal matching.} For each model, configuration and pair, every passage token is binned by the reference's surprisal of the actual next token (bin edges 0, 0.25, 0.5, 1, 2, 4 and 8 nats). Within each bin we take the mean per-token KL of each script, drop bins with fewer than 20 tokens in either script, and combine the bins with weights equal to their pooled share of tokens from both scripts; the matched residual is the log ratio of the two weighted means.
 
 \paragraph{Answer flips at equal reference margin.} Table~\ref{tab:flipsmatched} compares flips at equal reference margin in two ways. The standardized rates bin the items of both scripts by their own margin (deciles of the pooled margins) and weight the bins equally across scripts; the CI comes from a paired bootstrap over items. The odds ratio comes from a logistic model on the items where exactly one script flips, $\mathrm{logit}\,P(\text{romanized flips})=\beta_0+f(m_r)-f(m_n)$, with $f$ a cubic spline in the margin; $e^{\beta_0}$ is the odds ratio at equal margin.
 Most of the raw gap sits in items whose margin is high in one script and low in the other: for Llama-3.1 at \qfour, 523 such items flip 3.1\% native against 22.8\% romanized.

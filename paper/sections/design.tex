@@ -1,7 +1,7 @@
 \section{Design}\label{sec:design}
 \subsection{Decomposition}
 For a model, a compression configuration $c$ and a passage $i$ available in a native script $n$ and a second script $r$ (Latin in all main pairs), let $\mathrm{KL}_c(i,s)$ be the divergence $\mathrm{KL}(p_{\text{ref}}\,\|\,p_c)$ of the compressed model from the reference, summed over the tokens of the passage in script $s$.
-Because the content is the same,
+The two versions hold the content fixed, but not the model's familiarity with it: romanized text is rarer in training data, and the reference is less accurate and less confident on it. Because the content is the same,
 \begin{equation}
 \frac{\mathrm{KL}_c(i,n)}{\mathrm{KL}_c(i,r)} = \underbrace{\frac{T(i,n)}{T(i,r)}}_{\text{token ratio}} \times \underbrace{\frac{\overline{\mathrm{KL}}_c(i,n)}{\overline{\mathrm{KL}}_c(i,r)}}_{\text{per-token ratio}},
 \end{equation}
@@ -13,7 +13,7 @@ We take the intercept, the log KL ratio the fit predicts where both scripts need
 This difference could reflect the script itself (\textbf{H-script}) or how well the reference model predicts each script (\textbf{H-comp}).
 
 \subsection{Data}
-\textbf{Belebele} \citep{bandarkar2024belebele} contains 900 four-way reading-comprehension questions over 488 FLORES passages \citep{nllb2022} in 122 variants, including romanized Urdu, Hindi, Bengali, Nepali and Sinhala and Arabizi.
+\textbf{Belebele} \citep{bandarkar2024belebele} contains 900 four-way reading-comprehension questions over 488 FLORES passages \citep{nllb2022} in 122 variants, including romanized Urdu, Hindi, Bengali, Nepali, Sinhala and Arabic.
 Rows are ordered differently in each variant, so we align on the passage link and question number.
 We use the lowest-numbered question of every passage (488 items per variant) and 15 variants: English, the six native/romanized pairs, and Simplified/Traditional Chinese.
 Question and options are in the same variant as the passage.
@@ -24,14 +24,14 @@ All data are CC-BY-SA-4.0.
 
 \subsection{Models and tokenizers}
 We use Llama-3.1-8B-Instruct \citep{llama3herd}, Qwen3.5-9B \citep{qwen35card}, Gemma-3-12B-it \citep{gemma3report} and Gemma-4-12B-it \citep{gemma4card}, which have three distinct tokenizers (Gemma-3 and Gemma-4 share one).
-Native/romanized token ratios (Table~\ref{tab:fertility}) are $1.32$--$3.88$ for Llama-3.1, $0.97$--$1.75$ for Qwen3.5 and $0.64$--$0.89$ for Gemma-3/4 (Sinhala $1.15$); Arabic script needs fewer tokens than Arabizi for every tokenizer ($0.68$ for Llama-3.1, $0.56$ for Qwen3.5).
+Native/romanized token ratios (Table~\ref{tab:fertility}) are $1.32$--$3.88$ for Llama-3.1, $0.97$--$1.75$ for Qwen3.5 and $0.68$--$0.89$ for Gemma-3/4 (Sinhala $1.15$), leaving out Arabic, where the Arabic script needs fewer tokens than romanized Arabic for every tokenizer ($0.68$ for Llama-3.1, $0.56$ for Qwen3.5, $0.64$ for Gemma-3/4).
 Because tokenizer and model change together, the crossover separates script from token count only across models, not within one model; we return to this in the Limitations.
-Three further models form a replication set (\S\ref{sec:replication}): Qwen3-8B \citep{qwen3report}, Mistral-Nemo-12B \citep{mistralnemo} and Gemma-3-4B.
+Three further models form a replication set (\S\ref{sec:replication}): Qwen3-8B \citep{qwen3report}, Mistral-Nemo-Instruct-2407 (12B) \citep{mistralnemo} and Gemma-3-4B-it.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
 \input{tables/fertility}
-\caption{Tokens per Belebele passage relative to English (native / romanized), 488 passages.}
+\caption{Tokens per Belebele passage relative to English (native / romanized), 488 passages, from the Hugging Face tokenizers. The token counts of the scored llama.cpp runs give the same native/romanized ratios to two decimals except for Bengali in the Qwen models (Qwen3.5: 1.24 instead of 1.18).}
 \label{tab:fertility}
 \end{table}
 

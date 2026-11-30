@@ -3,37 +3,38 @@ Table~\ref{tab:acc} (Appendix) gives reference accuracies. Romanized variants ar
 
 \subsection{Passage-level divergence grows with token count}
 Figure~\ref{fig:crossover} plots the native/romanized KL ratio against the token ratio at \qthree, for every model and language.
-The sign of the gap tends to follow the tokenizer:
-\begin{itemize}
-\item For Gemma-4, native Urdu, Hindi, Bengali and Nepali need fewer tokens and diverge less.
-\item For Llama-3.1, native Bengali, Nepali and Sinhala need far more tokens and diverge more.
-\end{itemize}
+The sign of the gap tends to follow the tokenizer: for Gemma-4, native Urdu, Hindi, Bengali and Nepali need fewer tokens and diverge less, while for Llama-3.1 native Bengali, Nepali and Sinhala need far more tokens and diverge more.
 Across the 48 language--model--dataset points from Belebele and Dakshina, the slope of the log KL ratio on the log token ratio is $1.07$ [$0.72$, $1.41$] at \qfour, $1.09$ [$0.74$, $1.43$] at \qthree, $1.17$ [$0.88$, $1.51$] at \qtwo\ and $1.23$ [$0.93$, $1.51$] with a q4\_0 KV cache.
-If divergence did not depend on token count, the slope would be 0; all four CIs exclude 0 and include 1, but they are wide.
+All four CIs exclude 0 and include 1, but they are wide.
 These slopes pool tokenizers and models. With language fixed effects, so that the slope comes only from tokenizers that split the same language differently, it is lower: $0.75$ [$0.51$, $0.95$] at \qfour, $0.81$ [$0.54$, $1.03$] at \qthree\ and $1.00$ [$0.75$, $1.17$] with KV q4\_0 (Appendix~\ref{app:robust}).
 The one slope test we fixed in advance, on six languages added later, failed: there the slope is $0.52$ (\S\ref{sec:replication}).
-At the level of whole passages, then, a script that needs more tokens for the same content accumulates more divergence, but for weight quantization less than in proportion.
+Token count also predicts divergence within a single model and language. With model, language and dataset fixed effects, passages whose native version needs relatively more tokens also diverge relatively more, with a slope of $1.38$ [$1.28$, $1.46$] at \qfour\ and $1.40$ [$1.27$, $1.52$] with KV q4\_0, positive in each of the four models. This comparison keeps the model fixed; passages with many extra tokens probably also hold harder material, such as names, hence a slope above 1.
+So a script that needs more tokens for the same content accumulates more divergence; across tokenizers the growth is less than proportional for weight quantization.
 There are exceptions: Llama-3.1 needs $1.44$ and $1.32\times$ more tokens for native Urdu and Hindi, yet these diverge \emph{less} than their romanized counterparts (KL ratios $0.88$ and $0.80$).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/crossover_q3km.pdf}
+\includegraphics[width=0.54\linewidth]{figures/crossover_q3km.pdf}
 \caption{Native/romanized KL ratio vs.\ token ratio at \qthree\ (both axes log$_2$), one point per model, language and dataset. Filled markers: Belebele; open: Dakshina. Dashed: slope 1 (H-fert); solid: least-squares fit.}
 \label{fig:crossover}
 \end{figure}
 
 \subsection{No robust per-token effect of script}\label{sec:pertoken}
 \paragraph{Primary estimand.} A script effect beyond token count would show as a non-zero intercept of the regression above: the log KL ratio it predicts where both scripts need the same number of tokens.
-With every language kept, the intercept is $-0.16$ [$-0.32$, $+0.06$] at \qfour, $-0.09$ [$-0.26$, $+0.12$] at \qthree, $+0.10$ [$-0.04$, $+0.29$] at \qtwo\ and $-0.20$ [$-0.33$, $-0.03$] with KV q4\_0 (four models, eight languages); over all seven models and 14 languages, no CI excludes zero on the negative side (Table~\ref{tab:primary}).
-A specification curve over 144 analysis choices (model set, language set, excluding Sinhala and/or Sindhi, data set and configuration, each with a free or fixed slope; Figure~\ref{fig:speccurve}) agrees. Without \qtwo, the estimate is negative in 197 of 216 specifications, but its CI excludes zero in only 91; at \qtwo\ it is mostly positive.
+With every language kept, the intercept is $-0.16$ [$-0.32$, $+0.06$] at \qfour, $-0.09$ [$-0.26$, $+0.12$] at \qthree, $+0.10$ [$-0.04$, $+0.29$] at \qtwo\ and $-0.20$ [$-0.33$, $-0.03$] with KV q4\_0 (four models, eight languages; Table~\ref{tab:primary}). At \qfour\ this allows anything from the Latin-script version diverging 6\% less per token to 38\% more; leaving out any one language keeps the intercept between $-0.23$ and $-0.11$. Over all seven models and 14 languages, no CI excludes zero on the negative side, and the \qtwo\ intercept is positive ($+0.15$ [$+0.01$, $+0.33$]).
+A specification curve of 288 estimates (144 data subsets, each with both estimands; Figure~\ref{fig:speccurve}) agrees: without \qtwo, the estimate is negative in 197 of 216, but its CI excludes zero in only 91; at \qtwo\ it is mostly positive.
 An exact sign-flip test over the eight languages does not reject zero either ($p=0.22$ at \qfour\ with Sinhala, $0.06$ without).
-Where the two scripts need about the same number of tokens (31 cells with a token ratio of $0.87$--$1.15$), the native script diverges slightly \emph{more} on average (mean log KL ratio $+0.16$ at \qfour).
-We therefore do not claim a per-token effect of script. The rest of this subsection describes, as exploratory analysis, where a Latin-script penalty does appear.
+The effect also depends on the model at a fixed tokenizer: Gemma-3 and Gemma-4 share one, so their token counts are identical, yet Gemma-4's mean $\rho$ is higher than Gemma-3's in 9 of 12 language--dataset cells at \qfour.
+This explains why the 31 cells whose token ratio lies within $0.87$--$1.15$ give a positive mean log KL ratio ($+0.16$ at \qfour) while the intercept is negative: those cells come almost only from the Gemma models and Mistral-Nemo, whose $\rho$ is near zero or positive, while the intercept also draws on Llama-3.1 and the Qwen models, whose $\rho$ is negative.
+Two caveats point the other way. The CIs rest on 8 language clusters, and our top-32 KL understates divergence more on romanized text: with full-vocabulary KL, available for Llama-3.1 and Gemma-3, the mean $\rho$ with Sinhala kept falls from $-0.30$ to $-0.49$ at \qfour\ (Appendix~\ref{app:robust}).
+We therefore do not claim a per-token effect of script, nor its absence. The rest of this subsection describes, as exploratory analysis, where a Latin-script penalty does appear.
+
+\paragraph{Sinhala and Sindhi.}\label{sec:sinhala} Sinhala is the one pair where the native script is over-damaged on Belebele: its residual is positive for all four models and configurations ($+0.18$ to $+0.91$), but mixed on Dakshina ($-0.50$ to $+0.88$). Sindhi, only in Dakshina, goes the same way for three of the four models at \qthree\ ($+0.36$ to $+1.03$; Qwen3.5 $-0.20$). We report both as unresolved.
 
 \paragraph{A penalty when Sinhala is left out.}
-Sinhala goes the other way (\S\ref{sec:sinhala}). Without it, $\rho$ is negative, so the romanized text diverges more per token (Figure~\ref{fig:residual} in Appendix~\ref{app:robust}): over 40 points from 7 languages, $-0.24$ [$-0.35$, $-0.03$] at \qfour\ (a factor of $1.27$), $-0.17$ [$-0.29$, $+0.04$] at \qthree\ and $-0.26$ [$-0.36$, $-0.09$] with KV q4\_0, though the exact sign-flip test gives $p=0.06$, $0.14$ and $0.06$.
+Without Sinhala, $\rho$ is negative, so the romanized text diverges more per token (Figure~\ref{fig:residual} in Appendix~\ref{app:robust}): over 40 points from 7 languages, $-0.24$ [$-0.35$, $-0.03$] at \qfour\ (a factor of $1.27$), $-0.17$ [$-0.29$, $+0.04$] at \qthree\ and $-0.26$ [$-0.36$, $-0.09$] with KV q4\_0, though the exact sign-flip test gives $p=0.06$, $0.14$ and $0.06$.
 Romanized tokens are also less predictable for the reference model (mean surprisal 6.68 against 4.69 nats per token, averaged over the same 40 points). Binning tokens by reference surprisal and comparing per-token KL within bins shrinks $\rho$ to $-0.13$ [$-0.24$, $+0.05$] at \qfour\ and $-0.14$ [$-0.24$, $+0.01$] with KV q4\_0, so reference uncertainty accounts for about half of it (45--51\%, computed before rounding); with Sinhala kept it accounts for most of it ($-0.15$ to $-0.03$ at \qfour).
-The penalty is not specific to informal spelling: in the FLORES pairs where Latin is the standard orthography (Acehnese, Banjar, Minangkabau) the Latin variant diverges more per token ($\rho=-0.46$, $-0.40$ and $-0.47$ at \qthree, means over the four models), unchanged after matching, although Gemma-4 goes the other way in all three. Kashmiri, with two non-Latin scripts, gives $+0.25$, and Simplified versus Traditional Chinese, with no romanization, gives $\rho\approx0$ ($-0.06$ at \qthree).
+The penalty is not specific to informal spelling: in the FLORES pairs where Latin is the standard orthography (Acehnese, Banjar, Minangkabau) the Latin variant diverges more per token ($\rho=-0.46$, $-0.40$ and $-0.47$ at \qthree, means over the four models), unchanged after matching, although Gemma-4 goes the other way in all three. Kashmiri (two non-Latin scripts) gives $+0.25$ and Simplified versus Traditional Chinese $-0.06$ at \qthree.
 So a Latin-script penalty appears in some languages and models, about half of it tracks the reference's lower confidence on romanized text, and it does not survive the primary analysis.
 
 \subsection{Answer flips follow reference confidence}\label{sec:flips}
@@ -42,14 +43,8 @@ But the reference is also less sure of its romanized answers, and low-margin ans
 We therefore compare the two scripts at equal reference margin (the probability of the top letter minus the second), with a paired logistic model on the items where exactly one script flips and a spline in the margin of each script.
 At equal margin the romanized excess remains at \qthree\ in four of seven models (odds ratios $1.6$ to $4.2$: Qwen3.5 and the three Gemma models), is not significant in Qwen3-8B ($1.3$) and reverses in Llama-3.1 ($0.64$ [$0.40$, $1.04$]) and Mistral-Nemo ($0.57$ [$0.34$, $0.94$]); at \qfour\ it remains only in the Gemma models.
 Standardizing flip rates over margin deciles gives the same picture (ratios $0.8$--$1.8$ at \qthree, against $2.4$--$4.2$ raw).
-By language, the excess at equal margin is larger where the romanized text needs more tokens (median odds ratio $2.8$ over 22 cells) than where the native script does ($1.0$ over 20 cells; Appendix~\ref{app:robust}).
-Most of the raw flip gap is therefore a confidence gap, and what remains mostly follows token count, as passage divergence does.
+Most of the raw flip gap is therefore a confidence gap, and what remains is model-dependent (per-language results in Appendix~\ref{app:robust}).
 
-\subsection{Sinhala}\label{sec:sinhala}
-Sinhala is the one pair where the native script is over-damaged on Belebele. Its residual is positive for all four models and all configurations ($+0.18$ to $+0.91$).
-On Dakshina's Wikipedia sentences, however, the residual is mixed ($-0.50$ to $+0.88$).
-Sindhi, which we have only in Dakshina, shows the same direction for three of the four models at \qthree\ ($+0.36$ to $+1.03$; Qwen3.5 $-0.20$).
-We report both as unresolved; excluding either one changes the sign pattern of the per-token analysis but not the passage-level slope.
 
 \subsection{KV-cache quantization}\label{sec:kv}
 Figure~\ref{fig:kv} shows the mean per-token KL of KV-cache quantization on 200 Belebele passages, averaged over the items of all 15 variants.
@@ -58,9 +53,7 @@ Figure~\ref{fig:kv} shows the mean per-token KL of KV-cache quantization on 200 
 \item \textbf{q4\_0} costs 0.0195, 0.0072 and 0.0742 for the same three models, with keys dominating for Llama-3.1 (K-only 0.0164 vs.\ V-only 0.0040) and Gemma-3 (0.0654 vs.\ 0.0154).
 \item \textbf{Gemma-4} reaches 0.0368 at q8\_0 and 0.3465 at q4\_0: $4.7\times$ Gemma-3 and 18--48$\times$ the other two models. Within Gemma-4, keys (0.193) and values (0.234) cost about the same; against Gemma-3, which shares its tokenizer, the excess is largest in the value cache: $3.0\times$ for keys and $15\times$ for values.
 \end{itemize}
-Earlier llama.cpp versions disabled the cache rotation for Gemma-4 \citep{llamacpp21394}, so we checked our build.
-The rotation is active, and disabling it makes Gemma-4 worse (q4\_0 English per-token KL 0.15 with rotation, 0.44 without, on the CPU backend).
-On the CPU backend Gemma-4 also remains 3--10$\times$ more sensitive than Gemma-3. Because both backends share llama.cpp's model graph, this rules out a CUDA-kernel problem but not an error in llama.cpp's Gemma-4 implementation.
+Earlier llama.cpp versions disabled the cache rotation for Gemma-4 \citep{llamacpp21394}; in our build it is active, and disabling it makes Gemma-4 worse (q4\_0 English per-token KL 0.15 with rotation, 0.44 without, on the CPU backend). On the CPU backend Gemma-4 also remains 3--10$\times$ more sensitive than Gemma-3, which rules out a CUDA-kernel problem but not an error in llama.cpp's Gemma-4 graph.
 We therefore repeated the comparison in an independent runtime, mlx-lm \citep{mlxlm}. It uses 8-bit MLX weights, an unquantized-cache reference and MLX's own 4-bit cache (affine, groups of 64, no rotation), on 5 Belebele passages in five variants (English, and Urdu and Hindi in both scripts; 25 items).
 Gemma-4's per-token KL is 0.765, against 0.123 for Gemma-3 ($6.2\times$, exact passage-bootstrap 95\% CI [$4.9$, $7.4$]) and 0.009 for Qwen3.5, and it is higher than Gemma-3's on all 25 items; with an 8-bit cache, Gemma-4 is $12\times$ Gemma-3.
 The value cache again carries the excess: with only values quantized, Gemma-4's KL is $32\times$ Gemma-3's [$26$, $40$]; with only keys, $3.0\times$ [$2.7$, $3.4$].
@@ -70,7 +63,7 @@ Across scripts, the KV cache behaves like the weights: the passage-level slope i
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/kv_arm.pdf}
+\includegraphics[width=0.54\linewidth]{figures/kv_arm.pdf}
 \caption{Mean per-token KL of KV-cache quantization (Belebele, 200 passages, all 15 variants, \qeight\ weights; log scale).}
 \label{fig:kv}
 \end{figure}
