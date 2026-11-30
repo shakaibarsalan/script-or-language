@@ -206,5 +206,51 @@
    1.05,
    1.39
   ]
+ },
+ "keepall|4 original models, 8 languages|Q4_K_M": {
+  "slope": 1.38,
+  "dropped_in_main": null
+ },
+ "keepall|4 original models, 8 languages|Q3_K_M": {
+  "slope": 1.26,
+  "dropped_in_main": null
+ },
+ "keepall|4 original models, 8 languages|Q2_K": {
+  "slope": 1.14,
+  "dropped_in_main": null
+ },
+ "keepall|4 original models, 8 languages|Q8_0-kvq4_0": {
+  "slope": 1.39,
+  "dropped_in_main": null
+ },
+ "keepall|7 models, 14 languages|Q4_K_M": {
+  "slope": 1.28,
+  "dropped_in_main": 0
+ },
+ "keepall|7 models, 14 languages|Q3_K_M": {
+  "slope": 1.21,
+  "dropped_in_main": 0
+ },
+ "keepall|7 models, 14 languages|Q2_K": {
+  "slope": 1.1,
+  "dropped_in_main": 0
+ },
+ "keepall|7 models, 14 languages|Q8_0-kvq4_0": {
+  "slope": 1.26,
+  "dropped_in_main": 0
+ },
+ "dropped": {
+  "dropped": {
+   "Q4_K_M": 0,
+   "Q3_K_M": 0,
+   "Q2_K": 0,
+   "Q8_0-kvq4_0": 0
+  },
+  "all": {
+   "Q4_K_M": 45696,
+   "Q3_K_M": 45696,
+   "Q2_K": 45696,
+   "Q8_0-kvq4_0": 45696
+  }
  }
 }

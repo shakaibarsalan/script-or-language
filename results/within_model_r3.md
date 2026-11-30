@@ -29,3 +29,15 @@ Per model (4 original models, 8 languages):
 | gemma4-12b | Q4_K_M | 1.22 [1.12, 1.33] |
 | gemma4-12b | Q3_K_M | 1.16 [1.08, 1.24] |
 | gemma4-12b | Q8_0-kvq4_0 | 1.22 [1.05, 1.39] |
+
+Sensitivity: passages dropped for KL < 1e-3, and the slope with every passage kept (1e-3 added to both KL sums):
+
+- 4 original models, 8 languages, Q4_K_M: slope 1.38 keeping all 18912 passages
+- 4 original models, 8 languages, Q3_K_M: slope 1.26 keeping all 18912 passages
+- 4 original models, 8 languages, Q2_K: slope 1.14 keeping all 18912 passages
+- 4 original models, 8 languages, Q8_0-kvq4_0: slope 1.39 keeping all 18912 passages
+- 7 models, 14 languages, Q4_K_M: slope 1.28 keeping all 45696 passages
+- 7 models, 14 languages, Q3_K_M: slope 1.21 keeping all 45696 passages
+- 7 models, 14 languages, Q2_K: slope 1.10 keeping all 45696 passages
+- 7 models, 14 languages, Q8_0-kvq4_0: slope 1.26 keeping all 45696 passages
+- dropped in the main analysis (all models): {'Q4_K_M': 0, 'Q3_K_M': 0, 'Q2_K': 0, 'Q8_0-kvq4_0': 0} of {'Q4_K_M': 45696, 'Q3_K_M': 45696, 'Q2_K': 45696, 'Q8_0-kvq4_0': 45696}
