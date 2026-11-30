@@ -40,7 +40,11 @@ T = A.pair_table(df)
 T = T[T.src.isin(["belebele", "dakshina"]) & (T.lang != "zho")].copy()
 T["language"] = T.lang.map(R.LANG).fillna(T.lang)
 # per-passage log ratios; drop passages with (near-)zero KL in either script, where the log ratio is not meaningful
+# (a sensitivity check below keeps them all, adding 1e-3 to both sums instead)
+T_all = T.copy()
 T = T[(T.kl_nat > 1e-3) & (T.kl_rom > 1e-3)]
+N_DROP = {c: int(((T_all.config == c) & ~((T_all.kl_nat > 1e-3) & (T_all.kl_rom > 1e-3))).sum()) for c in CFGS}
+N_ALL = {c: int((T_all.config == c).sum()) for c in CFGS}
 T["yy"] = np.log(T.kl_nat / T.kl_rom)
 T["xx"] = np.log(T.tok_nat / T.tok_rom)
 T["cell"] = T.model + "|" + T.language + "|" + T.src
@@ -100,6 +104,19 @@ for m in ORIG:
         cp = boot_passage(d, np.random.default_rng(0))
         N[f"model|{m}|{c}"] = {"n": int(len(d)), "slope": round(b, 2), "ci_passage": cp}
         OUT.append(f"| {m} | {c} | {b:.2f} {cp} |")
+
+OUT.append("\nSensitivity: passages dropped for KL < 1e-3, and the slope with every passage kept (1e-3 added to both KL sums):\n")
+for sname, keep in [("4 original models, 8 languages", T_all.model.isin(ORIG) & ~T_all.language.isin(ADDED)), ("7 models, 14 languages", T_all.model.notna())]:
+    for c in CFGS:
+        d = T_all[keep & (T_all.config == c)].copy()
+        d["yy"] = np.log((d.kl_nat + 1e-3) / (d.kl_rom + 1e-3)); d["xx"] = np.log(d.tok_nat / d.tok_rom)
+        d["cell"] = d.model + "|" + d.language + "|" + d.src
+        b = fe_slope(d)
+        N[f"keepall|{sname}|{c}"] = {"slope": round(b, 2), "dropped_in_main": N_DROP[c] if sname.startswith("7") else None}
+        OUT.append(f"- {sname}, {c}: slope {b:.2f} keeping all {len(d)} passages")
+OUT.append(f"- dropped in the main analysis (all models): {N_DROP} of {N_ALL}")
+N["dropped"] = {"dropped": N_DROP, "all": N_ALL}
+
 open(os.path.join(ROOT, "results", "within_model_r3.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "within_model_r3.json"), "w", encoding="utf-8"), indent=1)
 print("\n".join(OUT))

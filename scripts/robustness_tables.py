@@ -2,7 +2,8 @@
 
 Inputs: results/robustness_r3.json (robustness_r3.py), results/robustness_r3b.json (robustness_r3b.py),
 results/flips_margin_r3.json (flips_margin_r3.py).
-Outputs: paper/tables/primary_estimand.tex, paper/tables/flips_matched.tex.
+Outputs: paper/tables/primary_estimand.tex, paper/tables/flips_matched.tex, paper/tables/dakshina_tokens.tex
+(token ratios from results/robustness_r3_points.csv).
   python -I scripts/robustness_tables.py
 """
 import json
@@ -52,3 +53,17 @@ for c, cn in [("Q4_K_M", r"\qfour"), ("Q3_K_M", r"\qthree")]:
 L.append(r"\end{tabular}")
 open(os.path.join(TAB, "flips_matched.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 print("wrote primary_estimand.tex, flips_matched.tex")
+
+# token ratios (native / romanized) of the scored runs for every Dakshina language and model
+import csv  # noqa: E402
+pts = [r for r in csv.DictReader(open(os.path.join(ROOT, "results", "robustness_r3_points.csv"), encoding="utf-8"))
+       if r["src"] == "dakshina" and r["config"] == "Q4_K_M"]
+import math  # noqa: E402
+langs = ["urdu", "sindhi", "punjabi", "hindi", "bengali", "sinhala", "gujarati", "kannada", "malayalam", "marathi", "tamil", "telugu"]
+tab = {(r["model"], r["language"]): math.exp(float(r["x"])) for r in pts}
+L = [r"\begin{tabular}{l" + "c" * len(NAME) + "}", r"\toprule", "Language & " + " & ".join(NAME.values()) + r" \\", r"\midrule"]
+for lg in langs:
+    L.append(lg.capitalize() + " & " + " & ".join(f"{tab[(m, lg)]:.2f}" if (m, lg) in tab else "--" for m in NAME) + r" \\")
+L += [r"\bottomrule", r"\end{tabular}"]
+open(os.path.join(TAB, "dakshina_tokens.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+print("wrote dakshina_tokens.tex")

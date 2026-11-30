@@ -80,6 +80,15 @@ For the two models with full-vocabulary KL (Belebele, 200 passages), the slope i
 
 \paragraph{Surprisal matching.} For each model, configuration and pair, every passage token is binned by the reference's surprisal of the actual next token (bin edges 0, 0.25, 0.5, 1, 2, 4 and 8 nats, with a last bin for everything above 8). Within each bin we take the mean per-token KL of each script, drop bins with fewer than 20 tokens in either script, and combine the bins with weights equal to their pooled share of tokens from both scripts; the matched residual is the log ratio of the two weighted means.
 
+\paragraph{Dakshina token ratios.} Table~\ref{tab:daktok} gives the native/romanized token ratio of every Dakshina language in the scored runs.
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\input{tables/dakshina_tokens}
+\caption{Dakshina: native/romanized token ratio per model (300 sentences per language; the last six languages were added later).}
+\label{tab:daktok}
+\end{table}
+
 \paragraph{FLORES-200 token ratios.} Table~\ref{tab:florestok} gives the token ratio of each FLORES pair and its $\rho$ at \qthree, raw and adjusted by the within-language slope of the main data ($\rho_{\text{adj}}=\overline{y-b_{\text{FE}}x}$).
 
 \begin{table}[h]
