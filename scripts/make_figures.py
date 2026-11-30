@@ -108,7 +108,14 @@ for m in MODELS:
 lim = [-1.2, 3.2]
 ax.plot(lim, lim, color="grey", lw=0.8, ls="--", label="slope 1 (H-fert)")
 bfit, afit = np.polyfit(np.log2(y.tok_ratio), np.log2(y.kl_ratio), 1)
-xx = np.array(lim); ax.plot(xx, afit + bfit * xx, color="black", lw=0.9, label=f"OLS fit (slope {bfit:.2f})")
+xx = np.array(lim); ax.plot(xx, afit + bfit * xx, color="black", lw=0.9, label=f"pooled fit (slope {bfit:.2f})")
+# within-language slope (language x dataset fixed effects), drawn through the centroid of the points
+_lx, _ly = np.log2(y.tok_ratio), np.log2(y.kl_ratio)
+_g = y.lang + "|" + y.src
+_xd = _lx - _lx.groupby(_g).transform("mean"); _yd = _ly - _ly.groupby(_g).transform("mean")
+bfe = float((_xd * _yd).sum() / (_xd ** 2).sum())
+N["crossover_fe_slope_q3"] = round(bfe, 2)
+ax.plot(xx, _ly.mean() + bfe * (xx - _lx.mean()), color="black", lw=0.9, ls=":", label=f"within-language slope ({bfe:.2f})")
 ax.axhline(0, color="lightgrey", lw=0.6); ax.axvline(0, color="lightgrey", lw=0.6)
 ax.set_xlabel("log$_2$ token ratio (native / romanized)"); ax.set_ylabel("log$_2$ KL ratio (native / romanized)")
 ax.legend(fontsize=6.5, loc="upper left", frameon=False)

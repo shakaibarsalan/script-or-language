@@ -117,6 +117,7 @@
    }
   }
  },
+ "crossover_fe_slope_q3": 0.81,
  "residual": {
   "Q4_K_M": {
    "mean": -0.24,
