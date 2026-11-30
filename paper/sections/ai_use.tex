@@ -2,8 +2,9 @@
 % version (arXiv: report significant use of generative AI in the work; AI may not be an author).
 % Follows the ICLR 2027 AI Policy for Authors (iclr.cc/Conferences/2027/AIPolicyForAuthors, checked 19 Nov 2026):
 % "Required" and "Recommended" disclosure tiers. Every sentence must be TRUE as written.
-% Only AFTER he finishes AUTHOR-CHECKLIST.md, add to the Checks paragraph:
+% Sign-off 30 Nov 2026 (OK in chat, see AUTHOR-CHECKLIST.md): the approval sentence below was added. The sentence
 %   "The authors reviewed the code and the text and checked a sample of the numbers against the result files by hand."
+% is NOT used: there is no record of a code review or a hand check. Add it only if he does those steps himself.
 This work was carried out with extensive use of a generative AI assistant (Anthropic Claude, used through Claude Code).
 
 \textbf{Tasks with required disclosure.}
@@ -19,6 +20,7 @@ The assistant searched and summarized the related literature, wrote the figure c
 
 \textbf{Checks.}
 A script traces every number in the paper to the result files that will be released with the code.
+Before submission, the authors approved the text, and rerunning the analysis scripts on the per-item model outputs reproduced every number in the result files they write, up to floating-point rounding in the last digit.
 Every reference was checked against its arXiv or ACL Anthology record.
 A separate AI-assistant instance reviewed the draft critically, and the analysis was revised in response: the slope test, the language-cluster bootstrap, the surprisal matching and the controls were added, and one claim was withdrawn.
 Only the kill test and the predictions for the replication, the six added languages, full-vocabulary KL, the two importance matrices and the BF16 reference were fixed in advance; all other analyses are labelled as exploratory.
