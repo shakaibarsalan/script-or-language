@@ -71,3 +71,26 @@ Belebele, reference correct in both scripts; items without a stored margin: 0.
 
 - Q4_K_M: corr(log OR at equal margin, log token ratio) = -0.06 over 34 cells with a finite OR; where the romanized text needs more tokens (ratio < 1) OR > 1 in 14/22 cells (median 2.20); where the native script needs more, OR > 1 in 11/20 (median 1.17).
 - Q3_K_M: corr(log OR at equal margin, log token ratio) = -0.30 over 40 cells with a finite OR; where the romanized text needs more tokens (ratio < 1) OR > 1 in 16/22 cells (median 2.84); where the native script needs more, OR > 1 in 9/20 (median 0.98).
+
+## Share of the paired flip gap explained by reference margin (1 - ln OR_adjusted / ln OR_raw), all six pairs
+
+- Q4_K_M llama31-8b: paired OR raw 3.44 -> at equal margin 0.37; share explained 1.81
+- Q4_K_M qwen35-9b: paired OR raw 4.53 -> at equal margin 0.98; share explained 1.01
+- Q4_K_M gemma3-12b: paired OR raw 6.10 -> at equal margin 3.95; share explained 0.24
+- Q4_K_M gemma4-12b: paired OR raw 3.18 -> at equal margin 2.29; share explained 0.28
+- Q4_K_M qwen3-8b: paired OR raw 4.22 -> at equal margin 0.96; share explained 1.03
+- Q4_K_M nemo-12b: paired OR raw 3.11 -> at equal margin 0.33; share explained 1.98
+- Q4_K_M gemma3-4b: paired OR raw 4.08 -> at equal margin 3.38; share explained 0.13
+- Q3_K_M llama31-8b: paired OR raw 3.16 -> at equal margin 0.64; share explained 1.39
+- Q3_K_M qwen35-9b: paired OR raw 5.29 -> at equal margin 1.64; share explained 0.70
+- Q3_K_M gemma3-12b: paired OR raw 5.67 -> at equal margin 2.30; share explained 0.52
+- Q3_K_M gemma4-12b: paired OR raw 6.04 -> at equal margin 4.16; share explained 0.21
+- Q3_K_M qwen3-8b: paired OR raw 4.45 -> at equal margin 1.33; share explained 0.81
+- Q3_K_M nemo-12b: paired OR raw 2.97 -> at equal margin 0.57; share explained 1.52
+- Q3_K_M gemma3-4b: paired OR raw 4.06 -> at equal margin 3.40; share explained 0.13
+- Q8_0-kvq4_0 llama31-8b: paired OR raw 3.74 -> at equal margin 0.36; share explained 1.77
+- Q8_0-kvq4_0 gemma3-12b: paired OR raw 4.55 -> at equal margin 2.47; share explained 0.40
+- Q8_0-kvq4_0 gemma4-12b: paired OR raw 6.08 -> at equal margin 1.68; share explained 0.71
+- Q8_0-kvq4_0 qwen3-8b: paired OR raw 4.23 -> at equal margin 0.80; share explained 1.15
+- Q8_0-kvq4_0 nemo-12b: paired OR raw 4.00 -> at equal margin 0.56; share explained 1.42
+- Q8_0-kvq4_0 gemma3-4b: paired OR raw 2.49 -> at equal margin 1.79; share explained 0.36

@@ -47,11 +47,11 @@ Each item is scored in one forward pass over a fixed English instruction, the pa
 \textbf{Answer flips:} the share of Belebele items whose predicted letter (the argmax over the four letter tokens) changes from the reference.
 
 \subsection{Kill test and analysis plan}\label{sec:killtest}
-Before any model was run, our version-controlled project plan fixed a kill test; it was not publicly registered. The test used Llama-3.1 and Gemma-3 on 200 passages and the relative increase in passage bits. The rule: continue if, for at least one model at \qthree\ or \qtwo, at least three of the six pairs show a native-minus-romanized gap whose 95\% bootstrap CI excludes zero and whose size is at least 25\% of the mean damage.
+Before any model was run, our version-controlled project plan fixed a kill test, a feasibility check that the gaps between scripts are large enough to analyse; it was not publicly registered (its text is in the code release). The test used Llama-3.1 and Gemma-3 on 200 passages and the relative increase in passage bits. The rule: continue if, for at least one model at \qthree\ or \qtwo, at least three of the six pairs show a native-minus-romanized gap whose 95\% bootstrap CI excludes zero and whose size is at least 25\% of the mean damage.
 \begin{itemize}
 \item \textbf{Outcome:} Llama-3.1 met the rule in 5/6 pairs at \qthree\ and 6/6 at \qtwo; Gemma-3 met it in 5/6 at \qtwo.
 \item \textbf{Change of metric after the test:} we switched the primary metric from bits to KL. For Gemma-3, \qfour\ and a q4\_0 KV cache \emph{lowered} passage bits relative to \qeight, by 2.9\% and 2.6\%, even in English. Bits therefore mix divergence with changes in calibration, while KL measures divergence only. The kill-test outcome is the same under KL.
 \item \textbf{Exploratory analyses:} everything in \S\ref{sec:results} beyond the kill test was chosen afterwards and should be read as exploratory: the slope test, the residual analysis, the exclusion of Sinhala and the controls.
 \item \textbf{Replication:} the predictions in \S\ref{sec:replication} were committed to the version history before those runs produced output.
 \end{itemize}
-For inference, we treat the 7--8 languages as the units. Confidence intervals come from a language-cluster bootstrap that resamples languages together with all their model, dataset and configuration points (10{,}000 resamples).
+For inference, we treat the languages (7--14, depending on the analysis) as the units. Confidence intervals come from a language-cluster bootstrap that resamples languages together with all their model, dataset and configuration points (10{,}000 resamples).

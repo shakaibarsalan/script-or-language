@@ -11,6 +11,7 @@ in one script is p(top letter) - p(second letter) over the four answer letters (
 3  The same without the two pairs whose romanized reference accuracy is near chance for some models (Sinhala, Arabic).
 4  Flip rates in the group with margin >= 0.5 in exactly one script (left out of the paper's margin table).
 5  Per model x language: the paired odds ratio at equal margin next to the token ratio (needs robustness_r3_points.csv).
+6  Per model: share of the paired log odds ratio (romanized-only over native-only flips) explained by the margin.
 Outputs results/flips_margin_r3.{md,json}.
   uv run --with numpy --with pandas --with statsmodels --with tabulate python -I scripts/flips_margin_r3.py
 """
@@ -194,6 +195,20 @@ for c in ["Q4_K_M", "Q3_K_M"]:
                f"needs more tokens (ratio < 1) OR > 1 in {int((rom_longer['or'] > 1).sum())}/{len(rom_longer)} cells (median "
                f"{rom_longer['or'].median():.2f}); where the native script needs more, OR > 1 in {int((nat_longer['or'] > 1).sum())}/"
                f"{len(nat_longer)} (median {nat_longer['or'].median():.2f}).")
+
+# 6  share of the paired log odds explained by the reference margin, per model (raw paired OR = rom-only / nat-only)
+OUT.append("\n## Share of the paired flip gap explained by reference margin (1 - ln OR_adjusted / ln OR_raw), all six pairs\n")
+for c in CFGS:
+    for m in MODELS:
+        v = N.get(f"all six pairs|{c}|{m}")
+        if not v or not v["condlogit"] or not v["condlogit_spline"]:
+            continue
+        raw = v["condlogit"]["rom_only"] / v["condlogit"]["nat_only"]
+        adj = v["condlogit_spline"]["or_equal_margin"]
+        share = 1 - np.log(adj) / np.log(raw) if raw > 1 else float("nan")
+        N[f"explained|{c}|{m}"] = {"or_raw": round(float(raw), 2), "or_adj": adj, "share": round(float(share), 2)}
+        OUT.append(f"- {c} {m}: paired OR raw {raw:.2f} -> at equal margin {adj:.2f}; share explained {share:.2f}")
+
 open(os.path.join(ROOT, "results", "flips_margin_r3.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "flips_margin_r3.json"), "w", encoding="utf-8"), indent=1)
 print("\n".join(OUT))
