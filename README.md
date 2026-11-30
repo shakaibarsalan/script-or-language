@@ -23,6 +23,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 | `results/*.md, *.csv, *.json` | Aggregated results behind every number in the paper (`paper_numbers.json`) |
 | `results_items.zip` (release asset) | Per-item records for every model × configuration (JSONL; no per-token arrays) |
 | `paper/` | LaTeX source of the paper |
+| `PREDICTIONS.md` | Every prediction fixed before the corresponding runs, word for word, with the commit that fixed it |
 
 ## Reproduce
 1. **Quantize** (CPU): `python kaggle/make_kernels.py`, then push `kaggle/sol-quant-<model>`. This runs llama.cpp `llama-quantize` from BF16 GGUF, with **no importance matrix**, to Q4_K_M, Q3_K_M and Q2_K.

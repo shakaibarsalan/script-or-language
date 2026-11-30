@@ -98,7 +98,7 @@ Table~\ref{tab:flipslang} gives the raw flips per language next to the token rat
 \paragraph{MLX ratios.} With only 5 passages, we give exact passage-bootstrap CIs (all $5^5$ resamples): Gemma-4 over Gemma-3 is $6.2\times$ [$4.9$, $7.4$] with a 4-bit cache, $12\times$ [$8.7$, $17.6$] with an 8-bit cache, $32\times$ [$26$, $40$] with values only and $3.0\times$ [$2.7$, $3.4$] with keys only, and Gemma-4 is higher on all 25 items in each mode.
 
 \section{Pre-specified predictions}\label{app:prereg}
-Table~\ref{tab:prereg} lists every prediction we wrote down before the corresponding runs produced output, with the date of the commit that fixed it in our private version history (the dated plan is available on request).
+Table~\ref{tab:prereg} lists every prediction we wrote down before the corresponding runs produced output, with the date of the commit that fixed it in our private version history; the code release copies every prediction word for word, with its commit, in \texttt{PREDICTIONS.md}.
 
 \begin{table}[h]
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
@@ -106,16 +106,16 @@ Table~\ref{tab:prereg} lists every prediction we wrote down before the correspon
 \toprule
 Fixed (commit) & Prediction & Outcome \\
 \midrule
-17 Nov, before any run & Kill test: in at least one model at \qthree\ or \qtwo, at least 3 of 6 pairs show a native--romanized gap whose CI excludes zero and that is at least 25\% of the mean damage & Held (in bits, then in KL) \\
-25 Nov & Three new models: slope CI includes 1 & Held ($1.04$ at \qfour) \\
-25 Nov & Three new models: pooled $\rho$ (Sinhala excluded) negative at \qfour\ and with KV q4\_0 & Held in sign, CIs include zero \\
-25 Nov & Three new models: romanized answers flip more at \qthree & Held (raw rates) \\
-25 Nov & English importance matrix: lower KL in every cell; $\rho$ stays negative & Failed narrowly (214 of 216); held \\
-25 Nov & BF16 reference: \qeight\ within 10\% of \qfour's divergence; $\rho$ moves by at most $0.05$ & Held (2.4\%; $0.025$) \\
-28 Nov & Six added languages: slope CI includes 1 on the new and on all points & Failed ($0.52$ on the new points) \\
-28 Nov & Six added languages: mean $\rho$ negative on the new points & Held ($-0.06$) \\
-28 Nov & Full-vocabulary KL: top-32 captures at least 80\% in every variant; $\rho$ moves by at most $0.05$ & Both failed ($0.56$; $0.59$) \\
-28 Nov & Script-matched importance matrix: lower KL in every cell, lower than English on non-English variants, $\rho$ stays negative & All held \\
+17 Nov 2026, before any run & Kill test: in at least one model at \qthree\ or \qtwo, at least 3 of 6 pairs show a native--romanized gap whose CI excludes zero and that is at least 25\% of the mean damage & Held (in bits, then in KL) \\
+25 Nov 2026 & Three new models: slope CI includes 1 & Held ($1.04$ at \qfour) \\
+25 Nov 2026 & Three new models: pooled $\rho$ (Sinhala excluded) negative at \qfour\ and with KV q4\_0 & Held in sign, CIs include zero \\
+25 Nov 2026 & Three new models: romanized answers flip more at \qthree & Held (raw rates) \\
+25 Nov 2026 & English importance matrix: lower KL in every cell; $\rho$ stays negative & Failed narrowly (214 of 216); held \\
+25 Nov 2026 & BF16 reference: \qeight\ within 10\% of \qfour's divergence; $\rho$ moves by at most $0.05$ & Held (2.4\%; $0.025$) \\
+28 Nov 2026 & Six added languages: slope CI includes 1 on the new and on all points & Failed ($0.52$ on the new points) \\
+28 Nov 2026 & Six added languages: mean $\rho$ negative on the new points & Held ($-0.06$) \\
+28 Nov 2026 & Full-vocabulary KL: top-32 captures at least 80\% in every variant; $\rho$ moves by at most $0.05$ & Both failed ($0.56$; $0.59$) \\
+28 Nov 2026 & Script-matched importance matrix: lower KL in every cell, lower than English on non-English variants, $\rho$ stays negative & All held \\
 \bottomrule
 \end{tabular}
 \caption{Predictions fixed before the runs, and outcomes: six held fully, two in part and two failed.}
