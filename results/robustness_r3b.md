@@ -103,3 +103,18 @@
 - Q3_K_M: {'gemma3-12b': 0.357, 'gemma3-4b': 0.628, 'gemma4-12b': 1.915, 'llama31-8b': 0.122, 'nemo-12b': 0.13, 'qwen3-8b': 0.234, 'qwen35-9b': 0.193}; Gemma-4 / Gemma-3 = 5.4
 
 ## N. MLX sign test over passages: Gemma-4 > Gemma-3 in 5/5 passages, two-sided p = 0.0625
+
+## O. Wild cluster bootstrap test of a proportional within-language slope (H0: FE slope = 1)
+
+- 4 original models, 8 languages, Q4_K_M: FE slope 0.75, wild p (slope = 1) 0.033, leave-one-language-out 0.66..0.80
+- 4 original models, 8 languages, Q3_K_M: FE slope 0.81, wild p (slope = 1) 0.220, leave-one-language-out 0.69..0.87
+- 4 original models, 8 languages, Q2_K: FE slope 1.00, wild p (slope = 1) 0.972, leave-one-language-out 0.90..1.10
+- 4 original models, 8 languages, KV q4_0: FE slope 1.00, wild p (slope = 1) 0.971, leave-one-language-out 0.89..1.04
+- 7 models, 8 languages, Q4_K_M: FE slope 0.71, wild p (slope = 1) 0.019, leave-one-language-out 0.69..0.75
+- 7 models, 8 languages, Q3_K_M: FE slope 0.70, wild p (slope = 1) 0.024, leave-one-language-out 0.64..0.75
+- 7 models, 8 languages, Q2_K: FE slope 0.66, wild p (slope = 1) 0.014, leave-one-language-out 0.61..0.69
+- 7 models, 8 languages, KV q4_0: FE slope 0.87, wild p (slope = 1) 0.076, leave-one-language-out 0.79..0.92
+- 7 models, 14 languages, Q4_K_M: FE slope 0.62, wild p (slope = 1) 0.000, leave-one-language-out 0.59..0.64
+- 7 models, 14 languages, Q3_K_M: FE slope 0.56, wild p (slope = 1) 0.000, leave-one-language-out 0.50..0.59
+- 7 models, 14 languages, Q2_K: FE slope 0.60, wild p (slope = 1) 0.000, leave-one-language-out 0.57..0.62
+- 7 models, 14 languages, KV q4_0: FE slope 0.75, wild p (slope = 1) 0.001, leave-one-language-out 0.69..0.78

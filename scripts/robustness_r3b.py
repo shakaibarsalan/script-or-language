@@ -14,6 +14,7 @@ K  Mean rho by model with every language kept, and Gemma-4 minus Gemma-3 (same t
 L  Effect sizes the primary CIs allow, as percent more per-token divergence for the Latin-script variant.
 M  Mean per-token KL by model under weight quantization (is Gemma-4 sensitive beyond its KV cache?).
 N  Sign test over the 5 MLX passages.
+O  Wild cluster bootstrap test (Webb weights) of a within-language slope of 1, with leave-one-language-out ranges.
 Outputs results/robustness_r3b.{md,json}.
   uv run --with numpy --with pandas --with tabulate python -I scripts/robustness_r3b.py
 """
@@ -212,6 +213,39 @@ k = A3D["kv4_all"]["passages_g4_gt_g3"]
 p_sign = min(1.0, 2 * sum(comb(5, j) for j in range(k, 6)) / 2 ** 5)
 N["N"] = {"mlx_passages_g4_gt_g3": k, "sign_test_p_two_sided": round(p_sign, 4)}
 OUT.append(f"\n## N. MLX sign test over passages: Gemma-4 > Gemma-3 in {k}/5 passages, two-sided p = {p_sign:.4f}")
+
+
+# ---------------------------------------------------------------- O
+OUT.append("\n## O. Wild cluster bootstrap test of a proportional within-language slope (H0: FE slope = 1)\n")
+W6 = np.array([-np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)])
+
+
+def fe_parts(d):
+    g = d.groupby(["language", "src"])
+    return (d.x - g.x.transform("mean")).values, (d.y - g.y.transform("mean")).values
+
+
+def fe_t(xd, yd, cl_idx, G, b0=1.0):
+    b = float((xd * yd).sum() / (xd ** 2).sum())
+    u = yd - b * xd
+    V = (G / (G - 1)) * sum(((xd * u)[cl_idx == k].sum()) ** 2 for k in range(G)) / (xd ** 2).sum() ** 2
+    return (b - b0) / np.sqrt(V), b
+
+
+N["O"] = {}
+for sname, sub in SETS.items():
+    for c in CFGS:
+        d = sub[sub.config == c].reset_index(drop=True)
+        xd, yd = fe_parts(d)
+        langs = np.unique(d.language.values); cl_idx = np.searchsorted(langs, d.language.values); G = len(langs)
+        t0, b = fe_t(xd, yd, cl_idx, G)
+        er = yd - xd  # restricted residuals under b = 1 (already demeaned within cells)
+        rng = np.random.default_rng(0)
+        ts = [fe_t(xd, xd + er * rng.choice(W6, size=G)[cl_idx], cl_idx, G)[0] for _ in range(9999)]
+        pval = float(np.mean(np.abs(ts) >= abs(t0)))
+        lolo = [fe_slope(d[d.language != L]) for L in langs]
+        N["O"][f"{sname}|{c}"] = {"fe": round(b, 2), "p_b_eq_1": round(pval, 3), "lolo": [round(min(lolo), 2), round(max(lolo), 2)]}
+        OUT.append(f"- {sname}, {CN[c]}: FE slope {b:.2f}, wild p (slope = 1) {pval:.3f}, leave-one-language-out {min(lolo):.2f}..{max(lolo):.2f}")
 
 open(os.path.join(ROOT, "results", "robustness_r3b.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "robustness_r3b.json"), "w", encoding="utf-8"), indent=1)

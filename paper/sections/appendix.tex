@@ -49,7 +49,7 @@ On Belebele, Perso-Arabic Urdu diverged less than Roman Urdu in all four models 
 \section{Robustness analyses}\label{app:robust}
 These analyses are exploratory; all use the per-item results we release.
 
-\paragraph{Primary estimand.} Table~\ref{tab:primary} keeps every language. The intercept $a$ of $\ln(\mathrm{KL}_n/\mathrm{KL}_r)=a+b\ln(T_n/T_r)$ is the log KL ratio at equal token counts; the mean $\rho$ is the same quantity with $b$ fixed at 1. CIs come from the language-cluster bootstrap ($B=10{,}000$); the sign-flip $p$ is exact over all $2^K$ sign patterns of the $K$ language totals of $\rho$. Wild cluster bootstrap $p$-values use Webb's six-point weights, with the null imposed and cluster-robust (CR1) standard errors. The fixed-effects slope uses only variation across tokenizers within a language (and dataset).
+\paragraph{Primary estimand.} Table~\ref{tab:primary} keeps every language. The intercept $a$ of $\ln(\mathrm{KL}_n/\mathrm{KL}_r)=a+b\ln(T_n/T_r)$ is the log KL ratio at equal token counts; the mean $\rho$ is the same quantity with $b$ fixed at 1. CIs come from the language-cluster bootstrap ($B=10{,}000$); the sign-flip $p$ is exact over all $2^K$ sign patterns of the $K$ language totals of $\rho$. Wild cluster bootstrap $p$-values use Webb's six-point weights, with the null imposed and cluster-robust (CR1) standard errors. The fixed-effects slope uses only variation across tokenizers within a language (and dataset). Its percentile CIs are skewed with so few clusters, so we also test a slope of 1 with the wild cluster bootstrap: $p=0.033$ for the four original models at \qfour\ and $0.22$ at \qthree; over seven models $p=0.019$, $0.024$ and $0.014$ at \qfour, \qthree\ and \qtwo; over 14 languages $p<0.002$ for every configuration. Leaving out any one language keeps the four-model \qfour\ slope between $0.66$ and $0.80$.
 Figure~\ref{fig:speccurve} repeats both estimands over 144 subsets: two model sets, two language sets, four exclusions (none, Sinhala, Sindhi, both), three data sets and four configurations would give 192, but the added languages exist only in Dakshina (so no Belebele-only subsets with them) and Sindhi only in Dakshina (so excluding it from Belebele changes nothing), which leaves 144, or 288 estimates with both estimands and 216 without \qtwo.
 In the 31 cells whose token ratio lies within $0.87$--$1.15$ (28 from the Gemma models and Mistral-Nemo, 3 from Qwen3.5), the mean log KL ratio is $+0.16$ at \qfour, $+0.22$ at \qthree\ and $+0.15$ with KV q4\_0.
 The correlation between $\rho$ and the log token ratio is $r=+0.09$ [$-0.46$, $+0.45$] at \qfour, $+0.11$ [$-0.47$, $+0.48$] at \qthree\ and $+0.30$ [$-0.11$, $+0.56$] with KV q4\_0.
@@ -147,7 +147,7 @@ Fixed (commit) & Prediction & Outcome \\
 1 Dec 2026 & Imputed full-KL $\rho$ of Qwen3.5 within $0.10$ of the measured mean; per-pair error below $0.10$ & Held ($-0.27$ vs.\ $-0.27$; $0.050$) \\
 \bottomrule
 \end{tabular}
-\caption{Predictions fixed before the runs, and outcomes: seven held fully, three in part (one of them still waiting for a run) and two failed.}
+\caption{Predictions fixed before the runs, and outcomes: seven held fully, three in part (one still waiting for a run) and two failed. Some held predictions were weak tests: a CI that includes 1 can come from low power, and a negative residual on the added languages is what a slope below 1 produces anyway.}
 \label{tab:prereg}
 \end{table}
 
@@ -184,5 +184,5 @@ The penalty barely moved. Over the two models it is $-0.25$ [$-0.43$, $+0.09$] a
 
 \section{Reproducibility}\label{app:repro}
 Re-running Llama-3.1 on the 3,000 overlapping items in two separate Kaggle sessions reproduced every passage NLL to within $2\times10^{-4}$ nats, with identical predicted answers. The \qeight\ reruns in all six importance-matrix sessions reproduced the reference exactly.
-Compute was about 79 hours of Kaggle sessions with two T4 GPUs (30 for the replication and English importance-matrix runs, including 1.4 hours of failed runs, and 17 for the six added languages, full-vocabulary KL and the script-matched importance matrix), plus about 13 hours on an Apple M1 Pro laptop (12.7 for the BF16 check and 34 minutes for the MLX check).
+Compute was about 83 hours of Kaggle sessions with two T4 GPUs (31 for the original runs; 30 for the replication and English importance-matrix runs, including 1.4 hours of failed runs; 17 for the six added languages, full-vocabulary KL and the script-matched importance matrix; and 4 for full-vocabulary KL of Qwen3.5), plus about 13 hours on an Apple M1 Pro laptop (12.7 for the BF16 check and 34 minutes for the MLX check).
 \appreleaselink

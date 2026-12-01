@@ -58,6 +58,8 @@ python scripts/within_model_r3.py
 python scripts/estimand_r3.py
 python scripts/fullkl_impute_r3.py
 python scripts/fullkl_impute_boot.py
+python scripts/run9_analysis.py
+python scripts/fullkl_matched.py
 python scripts/check_numbers.py
 ```
 Each script rewrites its files in `results/` and `paper/`; `git diff` then shows what changed (expected: an input-path header line and the last floating-point digit of two CSV files). `surprisal_matched.py` needs the per-token arrays, which are not released (about 240 MB, available on request); without them it keeps the shipped `results/surprisal_matched.csv`, from which `surprisal_ci.py` works. `check_numbers.py` traces every number in the paper sources to these files and should end with `numbers not traced automatically: 0`.

@@ -1052,5 +1052,103 @@
  "N": {
   "mlx_passages_g4_gt_g3": 5,
   "sign_test_p_two_sided": 0.0625
+ },
+ "O": {
+  "4 original models, 8 languages|Q4_K_M": {
+   "fe": 0.75,
+   "p_b_eq_1": 0.033,
+   "lolo": [
+    0.66,
+    0.8
+   ]
+  },
+  "4 original models, 8 languages|Q3_K_M": {
+   "fe": 0.81,
+   "p_b_eq_1": 0.22,
+   "lolo": [
+    0.69,
+    0.87
+   ]
+  },
+  "4 original models, 8 languages|Q2_K": {
+   "fe": 1.0,
+   "p_b_eq_1": 0.972,
+   "lolo": [
+    0.9,
+    1.1
+   ]
+  },
+  "4 original models, 8 languages|Q8_0-kvq4_0": {
+   "fe": 1.0,
+   "p_b_eq_1": 0.971,
+   "lolo": [
+    0.89,
+    1.04
+   ]
+  },
+  "7 models, 8 languages|Q4_K_M": {
+   "fe": 0.71,
+   "p_b_eq_1": 0.019,
+   "lolo": [
+    0.69,
+    0.75
+   ]
+  },
+  "7 models, 8 languages|Q3_K_M": {
+   "fe": 0.7,
+   "p_b_eq_1": 0.024,
+   "lolo": [
+    0.64,
+    0.75
+   ]
+  },
+  "7 models, 8 languages|Q2_K": {
+   "fe": 0.66,
+   "p_b_eq_1": 0.014,
+   "lolo": [
+    0.61,
+    0.69
+   ]
+  },
+  "7 models, 8 languages|Q8_0-kvq4_0": {
+   "fe": 0.87,
+   "p_b_eq_1": 0.076,
+   "lolo": [
+    0.79,
+    0.92
+   ]
+  },
+  "7 models, 14 languages|Q4_K_M": {
+   "fe": 0.62,
+   "p_b_eq_1": 0.0,
+   "lolo": [
+    0.59,
+    0.64
+   ]
+  },
+  "7 models, 14 languages|Q3_K_M": {
+   "fe": 0.56,
+   "p_b_eq_1": 0.0,
+   "lolo": [
+    0.5,
+    0.59
+   ]
+  },
+  "7 models, 14 languages|Q2_K": {
+   "fe": 0.6,
+   "p_b_eq_1": 0.0,
+   "lolo": [
+    0.57,
+    0.62
+   ]
+  },
+  "7 models, 14 languages|Q8_0-kvq4_0": {
+   "fe": 0.75,
+   "p_b_eq_1": 0.001,
+   "lolo": [
+    0.69,
+    0.78
+   ]
+  }
  }
 }
