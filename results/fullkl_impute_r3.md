@@ -24,3 +24,10 @@
 - qwen35-9b Q3_K_M: mean rho -0.29; per pair {"urd": -0.24, "hin": -0.5, "ben": -0.44, "npi": -0.42, "sin": 0.17, "arb": -0.33}
 - gemma4-12b Q4_K_M: mean rho -0.14; per pair {"urd": -0.01, "hin": -0.24, "ben": -0.27, "npi": -0.12, "sin": 0.14, "arb": -0.32}
 - gemma4-12b Q3_K_M: mean rho -0.05; per pair {"urd": 0.1, "hin": -0.21, "ben": -0.23, "npi": -0.03, "sin": 0.18, "arb": -0.14}
+
+## Primary estimand with the imputation refitted on all measured models ['gemma3-12b', 'llama31-8b', 'qwen35-9b']
+
+| 4 original models, 8 languages | Q4_K_M | -0.24 [-0.39, -0.04] | slope 0.80 | Latin +27.2% |
+| 4 original models, 8 languages | Q3_K_M | -0.19 [-0.33, -0.01] | slope 0.83 | Latin +20.8% |
+| 7 models, 14 languages | Q4_K_M | -0.17 [-0.28, 0.0] | slope 0.72 | Latin +18.2% |
+| 7 models, 14 languages | Q3_K_M | -0.13 [-0.25, 0.04] | slope 0.65 | Latin +13.8% |

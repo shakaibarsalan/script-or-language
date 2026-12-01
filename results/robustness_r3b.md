@@ -57,10 +57,10 @@
 
 | config | metric | points | slope (2 models x 6 pairs) | intercept | mean rho, Sinhala included | mean rho, excl. Sinhala |
 |---|---|---|---|---|---|---|
-| Q4_K_M | top-32 | 12 | 1.24 | -0.33 | -0.30 | -0.46 |
-| Q4_K_M | full | 12 | 0.97 | -0.49 | -0.49 | -0.60 |
-| Q3_K_M | top-32 | 12 | 1.26 | -0.25 | -0.21 | -0.37 |
-| Q3_K_M | full | 12 | 1.00 | -0.41 | -0.41 | -0.52 |
+| Q4_K_M | top-32 | 18 | 1.32 | -0.27 | -0.23 | -0.39 |
+| Q4_K_M | full | 18 | 1.06 | -0.43 | -0.42 | -0.54 |
+| Q3_K_M | top-32 | 18 | 1.32 | -0.22 | -0.18 | -0.34 |
+| Q3_K_M | full | 18 | 1.06 | -0.38 | -0.38 | -0.49 |
 
 ## I. corr(rho, log token ratio) with language-cluster CIs (4 original models, 8 languages)
 

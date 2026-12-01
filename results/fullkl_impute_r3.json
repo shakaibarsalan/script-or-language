@@ -168,5 +168,55 @@
    },
    "mean": -0.05
   }
+ },
+ "beta_all|Q4_K_M": [
+  -0.1876,
+  -0.0034,
+  -0.0291,
+  -0.0293
+ ],
+ "beta_all|Q3_K_M": [
+  -0.1797,
+  0.0248,
+  -0.0409,
+  -0.0307
+ ],
+ "primary_all": {
+  "4 original models, 8 languages|Q4_K_M": {
+   "intercept": -0.24,
+   "ci": [
+    -0.39,
+    -0.04
+   ],
+   "slope": 0.8,
+   "pct": 27.2
+  },
+  "4 original models, 8 languages|Q3_K_M": {
+   "intercept": -0.19,
+   "ci": [
+    -0.33,
+    -0.01
+   ],
+   "slope": 0.83,
+   "pct": 20.8
+  },
+  "7 models, 14 languages|Q4_K_M": {
+   "intercept": -0.17,
+   "ci": [
+    -0.28,
+    0.0
+   ],
+   "slope": 0.72,
+   "pct": 18.2
+  },
+  "7 models, 14 languages|Q3_K_M": {
+   "intercept": -0.13,
+   "ci": [
+    -0.25,
+    0.04
+   ],
+   "slope": 0.65,
+   "pct": 13.8
+  }
  }
 }

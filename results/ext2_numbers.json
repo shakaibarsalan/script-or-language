@@ -813,6 +813,192 @@
    },
    "rho_max_abs_diff": 0.579
   },
+  "qwen35-9b|Q3_K_M": {
+   "n_items": 3000,
+   "n_passages": 200,
+   "check_top32_vs_week2": {
+    "median_abs_rel": 0.0,
+    "max_abs_rel": 0.0,
+    "same_tokens": true
+   },
+   "full_ge_top32_all_items": true,
+   "top32_over_full_by_variant": {
+    "arb_Arab": 0.885,
+    "arb_Latn": 0.807,
+    "ben_Beng": 0.924,
+    "ben_Latn": 0.74,
+    "eng_Latn": 0.897,
+    "hin_Deva": 0.922,
+    "hin_Latn": 0.851,
+    "npi_Deva": 0.915,
+    "npi_Latn": 0.717,
+    "sin_Latn": 0.661,
+    "sin_Sinh": 0.958,
+    "urd_Arab": 0.914,
+    "urd_Latn": 0.804,
+    "zho_Hans": 0.884,
+    "zho_Hant": 0.879
+   },
+   "top32_over_full_min": 0.661,
+   "top32_over_full_min_variant": "sin_Latn",
+   "top32_over_full_max": 0.958,
+   "tail_mass_per_token_by_variant": {
+    "arb_Arab": 0.1108,
+    "arb_Latn": 0.1905,
+    "ben_Beng": 0.0687,
+    "ben_Latn": 0.2808,
+    "eng_Latn": 0.0804,
+    "hin_Deva": 0.0677,
+    "hin_Latn": 0.1488,
+    "npi_Deva": 0.0735,
+    "npi_Latn": 0.3059,
+    "sin_Latn": 0.3564,
+    "sin_Sinh": 0.0126,
+    "urd_Arab": 0.0826,
+    "urd_Latn": 0.2055,
+    "zho_Hans": 0.1263,
+    "zho_Hant": 0.133
+   },
+   "tail_mass_mean_first_vs_second": [
+    0.0774,
+    0.2316
+   ],
+   "rho": {
+    "urd": {
+     "top32": -0.114,
+     "full": -0.241,
+     "diff": -0.127
+    },
+    "hin": {
+     "top32": -0.453,
+     "full": -0.533,
+     "diff": -0.08
+    },
+    "ben": {
+     "top32": -0.257,
+     "full": -0.48,
+     "diff": -0.222
+    },
+    "npi": {
+     "top32": -0.203,
+     "full": -0.447,
+     "diff": -0.244
+    },
+    "sin": {
+     "top32": 0.658,
+     "full": 0.286,
+     "diff": -0.372
+    },
+    "arb": {
+     "top32": -0.337,
+     "full": -0.428,
+     "diff": -0.091
+    },
+    "zho": {
+     "top32": -0.079,
+     "full": -0.084,
+     "diff": -0.005
+    }
+   },
+   "rho_mean_excl_sin": {
+    "top32": -0.273,
+    "full": -0.426
+   },
+   "rho_max_abs_diff": 0.372
+  },
+  "qwen35-9b|Q4_K_M": {
+   "n_items": 3000,
+   "n_passages": 200,
+   "check_top32_vs_week2": {
+    "median_abs_rel": 0.0,
+    "max_abs_rel": 0.0,
+    "same_tokens": true
+   },
+   "full_ge_top32_all_items": true,
+   "top32_over_full_by_variant": {
+    "arb_Arab": 0.884,
+    "arb_Latn": 0.81,
+    "ben_Beng": 0.921,
+    "ben_Latn": 0.744,
+    "eng_Latn": 0.902,
+    "hin_Deva": 0.921,
+    "hin_Latn": 0.848,
+    "npi_Deva": 0.91,
+    "npi_Latn": 0.721,
+    "sin_Latn": 0.676,
+    "sin_Sinh": 0.946,
+    "urd_Arab": 0.913,
+    "urd_Latn": 0.796,
+    "zho_Hans": 0.882,
+    "zho_Hant": 0.888
+   },
+   "top32_over_full_min": 0.676,
+   "top32_over_full_min_variant": "sin_Latn",
+   "top32_over_full_max": 0.946,
+   "tail_mass_per_token_by_variant": {
+    "arb_Arab": 0.1108,
+    "arb_Latn": 0.1905,
+    "ben_Beng": 0.0687,
+    "ben_Latn": 0.2808,
+    "eng_Latn": 0.0804,
+    "hin_Deva": 0.0677,
+    "hin_Latn": 0.1488,
+    "npi_Deva": 0.0735,
+    "npi_Latn": 0.3059,
+    "sin_Latn": 0.3564,
+    "sin_Sinh": 0.0126,
+    "urd_Arab": 0.0826,
+    "urd_Latn": 0.2055,
+    "zho_Hans": 0.1263,
+    "zho_Hant": 0.133
+   },
+   "tail_mass_mean_first_vs_second": [
+    0.0774,
+    0.2316
+   ],
+   "rho": {
+    "urd": {
+     "top32": -0.039,
+     "full": -0.177,
+     "diff": -0.137
+    },
+    "hin": {
+     "top32": -0.408,
+     "full": -0.491,
+     "diff": -0.083
+    },
+    "ben": {
+     "top32": -0.22,
+     "full": -0.434,
+     "diff": -0.214
+    },
+    "npi": {
+     "top32": -0.164,
+     "full": -0.396,
+     "diff": -0.233
+    },
+    "sin": {
+     "top32": 0.755,
+     "full": 0.419,
+     "diff": -0.336
+    },
+    "arb": {
+     "top32": -0.45,
+     "full": -0.537,
+     "diff": -0.087
+    },
+    "zho": {
+     "top32": -0.149,
+     "full": -0.143,
+     "diff": 0.006
+    }
+   },
+   "rho_mean_excl_sin": {
+    "top32": -0.256,
+    "full": -0.407
+   },
+   "rho_max_abs_diff": 0.336
+  },
   "top32_over_full_min_all": 0.554,
   "top32_over_full_min_all_pct": 55,
   "rho_max_abs_diff_all": 0.587,

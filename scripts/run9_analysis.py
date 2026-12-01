@@ -77,13 +77,54 @@ for c in ["Q4_K_M", "Q3_K_M"]:
         y = h[col] + h.x
         b, a = np.polyfit(h.x, y, 1)
         N[f"pooled|{c}|{name}"] = {"models": sorted(h.model.unique()), "n": int(len(h)), "mean_rho": round(float(h[col].mean()), 2),
-                                   "ci": boot(h, col), "slope": round(float(b), 2), "intercept": round(float(a), 2)}
+                                   "ci": boot(h, col), "slope": round(float(b), 2), "intercept": round(float(a), 2),
+                                   "pct": round(float(100 * (np.exp(-h[col].mean()) - 1)), 1)}
         p = N[f"pooled|{c}|{name}"]
         OUT.append(f"- pooled {c} {name} ({len(h)} points, {len(p['models'])} models): mean rho {p['mean_rho']:+.2f} {p['ci']}, slope {p['slope']:.2f}, intercept {p['intercept']:+.2f}")
 if len(have_new) == len(NEW) and "pooled|Q4_K_M|full" in N:
     p = N["pooled|Q4_K_M|full"]
     N["P10c"] = bool(p["mean_rho"] < 0 and p["ci"][1] < 0)
     OUT.append(f"- P10c (pooled four models, full KL, Q4_K_M): {'holds' if N['P10c'] else 'fails'} ({p['mean_rho']:+.2f} {p['ci']})")
+
+# P12: out-of-sample test of the full-KL imputation (predictions fixed in results/fullkl_impute_r3.json before run 9 output)
+pred = json.load(open(os.path.join(ROOT, "results", "fullkl_impute_r3.json"), encoding="utf-8")).get("run9_pred", {})
+OUT.append("\n## P12: imputed (predicted before run 9) vs measured full-KL rho\n")
+for m in have_new:
+    for c in ["Q4_K_M", "Q3_K_M"]:
+        pr = pred.get(f"{m}|{c}")
+        h = H[(H.model == m) & (H.config == c)].set_index("lang")
+        if not pr or not len(h):
+            continue
+        meas = {l: float(h.rhof[l]) for l in h.index}
+        top = {l: float(h.rho32[l]) for l in h.index}
+        mae_imp = float(np.mean([abs(pr["rho"][l] - meas[l]) for l in meas]))
+        mae_top = float(np.mean([abs(top[l] - meas[l]) for l in meas]))
+        mean_meas = float(np.mean(list(meas.values())))
+        N[f"P12|{m}|{c}"] = {"pred_mean": pr["mean"], "meas_mean": round(mean_meas, 2), "mae_imputed": round(mae_imp, 3),
+                             "mae_top32": round(mae_top, 3), "P12a": bool(abs(pr["mean"] - mean_meas) <= 0.10), "P12b": bool(mae_imp < 0.10)}
+        v = N[f"P12|{m}|{c}"]
+        OUT.append(f"- {m} {c}: predicted mean rho {pr['mean']:+.2f}, measured {mean_meas:+.2f} (P12a {'holds' if v['P12a'] else 'fails'}); "
+                   f"per-pair MAE imputed {mae_imp:.3f} vs top-32 {mae_top:.3f} (P12b {'holds' if v['P12b'] else 'fails'})")
+
+
+# wild cluster bootstrap (Webb weights, null imposed, CR1 t) for the measured pooled mean rho with full KL, 6 languages
+W6 = np.array([-np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)])
+for c in ["Q4_K_M", "Q3_K_M"]:
+    h = H[H.config == c].reset_index(drop=True)
+    if h.model.nunique() < 3:
+        continue
+    cl = h.lang.values; G = np.unique(cl)
+    def tstat(y):
+        m = y.mean(); e = y - m
+        V = (len(G) / (len(G) - 1)) * sum(e[cl == g].sum() ** 2 for g in G) / len(y) ** 2
+        return m / np.sqrt(V)
+    y0 = h.rhof.values; t0 = tstat(y0)
+    rng = np.random.default_rng(0)
+    ts = [tstat(y0 * rng.choice(W6, size=len(G))[np.searchsorted(G, cl)]) for _ in range(9999)]  # restricted residuals: y0 - 0
+    p = float((np.abs(ts) >= abs(t0)).mean())
+    N[f"wild|{c}"] = {"models": sorted(h.model.unique()), "mean_rho_full": round(float(y0.mean()), 2), "t": round(float(t0), 2), "p": round(p, 4)}
+    OUT.append(f"- wild cluster bootstrap, measured full-KL mean rho {c} ({h.model.nunique()} models, {len(G)} languages): {y0.mean():+.2f}, p = {p:.4f}")
+
 open(os.path.join(ROOT, "results", "run9.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "run9.json"), "w", encoding="utf-8"), indent=1)
 print("\n".join(OUT))

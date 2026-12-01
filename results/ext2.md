@@ -76,6 +76,30 @@ Token ratio native/romanized (Q8_0, new languages): {"gemma3-12b": {"gu": 0.99, 
 | arb | -0.410 | -0.507 | -0.097 |
 | zho | -0.079 | -0.084 | -0.005 |
 
+### qwen35-9b Q3_K_M: top-32/full KL 0.661-0.958 by variant (min sin_Latn); rho max |full - top32| 0.372; mean rho excl. Sinhala -0.273 (top-32) vs -0.426 (full); tail mass/token first vs second script [0.0774, 0.2316]; check vs week-2 {"median_abs_rel": 0.0, "max_abs_rel": 0.0, "same_tokens": true}
+
+| pair | rho top-32 | rho full | diff |
+|---|---|---|---|
+| urd | -0.114 | -0.241 | -0.127 |
+| hin | -0.453 | -0.533 | -0.080 |
+| ben | -0.257 | -0.480 | -0.222 |
+| npi | -0.203 | -0.447 | -0.244 |
+| sin | +0.658 | +0.286 | -0.372 |
+| arb | -0.337 | -0.428 | -0.091 |
+| zho | -0.079 | -0.084 | -0.005 |
+
+### qwen35-9b Q4_K_M: top-32/full KL 0.676-0.946 by variant (min sin_Latn); rho max |full - top32| 0.336; mean rho excl. Sinhala -0.256 (top-32) vs -0.407 (full); tail mass/token first vs second script [0.0774, 0.2316]; check vs week-2 {"median_abs_rel": 0.0, "max_abs_rel": 0.0, "same_tokens": true}
+
+| pair | rho top-32 | rho full | diff |
+|---|---|---|---|
+| urd | -0.039 | -0.177 | -0.137 |
+| hin | -0.408 | -0.491 | -0.083 |
+| ben | -0.220 | -0.434 | -0.214 |
+| npi | -0.164 | -0.396 | -0.233 |
+| sin | +0.755 | +0.419 | -0.336 |
+| arb | -0.450 | -0.537 | -0.087 |
+| zho | -0.149 | -0.143 | +0.006 |
+
 P8a (top-32 >= 80% of full KL everywhere): False (min 0.554). P8b (rho within 0.05, sign kept): False (max |diff| 0.587).
 
 ## Run 8: script-matched importance matrix (gemma3-12b, llama31-8b)
