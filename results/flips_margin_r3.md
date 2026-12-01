@@ -94,3 +94,28 @@ Belebele, reference correct in both scripts; items without a stored margin: 0.
 - Q8_0-kvq4_0 qwen3-8b: paired OR raw 4.23 -> at equal margin 0.80; share explained 1.15
 - Q8_0-kvq4_0 nemo-12b: paired OR raw 4.00 -> at equal margin 0.56; share explained 1.42
 - Q8_0-kvq4_0 gemma3-4b: paired OR raw 2.49 -> at equal margin 1.79; share explained 0.36
+
+## Paired odds ratio at equal LOG-ODDS margin ln(p1/p2) (does not saturate near 1)
+
+- Q4_K_M llama31-8b: OR at equal log-odds margin 0.47 [0.22, 1.00]
+- Q4_K_M qwen35-9b: OR at equal log-odds margin 1.05 [0.53, 2.08]
+- Q4_K_M gemma3-12b: OR at equal log-odds margin 2.90 [0.95, 8.86]
+- Q4_K_M nemo-12b: OR at equal log-odds margin 0.37 [0.10, 1.29]
+- Q4_K_M gemma3-4b: OR at equal log-odds margin 1.31 [0.74, 2.33]
+- Q3_K_M llama31-8b: OR at equal log-odds margin 0.70 [0.46, 1.07]
+- Q3_K_M qwen35-9b: OR at equal log-odds margin 1.76 [1.17, 2.67]
+- Q3_K_M gemma3-12b: OR at equal log-odds margin 1.20 [0.66, 2.18]
+- Q3_K_M gemma4-12b: OR at equal log-odds margin 2.34 [1.45, 3.77]
+- Q3_K_M qwen3-8b: OR at equal log-odds margin 0.94 [0.58, 1.54]
+- Q3_K_M nemo-12b: OR at equal log-odds margin 0.54 [0.31, 0.92]
+- Q3_K_M gemma3-4b: OR at equal log-odds margin 1.56 [1.06, 2.30]
+
+## Belebele accuracy: reference and quantized, native vs romanized (six pairs pooled)
+
+- llama31-8b: Q8_0 {'native': 73.1, 'romanized': 43.8}; drop at Q4_K_M {'native': 2.8, 'romanized': 2.3}; drop at Q3_K_M {'native': 6.1, 'romanized': 3.3} (points)
+- qwen35-9b: Q8_0 {'native': 82.3, 'romanized': 53.2}; drop at Q4_K_M {'native': 1.7, 'romanized': 1.7}; drop at Q3_K_M {'native': 3.4, 'romanized': 4.7} (points)
+- gemma3-12b: Q8_0 {'native': 84.8, 'romanized': 59.4}; drop at Q4_K_M {'native': 0.3, 'romanized': 0.7}; drop at Q3_K_M {'native': 2.5, 'romanized': 3.6} (points)
+- gemma4-12b: Q8_0 {'native': 86.8, 'romanized': 71.8}; drop at Q4_K_M {'native': 1.9, 'romanized': 1.7}; drop at Q3_K_M {'native': 3.5, 'romanized': 6.1} (points)
+- qwen3-8b: Q8_0 {'native': 75.4, 'romanized': 44.2}; drop at Q4_K_M {'native': 0.8, 'romanized': 1.0}; drop at Q3_K_M {'native': 5.5, 'romanized': 3.9} (points)
+- nemo-12b: Q8_0 {'native': 65.9, 'romanized': 37.8}; drop at Q4_K_M {'native': 0.6, 'romanized': 1.2}; drop at Q3_K_M {'native': 4.4, 'romanized': 2.2} (points)
+- gemma3-4b: Q8_0 {'native': 67.1, 'romanized': 38.3}; drop at Q4_K_M {'native': 1.8, 'romanized': 0.2}; drop at Q3_K_M {'native': 5.1, 'romanized': 4.0} (points)

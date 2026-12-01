@@ -2856,5 +2856,271 @@
   "or_raw": 2.49,
   "or_adj": 1.79,
   "share": 0.36
+ },
+ "logodds|Q4_K_M|llama31-8b": {
+  "or_equal_margin": 0.47,
+  "or_ci": [
+   0.22,
+   1.0
+  ]
+ },
+ "logodds|Q4_K_M|qwen35-9b": {
+  "or_equal_margin": 1.05,
+  "or_ci": [
+   0.53,
+   2.08
+  ]
+ },
+ "logodds|Q4_K_M|gemma3-12b": {
+  "or_equal_margin": 2.9,
+  "or_ci": [
+   0.95,
+   8.86
+  ]
+ },
+ "logodds|Q4_K_M|nemo-12b": {
+  "or_equal_margin": 0.37,
+  "or_ci": [
+   0.1,
+   1.29
+  ]
+ },
+ "logodds|Q4_K_M|gemma3-4b": {
+  "or_equal_margin": 1.31,
+  "or_ci": [
+   0.74,
+   2.33
+  ]
+ },
+ "logodds|Q3_K_M|llama31-8b": {
+  "or_equal_margin": 0.7,
+  "or_ci": [
+   0.46,
+   1.07
+  ]
+ },
+ "logodds|Q3_K_M|qwen35-9b": {
+  "or_equal_margin": 1.76,
+  "or_ci": [
+   1.17,
+   2.67
+  ]
+ },
+ "logodds|Q3_K_M|gemma3-12b": {
+  "or_equal_margin": 1.2,
+  "or_ci": [
+   0.66,
+   2.18
+  ]
+ },
+ "logodds|Q3_K_M|gemma4-12b": {
+  "or_equal_margin": 2.34,
+  "or_ci": [
+   1.45,
+   3.77
+  ]
+ },
+ "logodds|Q3_K_M|qwen3-8b": {
+  "or_equal_margin": 0.94,
+  "or_ci": [
+   0.58,
+   1.54
+  ]
+ },
+ "logodds|Q3_K_M|nemo-12b": {
+  "or_equal_margin": 0.54,
+  "or_ci": [
+   0.31,
+   0.92
+  ]
+ },
+ "logodds|Q3_K_M|gemma3-4b": {
+  "or_equal_margin": 1.56,
+  "or_ci": [
+   1.06,
+   2.3
+  ]
+ },
+ "accuracy|llama31-8b": {
+  "Q3_K_M": {
+   "native": 67.0,
+   "romanized": 40.5
+  },
+  "Q4_K_M": {
+   "native": 70.3,
+   "romanized": 41.5
+  },
+  "Q8_0": {
+   "native": 73.1,
+   "romanized": 43.8
+  },
+  "Q8_0-kvq4_0": {
+   "native": 72.2,
+   "romanized": 42.3
+  },
+  "drop|Q4_K_M": {
+   "native": 2.8,
+   "romanized": 2.3
+  },
+  "drop|Q3_K_M": {
+   "native": 6.1,
+   "romanized": 3.3
+  }
+ },
+ "accuracy|qwen35-9b": {
+  "Q3_K_M": {
+   "native": 78.9,
+   "romanized": 48.5
+  },
+  "Q4_K_M": {
+   "native": 80.6,
+   "romanized": 51.5
+  },
+  "Q8_0": {
+   "native": 82.3,
+   "romanized": 53.2
+  },
+  "Q8_0-kvq4_0": {
+   "native": 81.8,
+   "romanized": 53.5
+  },
+  "drop|Q4_K_M": {
+   "native": 1.7,
+   "romanized": 1.7
+  },
+  "drop|Q3_K_M": {
+   "native": 3.4,
+   "romanized": 4.7
+  }
+ },
+ "accuracy|gemma3-12b": {
+  "Q3_K_M": {
+   "native": 82.3,
+   "romanized": 55.8
+  },
+  "Q4_K_M": {
+   "native": 84.5,
+   "romanized": 58.7
+  },
+  "Q8_0": {
+   "native": 84.8,
+   "romanized": 59.4
+  },
+  "Q8_0-kvq4_0": {
+   "native": 84.1,
+   "romanized": 58.4
+  },
+  "drop|Q4_K_M": {
+   "native": 0.3,
+   "romanized": 0.7
+  },
+  "drop|Q3_K_M": {
+   "native": 2.5,
+   "romanized": 3.6
+  }
+ },
+ "accuracy|gemma4-12b": {
+  "Q3_K_M": {
+   "native": 83.3,
+   "romanized": 65.7
+  },
+  "Q4_K_M": {
+   "native": 84.9,
+   "romanized": 70.1
+  },
+  "Q8_0": {
+   "native": 86.8,
+   "romanized": 71.8
+  },
+  "Q8_0-kvq4_0": {
+   "native": 86.3,
+   "romanized": 71.2
+  },
+  "drop|Q4_K_M": {
+   "native": 1.9,
+   "romanized": 1.7
+  },
+  "drop|Q3_K_M": {
+   "native": 3.5,
+   "romanized": 6.1
+  }
+ },
+ "accuracy|qwen3-8b": {
+  "Q3_K_M": {
+   "native": 69.9,
+   "romanized": 40.3
+  },
+  "Q4_K_M": {
+   "native": 74.6,
+   "romanized": 43.2
+  },
+  "Q8_0": {
+   "native": 75.4,
+   "romanized": 44.2
+  },
+  "Q8_0-kvq4_0": {
+   "native": 74.0,
+   "romanized": 42.6
+  },
+  "drop|Q4_K_M": {
+   "native": 0.8,
+   "romanized": 1.0
+  },
+  "drop|Q3_K_M": {
+   "native": 5.5,
+   "romanized": 3.9
+  }
+ },
+ "accuracy|nemo-12b": {
+  "Q3_K_M": {
+   "native": 61.5,
+   "romanized": 35.6
+  },
+  "Q4_K_M": {
+   "native": 65.3,
+   "romanized": 36.6
+  },
+  "Q8_0": {
+   "native": 65.9,
+   "romanized": 37.8
+  },
+  "Q8_0-kvq4_0": {
+   "native": 65.4,
+   "romanized": 37.0
+  },
+  "drop|Q4_K_M": {
+   "native": 0.6,
+   "romanized": 1.2
+  },
+  "drop|Q3_K_M": {
+   "native": 4.4,
+   "romanized": 2.2
+  }
+ },
+ "accuracy|gemma3-4b": {
+  "Q3_K_M": {
+   "native": 62.0,
+   "romanized": 34.3
+  },
+  "Q4_K_M": {
+   "native": 65.3,
+   "romanized": 38.1
+  },
+  "Q8_0": {
+   "native": 67.1,
+   "romanized": 38.3
+  },
+  "Q8_0-kvq4_0": {
+   "native": 65.8,
+   "romanized": 37.5
+  },
+  "drop|Q4_K_M": {
+   "native": 1.8,
+   "romanized": 0.2
+  },
+  "drop|Q3_K_M": {
+   "native": 5.1,
+   "romanized": 4.0
+  }
  }
 }

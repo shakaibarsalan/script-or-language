@@ -12,6 +12,8 @@ in one script is p(top letter) - p(second letter) over the four answer letters (
 4  Flip rates in the group with margin >= 0.5 in exactly one script (left out of the paper's margin table).
 5  Per model x language: the paired odds ratio at equal margin next to the token ratio (needs robustness_r3_points.csv).
 6  Per model: share of the paired log odds ratio (romanized-only over native-only flips) explained by the margin.
+7  The paired model with the log-odds margin ln(p1/p2), which does not saturate.
+8  Belebele accuracy of the reference and the quantized models, native vs romanized.
 Outputs results/flips_margin_r3.{md,json}.
   uv run --with numpy --with pandas --with statsmodels --with tabulate python -I scripts/flips_margin_r3.py
 """
@@ -44,7 +46,7 @@ df["letter_lp"] = None
 T = A.pair_table(df)
 T = T[(T.lang != "zho")]
 
-margin = {}
+margin, logodds = {}, {}
 for m, d in RAWDIR.items():
     for f in sorted(glob.glob(os.path.join(ROOT, "results", "raw", d, "results", "w2main", f"{m}__Q8_0__s*.jsonl"))):
         for line in open(f, encoding="utf-8"):
@@ -52,6 +54,7 @@ for m, d in RAWDIR.items():
             if r.get("src") == "belebele" and r.get("letter_lp"):
                 p = np.exp(np.array(r["letter_lp"], dtype=float)); p = np.sort(p / p.sum())
                 margin[(m, r["variant"], r["key"])] = float(p[-1] - p[-2])
+                logodds[(m, r["variant"], r["key"])] = float(np.log(p[-1]) - np.log(max(p[-2], 1e-12)))
 pair = D.BELEBELE_PAIRS
 T["m_nat"] = [margin.get((m, pair[l][0], k), np.nan) for m, l, k in zip(T.model, T.lang, T.key)]
 T["m_rom"] = [margin.get((m, pair[l][1], k), np.nan) for m, l, k in zip(T.model, T.lang, T.key)]
@@ -208,6 +211,37 @@ for c in CFGS:
         share = 1 - np.log(adj) / np.log(raw) if raw > 1 else float("nan")
         N[f"explained|{c}|{m}"] = {"or_raw": round(float(raw), 2), "or_adj": adj, "share": round(float(share), 2)}
         OUT.append(f"- {c} {m}: paired OR raw {raw:.2f} -> at equal margin {adj:.2f}; share explained {share:.2f}")
+
+
+# 7  robustness to margin saturation: the same paired spline model with the log-odds margin ln(p1/p2) instead of p1 - p2
+OUT.append("\n## Paired odds ratio at equal LOG-ODDS margin ln(p1/p2) (does not saturate near 1)\n")
+bb2 = both.copy()
+bb2["m_nat"] = [logodds.get((m, pair[l][0], k), np.nan) for m, l, k in zip(bb2.model, bb2.lang, bb2.key)]
+bb2["m_rom"] = [logodds.get((m, pair[l][1], k), np.nan) for m, l, k in zip(bb2.model, bb2.lang, bb2.key)]
+bb2 = bb2.dropna(subset=["m_nat", "m_rom"])
+for c in ["Q4_K_M", "Q3_K_M"]:
+    for m in MODELS:
+        x = bb2[(bb2.model == m) & (bb2.config == c)]
+        cs = condlogit_spline(x)
+        if cs:
+            N[f"logodds|{c}|{m}"] = cs
+            OUT.append(f"- {c} {m}: OR at equal log-odds margin {cs['or_equal_margin']:.2f} [{cs['or_ci'][0]:.2f}, {cs['or_ci'][1]:.2f}]")
+
+# 8  accuracy change under quantization per script (all Belebele items, not only both-correct)
+OUT.append("\n## Belebele accuracy: reference and quantized, native vs romanized (six pairs pooled)\n")
+acc = df[df.src == "belebele"].copy()
+acc["lang"] = acc.variant.map({v: l for l, vs in pair.items() if l != "zho" for v in vs})
+acc = acc[acc.lang.notna()]
+acc["script"] = np.where(acc.variant.isin([vs[0] for vs in pair.values()]), "native", "romanized")
+acc["ok"] = acc.pred == acc.answer
+for m in MODELS:
+    a = acc[acc.model == m].groupby(["config", "script"]).ok.mean().unstack()
+    rec = {c: {"native": round(100 * float(a.loc[c, "native"]), 1), "romanized": round(100 * float(a.loc[c, "romanized"]), 1)} for c in a.index}
+    for c in ["Q4_K_M", "Q3_K_M"]:
+        if c in rec and "Q8_0" in rec:
+            rec[f"drop|{c}"] = {s_: round(rec["Q8_0"][s_] - rec[c][s_], 1) for s_ in ("native", "romanized")}
+    N[f"accuracy|{m}"] = rec
+    OUT.append(f"- {m}: Q8_0 {rec['Q8_0']}; drop at Q4_K_M {rec.get('drop|Q4_K_M')}; drop at Q3_K_M {rec.get('drop|Q3_K_M')} (points)")
 
 open(os.path.join(ROOT, "results", "flips_margin_r3.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "flips_margin_r3.json"), "w", encoding="utf-8"), indent=1)
