@@ -1,6 +1,5 @@
 \begin{itemize}
 \item \textbf{Tokenizer is confounded with model.} The cross-model slope compares models that also differ in data, size and architecture; the within-model slope and the fixed effects reduce this, and script is not assigned at random.
 \item \textbf{Inference.} Our CIs resample 7--14 languages with the models held fixed, so they are conditional on these models and may be too narrow with so few clusters (we add sign-flip and wild-bootstrap tests). Only the kill test and the predictions in Appendix~\ref{app:prereg} were fixed in advance; all else, including excluding Sinhala, is exploratory.
-\item \textbf{Scope.} Seven 4--12B instruct models, K-quants only, one runtime (the KV check was repeated in mlx-lm on 25 items); one tool-assisted romanization per passage; native text is likelier to be in training data.
-\item \textbf{Metric.} Most runs use top-32 KL (full KL: three models); the reference is \qeight; prefill only.
+\item \textbf{Scope.} Seven 4--12B instruct models, K-quants only, one runtime (KV check repeated in mlx-lm on 25 items), prefill only; one tool-assisted romanization per passage; native text is likelier to be in training data; most runs use top-32 KL (full KL: three models).
 \end{itemize}

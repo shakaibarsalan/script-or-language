@@ -24,7 +24,7 @@
  },
  "kaggle_t4x2_session_hours_extension_total": 30.3,
  "kaggle_t4x2_session_hours_failed": 1.4,
- "kaggle_t4x2_session_hours_total_all": 83.0,
+ "kaggle_t4x2_session_hours_total_all": 84.8,
  "note_bf16ref": "BF16 reference check (26 Nov) on the Apple M1 Pro, llama.cpp Metal: sum of the scoring seconds in results/raw/mac-bf16ref/*_meta.json (BF16, Q8_0, Q4_K_M, Q3_K_M per model); model loading not included.",
  "mac_m1pro_hours_bf16ref": {
   "llama31-8b": 6.77,
@@ -43,5 +43,8 @@
  "kaggle_t4x2_session_hours_run9": {
   "fullkl_qwen35_9b": 4.36
  },
- "note_run9": "Run 9 (1 Dec): session length from the last timestamp in the kernel log (15,698 s)."
+ "note_run9": "Run 9 (1 Dec): session length from the last timestamp in the kernel log (15,698 s).",
+ "kaggle_t4x2_session_hours_run10": {
+  "seg_llama31_8b": 1.81
+ }
 }
