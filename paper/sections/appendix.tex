@@ -49,7 +49,7 @@ On Belebele, Perso-Arabic Urdu diverged less than Roman Urdu in all four models 
 \section{Robustness analyses}\label{app:robust}
 These analyses are exploratory; all use the per-item results we release.
 
-\paragraph{Primary estimand.} Table~\ref{tab:primary} keeps every language. The intercept $a$ of $\ln(\mathrm{KL}_n/\mathrm{KL}_r)=a+b\ln(T_n/T_r)$ is the log KL ratio at equal token counts; the mean $\rho$ is the same quantity with $b$ fixed at 1. CIs come from the language-cluster bootstrap ($B=10{,}000$); the sign-flip $p$ is exact over all $2^K$ sign patterns of the $K$ language totals of $\rho$. The fixed-effects slope uses only variation across tokenizers within a language (and dataset).
+\paragraph{Primary estimand.} Table~\ref{tab:primary} keeps every language. The intercept $a$ of $\ln(\mathrm{KL}_n/\mathrm{KL}_r)=a+b\ln(T_n/T_r)$ is the log KL ratio at equal token counts; the mean $\rho$ is the same quantity with $b$ fixed at 1. CIs come from the language-cluster bootstrap ($B=10{,}000$); the sign-flip $p$ is exact over all $2^K$ sign patterns of the $K$ language totals of $\rho$. Wild cluster bootstrap $p$-values use Webb's six-point weights, with the null imposed and cluster-robust (CR1) standard errors. The fixed-effects slope uses only variation across tokenizers within a language (and dataset).
 Figure~\ref{fig:speccurve} repeats both estimands over 144 subsets: two model sets, two language sets, four exclusions (none, Sinhala, Sindhi, both), three data sets and four configurations would give 192, but the added languages exist only in Dakshina (so no Belebele-only subsets with them) and Sindhi only in Dakshina (so excluding it from Belebele changes nothing), which leaves 144, or 288 estimates with both estimands and 216 without \qtwo.
 In the 31 cells whose token ratio lies within $0.87$--$1.15$ (28 from the Gemma models and Mistral-Nemo, 3 from Qwen3.5), the mean log KL ratio is $+0.16$ at \qfour, $+0.22$ at \qthree\ and $+0.15$ with KV q4\_0.
 The correlation between $\rho$ and the log token ratio is $r=+0.09$ [$-0.46$, $+0.45$] at \qfour, $+0.11$ [$-0.47$, $+0.48$] at \qthree\ and $+0.30$ [$-0.11$, $+0.56$] with KV q4\_0.
@@ -69,7 +69,7 @@ For the three models with full-vocabulary KL (Belebele, 200 passages), the poole
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{figures/spec_curve.pdf}
-\caption{Specification curve: the per-token estimate (log ratio, native over Latin) and its 95\% language-cluster CI in 144 subsets, sorted, for the slope-1 and free-slope estimands. Colour: configuration.}
+\caption{Specification curve: the per-token estimate (log ratio, native over Latin) and its 95\% language-cluster CI in 144 subsets, sorted, for the slope-1 and free-slope estimands. Colour: configuration. The subsets overlap, so the curve is descriptive, not a count of independent tests.}
 \label{fig:speccurve}
 \end{figure}
 
