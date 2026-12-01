@@ -2962,9 +2962,17 @@
    "native": 2.8,
    "romanized": 2.3
   },
+  "drop_rel|Q4_K_M": {
+   "native": 5.8,
+   "romanized": 12.2
+  },
   "drop|Q3_K_M": {
    "native": 6.1,
    "romanized": 3.3
+  },
+  "drop_rel|Q3_K_M": {
+   "native": 12.7,
+   "romanized": 17.6
   }
  },
  "accuracy|qwen35-9b": {
@@ -2988,9 +2996,17 @@
    "native": 1.7,
    "romanized": 1.7
   },
+  "drop_rel|Q4_K_M": {
+   "native": 3.0,
+   "romanized": 6.0
+  },
   "drop|Q3_K_M": {
    "native": 3.4,
    "romanized": 4.7
+  },
+  "drop_rel|Q3_K_M": {
+   "native": 5.9,
+   "romanized": 16.7
   }
  },
  "accuracy|gemma3-12b": {
@@ -3014,9 +3030,17 @@
    "native": 0.3,
    "romanized": 0.7
   },
+  "drop_rel|Q4_K_M": {
+   "native": 0.5,
+   "romanized": 2.0
+  },
   "drop|Q3_K_M": {
    "native": 2.5,
    "romanized": 3.6
+  },
+  "drop_rel|Q3_K_M": {
+   "native": 4.2,
+   "romanized": 10.5
   }
  },
  "accuracy|gemma4-12b": {
@@ -3040,9 +3064,17 @@
    "native": 1.9,
    "romanized": 1.7
   },
+  "drop_rel|Q4_K_M": {
+   "native": 3.1,
+   "romanized": 3.6
+  },
   "drop|Q3_K_M": {
    "native": 3.5,
    "romanized": 6.1
+  },
+  "drop_rel|Q3_K_M": {
+   "native": 5.7,
+   "romanized": 13.0
   }
  },
  "accuracy|qwen3-8b": {
@@ -3066,9 +3098,17 @@
    "native": 0.8,
    "romanized": 1.0
   },
+  "drop_rel|Q4_K_M": {
+   "native": 1.6,
+   "romanized": 5.2
+  },
   "drop|Q3_K_M": {
    "native": 5.5,
    "romanized": 3.9
+  },
+  "drop_rel|Q3_K_M": {
+   "native": 10.9,
+   "romanized": 20.3
   }
  },
  "accuracy|nemo-12b": {
@@ -3092,9 +3132,17 @@
    "native": 0.6,
    "romanized": 1.2
   },
+  "drop_rel|Q4_K_M": {
+   "native": 1.5,
+   "romanized": 9.4
+  },
   "drop|Q3_K_M": {
    "native": 4.4,
    "romanized": 2.2
+  },
+  "drop_rel|Q3_K_M": {
+   "native": 10.8,
+   "romanized": 17.2
   }
  },
  "accuracy|gemma3-4b": {
@@ -3118,9 +3166,17 @@
    "native": 1.8,
    "romanized": 0.2
   },
+  "drop_rel|Q4_K_M": {
+   "native": 4.3,
+   "romanized": 1.5
+  },
   "drop|Q3_K_M": {
    "native": 5.1,
    "romanized": 4.0
+  },
+  "drop_rel|Q3_K_M": {
+   "native": 12.1,
+   "romanized": 30.1
   }
  }
 }

@@ -240,6 +240,8 @@ for m in MODELS:
     for c in ["Q4_K_M", "Q3_K_M"]:
         if c in rec and "Q8_0" in rec:
             rec[f"drop|{c}"] = {s_: round(rec["Q8_0"][s_] - rec[c][s_], 1) for s_ in ("native", "romanized")}
+            # share of the above-chance accuracy that is lost (chance = 25% on four options)
+            rec[f"drop_rel|{c}"] = {s_: round(100 * (rec["Q8_0"][s_] - rec[c][s_]) / (rec["Q8_0"][s_] - 25), 1) for s_ in ("native", "romanized")}
     N[f"accuracy|{m}"] = rec
     OUT.append(f"- {m}: Q8_0 {rec['Q8_0']}; drop at Q4_K_M {rec.get('drop|Q4_K_M')}; drop at Q3_K_M {rec.get('drop|Q3_K_M')} (points)")
 

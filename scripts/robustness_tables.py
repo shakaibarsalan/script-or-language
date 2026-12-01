@@ -67,3 +67,15 @@ for lg in langs:
 L += [r"\bottomrule", r"\end{tabular}"]
 open(os.path.join(TAB, "dakshina_tokens.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 print("wrote dakshina_tokens.tex")
+
+# absolute mean per-token KL (top-32) per model, configuration and script (Belebele, six digraphic pairs)
+M = Bb["M_abs"]
+L = [r"\begin{tabular}{l" + "cc" * 3 + "}", r"\toprule",
+     r" & \multicolumn{2}{c}{\qfour} & \multicolumn{2}{c}{\qthree} & \multicolumn{2}{c}{\qtwo} \\",
+     r"Model & native & romanized & native & romanized & native & romanized \\", r"\midrule"]
+for m in NAME:
+    cells = [f"{M[f'{m}|{c}|{sc}']:.3f}" for c in ["Q4_K_M", "Q3_K_M", "Q2_K"] for sc in ["native", "romanized"]]
+    L.append(f"{NAME[m]} & " + " & ".join(cells) + r" \\")
+L += [r"\bottomrule", r"\end{tabular}"]
+open(os.path.join(TAB, "abs_kl.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+print("wrote abs_kl.tex")

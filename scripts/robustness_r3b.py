@@ -201,6 +201,15 @@ it = pd.read_csv(os.path.join(ROOT, "results", "replication_items.csv.gz"), dtyp
 it = it[(it.src == "belebele") & it.config.isin(["Q4_K_M", "Q3_K_M"])]
 mk = it.groupby(["config", "model"]).kl_mean.mean()
 N["M"] = {c: {m: round(float(v), 3) for (cc, m), v in mk.items() if cc == c} for c in ["Q4_K_M", "Q3_K_M"]}
+# per script (six digraphic pairs): native vs romanized mean per-token KL, Q4_K_M / Q3_K_M / Q2_K
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from sol import data as _D  # noqa: E402
+_nat = {a for l, (a, b) in _D.BELEBELE_PAIRS.items() if l != "zho"}; _rom = {b for l, (a, b) in _D.BELEBELE_PAIRS.items() if l != "zho"}
+it2 = pd.read_csv(os.path.join(ROOT, "results", "replication_items.csv.gz"), dtype={"key": str})
+it2 = it2[(it2.src == "belebele") & it2.config.isin(["Q4_K_M", "Q3_K_M", "Q2_K"]) & it2.variant.isin(_nat | _rom)]
+it2["script"] = np.where(it2.variant.isin(_nat), "native", "romanized")
+ab = it2.groupby(["model", "config", "script"]).kl_mean.mean()
+N["M_abs"] = {f"{m}|{c}|{sc}": round(float(v), 3) for (m, c, sc), v in ab.items()}
 for c in ["Q4_K_M", "Q3_K_M"]:
     OUT.append(f"- {c}: {N['M'][c]}; Gemma-4 / Gemma-3 = {N['M'][c]['gemma4-12b'] / N['M'][c]['gemma3-12b']:.1f}")
     N["M"][f"{c}|g4_over_g3"] = round(N["M"][c]["gemma4-12b"] / N["M"][c]["gemma3-12b"], 1)
