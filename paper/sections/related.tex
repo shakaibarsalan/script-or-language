@@ -2,8 +2,7 @@
 \paragraph{Quantization across languages.}
 \citet{marchisio2024quantization} showed that automatic metrics underestimate quantization damage and that non-Latin-script languages are harmed most.
 \citet{marie2025uneven} evaluated post-training quantization for machine translation in 55 languages, including GGUF, and found the largest losses for low-resource languages at 2 bits.
-\citet{soualhi2026tax} reported language-specific collapse of 4-bit edge models and suggested tokenizer fertility as a cause without measuring it.
-\citet{thomas2026lcd} recovered part of the non-English gap with per-language low-rank corrections, and earlier work found that pruning and quantization hurt low-resource languages and rare inputs most \citep{ahia2021doublebind,ogueji2022intriguing}; calibration data drawn from many languages helps pruning \citep{zeng2024mbs}.
+\citet{soualhi2026tax} suggested tokenizer fertility as a cause of language-specific collapse of 4-bit models without measuring it, \citet{thomas2026lcd} recovered part of the non-English gap with per-language low-rank corrections, and earlier work found that pruning and quantization hurt low-resource languages and rare inputs most \citep{ahia2021doublebind,ogueji2022intriguing}; calibration data drawn from many languages helps pruning \citep{zeng2024mbs}.
 \citet{dutta2024accuracy} argued that accuracy hides changes in compressed models and proposed flips and KL divergence as better measures, which we adopt.
 None of these studies hold the language fixed while varying the script.
 
@@ -13,7 +12,7 @@ Our main quantizers use no calibration data (no importance matrix), so that no s
 
 \paragraph{KV-cache compression.}
 KV-cache quantization \citep{liu2024kivi,hooper2024kvquant} and rotation-based outlier removal \citep{ashkboos2024quarot,liu2024spinquant} are evaluated almost only on English benchmarks.
-KV-CoRE \citep{chen2026kvcore} measured low-rank compressibility of KV caches in 16 languages but not quantization, and learned prompt compressors fail outside English \citep{lukauskas2026lost}. Outlier features such as massive activations and attention sinks \citep{sun2024massive,xiao2023sinks} are one possible source of model-specific cache fragility; we do not test this.
+KV-CoRE \citep{chen2026kvcore} measured low-rank compressibility of KV caches in 16 languages but not quantization, and learned prompt compressors fail outside English \citep{lukauskas2026lost}. Massive activations and attention sinks \citep{sun2024massive,xiao2023sinks} may make cache sensitivity model-specific.
 
 \paragraph{Tokenization, script and romanization.}
 Tokenizers need very different numbers of tokens for the same content in different languages \citep{petrov2023unfairness,ahia2023cost,arimbur2026indictokentax}, which affects downstream quality \citep{rust2021tokenizer,zouhar2023noiseless,goldman2024unpacking,schmidt2024tokenization} and has motivated script-fairer tokenizers \citep{limisiewicz2024myte,ahia2024magnet}; it also makes cross-language comparisons depend on the normalization \citep{cotterell2018hard,mielke2019kind}, a dependence our decomposition makes explicit.

@@ -90,7 +90,8 @@ S8 = [("3 original models, 8 languages", "3 models, 8 lang."), ("6 models, 8 lan
 for i_s, (skey, sname) in enumerate(S8):
     for i, (c, cn) in enumerate(CFGS):
         v = R8["A"][f"{skey}|{c}"]
-        L.append(f"{sname if i == 0 else ''} & {cn} & {ci(v['intercept'], v['intercept_ci'])} & {v['wild_p']:.2f} & {ci(v['fe'], v['fe_ci'], sign=False)} & {v['fe_p1']:.2f} \\\\")
+        pf = lambda x: "$<$0.001" if x < 0.001 else (f"{x:.3f}" if x < 0.01 else f"{x:.2f}")  # noqa: E731
+        L.append(f"{sname if i == 0 else ''} & {cn} & {ci(v['intercept'], v['intercept_ci'])} & {pf(v['wild_p'])} & {ci(v['fe'], v['fe_ci'], sign=False)} & {pf(v['fe_p1'])} \\\\")
     L.append(r"\midrule" if i_s < len(S8) - 1 else r"\bottomrule")
 L.append(r"\end{tabular}")
 open(os.path.join(TAB, "no_gemma4.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
