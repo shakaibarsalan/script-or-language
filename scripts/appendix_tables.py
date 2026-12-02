@@ -17,6 +17,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8")
 MODELS = ["llama31-8b", "qwen35-9b", "gemma3-12b", "gemma4-12b"]
+MEAN_MODELS = ["llama31-8b", "qwen35-9b", "gemma3-12b"]  # review round 12: means without Gemma-4 (passage-KL validity rule)
 MNAME = {"llama31-8b": "Llama-3.1", "qwen35-9b": "Qwen3.5", "gemma3-12b": "Gemma-3", "gemma4-12b": "Gemma-4"}
 CFG = ["Q4_K_M", "Q3_K_M", "Q8_0-kvq4_0"]
 CNAME = {"Q4_K_M": r"\qfour", "Q3_K_M": r"\qthree", "Q8_0-kvq4_0": "KV q4\\_0"}
@@ -46,10 +47,10 @@ for c in CFG:
 N = {"rho_main": {}, "rho_flores": {}}
 for s, l in ROWS_MAIN:
     N["rho_main"][f"{s}|{l}"] = {**{f"{m}|Q3_K_M": round(R[(s, l, m, "Q3_K_M")], 2) for m in MODELS},
-                                 **{f"mean|{c}": round(float(np.mean([R[(s, l, m, c)] for m in MODELS])), 2) for c in CFG}}
+                                 **{f"mean|{c}": round(float(np.mean([R[(s, l, m, c)] for m in MEAN_MODELS])), 2) for c in CFG}}
 for l, _ in FLORES:
     N["rho_flores"][l] = {**{f"{m}|Q3_K_M": round(R[("flores", l, m, "Q3_K_M")], 2) for m in MODELS},
-                          **{f"mean|{c}": rev["flores_rho"][f"{l}|{c}"] for c in CFG}}
+                          **{f"mean|{c}": round(float(np.mean([R[("flores", l, m, c)] for m in MEAN_MODELS])), 2) for c in CFG}}
 json.dump(N, open(os.path.join(ROOT, "results", "appendix_numbers.json"), "w", encoding="utf-8"), indent=1)
 
 
@@ -59,7 +60,7 @@ def f2(x):
 
 def rho_table(rows, key, label_fn):
     head = (r"\begin{tabular}{l" + "r" * 7 + "}\n\\toprule\n"
-            r" & \multicolumn{4}{c}{\qthree, per model} & \multicolumn{3}{c}{mean over models} \\" + "\n"
+            r" & \multicolumn{4}{c}{\qthree, per model} & \multicolumn{3}{c}{mean without Gemma-4} \\" + "\n"
             r"\cmidrule(lr){2-5}\cmidrule(lr){6-8}" + "\n"
             " & " + " & ".join(MNAME[m] for m in MODELS) + " & " + " & ".join(CNAME[c] for c in CFG) + r" \\" + "\n\\midrule\n")
     body = ""

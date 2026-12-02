@@ -1,0 +1,414 @@
+{
+ "A": {
+  "4 measured models, 100 passages|Q4_K_M": {
+   "n": 24,
+   "yf": 0.54,
+   "yf_ci": [
+    0.43,
+    1.01
+   ],
+   "y32": 0.76,
+   "y32_ci": [
+    0.65,
+    1.25
+   ]
+  },
+  "4 measured models, 100 passages|Q3_K_M": {
+   "n": 24,
+   "yf": 0.62,
+   "yf_ci": [
+    0.54,
+    0.98
+   ],
+   "y32": 0.84,
+   "y32_ci": [
+    0.75,
+    1.2
+   ]
+  },
+  "3 measured models, 200 passages|Q4_K_M": {
+   "n": 18,
+   "yf": 0.62,
+   "yf_ci": [
+    0.53,
+    0.97
+   ],
+   "y32": 0.84,
+   "y32_ci": [
+    0.73,
+    1.24
+   ]
+  },
+  "3 measured models, 200 passages|Q3_K_M": {
+   "n": 18,
+   "yf": 0.7,
+   "yf_ci": [
+    0.56,
+    1.01
+   ],
+   "y32": 0.93,
+   "y32_ci": [
+    0.76,
+    1.28
+   ]
+  },
+  "6 models imputed, 14 languages|Q4_K_M": {
+   "n": 108,
+   "fe": 0.46,
+   "fe_ci": [
+    0.37,
+    0.55
+   ]
+  },
+  "6 models imputed, 14 languages|Q3_K_M": {
+   "n": 108,
+   "fe": 0.4,
+   "fe_ci": [
+    0.24,
+    0.5
+   ]
+  }
+ },
+ "B": {
+  "Q4_K_M": {
+   "fe": 0.58,
+   "loo": {
+    "llama31-8b": 0.63,
+    "qwen35-9b": 0.55,
+    "gemma3-12b": 0.52,
+    "qwen3-8b": 0.52,
+    "nemo-12b": 0.59,
+    "gemma3-4b": 0.63
+   },
+   "loo_range": [
+    0.52,
+    0.63
+   ],
+   "without_gemma_tokenizer": 0.59,
+   "crossed_ci": [
+    0.28,
+    0.83
+   ],
+   "by_src": {
+    "belebele": 0.73,
+    "dakshina": 0.52
+   },
+   "by_src_ci": {
+    "belebele": [
+     0.64,
+     0.86
+    ],
+    "dakshina": [
+     0.41,
+     0.65
+    ]
+   }
+  },
+  "Q3_K_M": {
+   "fe": 0.52,
+   "loo": {
+    "llama31-8b": 0.48,
+    "qwen35-9b": 0.5,
+    "gemma3-12b": 0.45,
+    "qwen3-8b": 0.57,
+    "nemo-12b": 0.53,
+    "gemma3-4b": 0.58
+   },
+   "loo_range": [
+    0.45,
+    0.58
+   ],
+   "without_gemma_tokenizer": 0.5,
+   "crossed_ci": [
+    0.17,
+    0.84
+   ],
+   "by_src": {
+    "belebele": 0.76,
+    "dakshina": 0.43
+   },
+   "by_src_ci": {
+    "belebele": [
+     0.71,
+     0.81
+    ],
+    "dakshina": [
+     0.28,
+     0.58
+    ]
+   }
+  },
+  "Q8_0-kvq4_0": {
+   "fe": 0.69,
+   "loo": {
+    "llama31-8b": 0.59,
+    "qwen35-9b": 0.66,
+    "gemma3-12b": 0.64,
+    "qwen3-8b": 0.78,
+    "nemo-12b": 0.75,
+    "gemma3-4b": 0.73
+   },
+   "loo_range": [
+    0.59,
+    0.78
+   ],
+   "without_gemma_tokenizer": 0.66,
+   "crossed_ci": [
+    0.2,
+    1.09
+   ],
+   "by_src": {
+    "belebele": 0.97,
+    "dakshina": 0.59
+   },
+   "by_src_ci": {
+    "belebele": [
+     0.93,
+     1.01
+    ],
+    "dakshina": [
+     0.47,
+     0.72
+    ]
+   }
+  }
+ },
+ "C": {
+  "Q4_K_M": {
+   "n": 24,
+   "mean_y": 0.19,
+   "by_model": {
+    "nemo-12b": 7,
+    "gemma3-12b": 7,
+    "gemma3-4b": 7,
+    "qwen35-9b": 3
+   }
+  },
+  "Q3_K_M": {
+   "n": 24,
+   "mean_y": 0.25,
+   "by_model": {
+    "nemo-12b": 7,
+    "gemma3-12b": 7,
+    "gemma3-4b": 7,
+    "qwen35-9b": 3
+   }
+  },
+  "Q8_0-kvq4_0": {
+   "n": 24,
+   "mean_y": 0.21,
+   "by_model": {
+    "nemo-12b": 7,
+    "gemma3-12b": 7,
+    "gemma3-4b": 7,
+    "qwen35-9b": 3
+   }
+  }
+ },
+ "D": {
+  "llama31-8b": {
+   "q8_vs_bf16_metal": {
+    "nat": 0.3,
+    "rom": 0.8,
+    "n": 374
+   },
+   "q8_metal_vs_cuda": {
+    "nat": 0.0,
+    "rom": 0.5,
+    "n": 372
+   },
+   "q4_vs_q8_metal": {
+    "nat": 4.5,
+    "rom": 17.5,
+    "n": 378
+   },
+   "q3_vs_q8_metal": {
+    "nat": 9.8,
+    "rom": 26.7,
+    "n": 378
+   }
+  },
+  "qwen35-9b": {
+   "q8_vs_bf16_metal": {
+    "nat": 0.7,
+    "rom": 0.9,
+    "n": 560
+   },
+   "q8_metal_vs_cuda": {
+    "nat": 0.2,
+    "rom": 1.3,
+    "n": 552
+   },
+   "q4_vs_q8_metal": {
+    "nat": 4.3,
+    "rom": 14.2,
+    "n": 555
+   },
+   "q3_vs_q8_metal": {
+    "nat": 5.9,
+    "rom": 21.3,
+    "n": 555
+   }
+  }
+ },
+ "E": {
+  "Q4_K_M": {
+   "by_model": {
+    "gemma3-12b": {
+     "nat": 0.5,
+     "rom": 1.1,
+     "diff": 0.6
+    },
+    "gemma3-4b": {
+     "nat": 2.2,
+     "rom": 1.6,
+     "diff": -0.5
+    },
+    "gemma4-12b": {
+     "nat": 1.9,
+     "rom": 1.0,
+     "diff": -0.9
+    },
+    "llama31-8b": {
+     "nat": 3.0,
+     "rom": 1.5,
+     "diff": -1.5
+    },
+    "nemo-12b": {
+     "nat": 0.9,
+     "rom": 1.7,
+     "diff": 0.8
+    },
+    "qwen3-8b": {
+     "nat": 0.8,
+     "rom": 0.8,
+     "diff": 0.1
+    },
+    "qwen35-9b": {
+     "nat": 2.5,
+     "rom": 2.1,
+     "diff": -0.4
+    }
+   },
+   "diff_range": [
+    -1.5,
+    0.8
+   ]
+  },
+  "Q3_K_M": {
+   "by_model": {
+    "gemma3-12b": {
+     "nat": 3.0,
+     "rom": 4.1,
+     "diff": 1.1
+    },
+    "gemma3-4b": {
+     "nat": 5.3,
+     "rom": 5.4,
+     "diff": 0.1
+    },
+    "gemma4-12b": {
+     "nat": 3.4,
+     "rom": 6.0,
+     "diff": 2.6
+    },
+    "llama31-8b": {
+     "nat": 5.2,
+     "rom": 3.4,
+     "diff": -1.7
+    },
+    "nemo-12b": {
+     "nat": 4.9,
+     "rom": 3.1,
+     "diff": -1.8
+    },
+    "qwen3-8b": {
+     "nat": 5.7,
+     "rom": 4.3,
+     "diff": -1.4
+    },
+    "qwen35-9b": {
+     "nat": 3.7,
+     "rom": 5.6,
+     "diff": 1.8
+    }
+   },
+   "diff_range": [
+    -1.8,
+    2.6
+   ]
+  }
+ },
+ "F": {
+  "Q4_K_M": {
+   "rho_excl_sinhala_mean": -0.29,
+   "n_points": 30,
+   "flores": {
+    "ace": -0.66,
+    "arb": -0.47,
+    "bjn": -0.52,
+    "kas": 0.27,
+    "knc": -0.16,
+    "min": -0.64,
+    "taq": -0.46
+   }
+  },
+  "Q3_K_M": {
+   "rho_excl_sinhala_mean": -0.23,
+   "n_points": 30,
+   "flores": {
+    "ace": -0.7,
+    "arb": -0.31,
+    "bjn": -0.61,
+    "kas": 0.25,
+    "knc": -0.13,
+    "min": -0.71,
+    "taq": -0.34
+   }
+  },
+  "Q8_0-kvq4_0": {
+   "rho_excl_sinhala_mean": -0.3,
+   "n_points": 30,
+   "flores": {
+    "ace": -0.48,
+    "arb": -0.58,
+    "bjn": -0.45,
+    "kas": 0.24,
+    "knc": -0.16,
+    "min": -0.5,
+    "taq": -0.44
+   }
+  },
+  "flores_q3": {
+   "fe_slope_used": 0.83,
+   "ace": {
+    "rho": -0.7,
+    "rho_adj": -0.65
+   },
+   "arb": {
+    "rho": -0.31,
+    "rho_adj": -0.39
+   },
+   "bjn": {
+    "rho": -0.61,
+    "rho_adj": -0.53
+   },
+   "kas": {
+    "rho": 0.25,
+    "rho_adj": 0.28
+   },
+   "knc": {
+    "rho": -0.13,
+    "rho_adj": -0.11
+   },
+   "min": {
+    "rho": -0.71,
+    "rho_adj": -0.62
+   },
+   "taq": {
+    "rho": -0.34,
+    "rho_adj": -0.11
+   }
+  }
+ }
+}

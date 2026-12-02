@@ -137,3 +137,23 @@ for name, met, est, key in rows:
 L += [r"\bottomrule", r"\end{tabular}"]
 open(os.path.join(TAB, "headline.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 print("wrote headline.tex")
+
+# ---- review round 12: FLORES token ratios (all four original models) with rho means WITHOUT Gemma-4
+E3, R12 = R("estimand_r3.json"), R("round12.json")
+FNAME = {"ace": "Acehnese (Arab / Latn$^\\ast$)", "bjn": "Banjar (Arab / Latn$^\\ast$)", "min": "Minangkabau (Arab / Latn$^\\ast$)",
+         "knc": "Kanuri (Arab / Latn)", "kas": "Kashmiri (Arab / Deva)", "taq": "Tamasheq (Tfng / Latn)", "arb": "Arabic (Arab / Latn)"}
+ORIG4 = ["llama31-8b", "qwen35-9b", "gemma3-12b", "gemma4-12b"]
+L = [r"\begin{tabular}{lccccrr}", r"\toprule",
+     r"Pair & Llama-3.1 & Qwen3.5 & Gemma-3 & Gemma-4 & $\rho$ & $\rho$ adj. \\", r"\midrule"]
+for l in ["ace", "bjn", "min", "knc", "kas", "taq", "arb"]:
+    tr = E3["flores"][l]["tok_ratio"]; v = R12["F"]["flores_q3"][l]
+    L.append(f"{FNAME[l]} & " + " & ".join(f"{tr[m]:.2f}" for m in ORIG4) + f" & {v['rho']:+.2f} & {v['rho_adj']:+.2f} \\\\")
+L += [r"\bottomrule", r"\end{tabular}"]
+open(os.path.join(TAB, "flores_tokens_r12.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+print("wrote flores_tokens_r12.tex")
+
+# ---- review round 12: Table "flips by language" with a symbol instead of bold for "native needs more tokens"
+import re  # noqa: E402
+src = open(os.path.join(TAB, "flips_by_language.tex"), encoding="utf-8").read()
+open(os.path.join(TAB, "flips_by_language_r12.tex"), "w", encoding="utf-8").write(re.sub(r"\\textbf\{([0-9.]+)\}", r"\1$^\\dagger$", src))
+print("wrote flips_by_language_r12.tex")

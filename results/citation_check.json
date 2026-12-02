@@ -240,6 +240,21 @@
   "OK"
  ],
  [
+  "gao2020pile",
+  "arXiv:2101.00027",
+  "OK"
+ ],
+ [
+  "madhani2023bhasha",
+  "arXiv:2305.15814",
+  "OK"
+ ],
+ [
+  "provilkov2020bpedropout",
+  "arXiv:1910.13267",
+  "OK"
+ ],
+ [
   "waskito2026multilinguality",
   "https://aclanthology.org/2026.findings-aacl.9/",
   200
@@ -287,7 +302,7 @@
  [
   "qwen35card",
   "https://huggingface.co/Qwen/Qwen3.5-9B",
-  200
+  "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur"
  ],
  [
   "llamacpp21394",
