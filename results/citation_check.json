@@ -255,6 +255,21 @@
   "OK"
  ],
  [
+  "ali2024tokenizer",
+  "arXiv:2310.08754",
+  "OK"
+ ],
+ [
+  "dettmers2023kbit",
+  "arXiv:2212.09720",
+  "OK"
+ ],
+ [
+  "minixhofer2024zett",
+  "arXiv:2405.07883",
+  "OK"
+ ],
+ [
   "waskito2026multilinguality",
   "https://aclanthology.org/2026.findings-aacl.9/",
   200
@@ -302,7 +317,7 @@
  [
   "qwen35card",
   "https://huggingface.co/Qwen/Qwen3.5-9B",
-  "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur"
+  200
  ],
  [
   "llamacpp21394",

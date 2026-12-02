@@ -1,8 +1,7 @@
-"""Figure 1 (review round 11): native/romanized KL ratio vs token ratio at Q3_K_M, one panel per model.
+"""Figure 1 (review rounds 11 and 13): native/romanized KL ratio vs token ratio at Q4_K_M, one panel per model.
 
 Reads results/robustness_r3_points.csv (top-32 KL; one point per model, language and dataset; written by
-robustness_r3.py). Six models pass the passage-KL validity rule; Gemma-4 (excluded from passage-level estimates,
-Appendix E) is drawn in grey in the last panel for reference. Per panel: dashed slope-1 line through the origin (the per-model
+robustness_r3.py). The six models that pass the passage-KL validity rule (Gemma-4 is not drawn). Per panel: dashed slope-1 line through the origin (the per-model
 least-squares fit is recorded in the json but not drawn). Writes paper/figures/crossover_panels.pdf and
 results/fig_crossover_r11.json.
   uv run --with numpy --with pandas --with matplotlib python -I scripts/fig_crossover_r11.py
@@ -18,9 +17,9 @@ import pandas as pd  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = pd.read_csv(os.path.join(ROOT, "results", "robustness_r3_points.csv"))
-P = P[P.config == "Q3_K_M"].copy()
+P = P[(P.config == "Q4_K_M") & (P.model != "gemma4-12b")].copy()  # round 13: Q4_K_M (headline config), six valid models
 P["lx"], P["ly"] = P.x / np.log(2), P.y / np.log(2)
-ORDER = ["llama31-8b", "qwen3-8b", "qwen35-9b", "nemo-12b", "gemma3-12b", "gemma3-4b", "gemma4-12b"]
+ORDER = ["llama31-8b", "qwen3-8b", "qwen35-9b", "nemo-12b", "gemma3-12b", "gemma3-4b"]
 NAME = {"llama31-8b": "Llama-3.1-8B", "qwen3-8b": "Qwen3-8B", "qwen35-9b": "Qwen3.5-9B", "nemo-12b": "Mistral-Nemo-12B",
         "gemma3-12b": "Gemma-3-12B", "gemma3-4b": "Gemma-3-4B", "gemma4-12b": "Gemma-4-12B (excluded)"}
 plt.rcParams.update({"font.size": 7.5})
@@ -44,7 +43,7 @@ for ax, m in zip(axs.flat, ORDER):
     ax.axhline(0, color="0.85", lw=0.5); ax.axvline(0, color="0.85", lw=0.5)
     ax.set_title(NAME[m], fontsize=6.5)
     N[m] = {"slope": round(float(b), 2), "intercept_log2": round(float(a), 2), "n": int(len(z))}
-ax = axs.flat[-1]; ax.axis("off")
+axs.flat[-2].axis("off"); ax = axs.flat[-1]; ax.axis("off")
 ax.scatter([], [], s=14, color="C0", label="Belebele"); ax.scatter([], [], s=14, facecolors="none", edgecolors="C0", label="Dakshina (italic labels)\nlabels: isolated points only")
 ax.plot([], [], color="grey", ls="--", lw=0.7, label="slope 1 (KL ratio = token ratio)");
 ax.legend(loc="center", frameon=False, fontsize=6)
@@ -53,7 +52,8 @@ for a_ in axs[1, :3]:
     a_.set_xlabel("log$_2$ token ratio (nat./rom.)")
 for a_ in axs[:, 0]:
     a_.set_ylabel("log$_2$ KL ratio (nat./rom.)")
-axs[0, 3].set_xlabel("log$_2$ token ratio (nat./rom.)"); axs[0, 3].xaxis.set_tick_params(labelbottom=True)
+for a_ in (axs[0, 2], axs[0, 3]):
+    a_.set_xlabel("log$_2$ token ratio (nat./rom.)"); a_.xaxis.set_tick_params(labelbottom=True)
 fig.tight_layout(pad=0.3, w_pad=0.2, h_pad=0.4)
 fig.savefig(os.path.join(ROOT, "paper", "figures", "crossover_panels.pdf")); plt.close(fig)
 json.dump(N, open(os.path.join(ROOT, "results", "fig_crossover_r11.json"), "w", encoding="utf-8"), indent=1)

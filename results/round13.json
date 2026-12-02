@@ -1,0 +1,106 @@
+{
+ "A": {
+  "Q4_K_M": {
+   "n": 108,
+   "fe_language": 0.58,
+   "fe_twoway": 0.54,
+   "fe_twoway_ci": [
+    0.26,
+    0.66
+   ]
+  },
+  "Q3_K_M": {
+   "n": 108,
+   "fe_language": 0.52,
+   "fe_twoway": 0.52,
+   "fe_twoway_ci": [
+    0.21,
+    0.66
+   ]
+  },
+  "Q8_0-kvq4_0": {
+   "n": 108,
+   "fe_language": 0.69,
+   "fe_twoway": 0.58,
+   "fe_twoway_ci": [
+    0.34,
+    0.71
+   ]
+  }
+ },
+ "B": {
+  "Q4_K_M": {
+   "tokens": {
+    "pooled_slope": 0.88,
+    "pooled_r2": 0.58,
+    "fe_slope": 0.58,
+    "fe_ci": [
+     0.46,
+     0.68
+    ]
+   },
+   "information": {
+    "pooled_slope": 1.49,
+    "pooled_r2": 0.12,
+    "fe_slope": 0.16,
+    "fe_ci": [
+     -0.45,
+     0.56
+    ]
+   },
+   "corr_x_xi": 0.05
+  },
+  "Q3_K_M": {
+   "tokens": {
+    "pooled_slope": 0.83,
+    "pooled_r2": 0.53,
+    "fe_slope": 0.52,
+    "fe_ci": [
+     0.34,
+     0.64
+    ]
+   },
+   "information": {
+    "pooled_slope": 1.48,
+    "pooled_r2": 0.12,
+    "fe_slope": 0.23,
+    "fe_ci": [
+     -0.44,
+     0.64
+    ]
+   },
+   "corr_x_xi": 0.05
+  },
+  "Q8_0-kvq4_0": {
+   "tokens": {
+    "pooled_slope": 0.98,
+    "pooled_r2": 0.58,
+    "fe_slope": 0.69,
+    "fe_ci": [
+     0.53,
+     0.82
+    ]
+   },
+   "information": {
+    "pooled_slope": 1.26,
+    "pooled_r2": 0.07,
+    "fe_slope": -0.06,
+    "fe_ci": [
+     -1.07,
+     0.57
+    ]
+   },
+   "corr_x_xi": 0.05
+  }
+ },
+ "C": {
+  "slope_used": 0.52,
+  "ace": -0.54,
+  "arb": -0.54,
+  "bjn": -0.37,
+  "kas": 0.32,
+  "knc": -0.06,
+  "min": -0.46,
+  "taq": 0.31
+ }
+}
