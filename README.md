@@ -31,7 +31,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 3. **Analyse:** see the next section.
 
 ## Reproduce every number in the paper from the released results
-No GPU is needed. Download `results_items.zip` from this repository's v1.0 release page, then run, from the repository root:
+No GPU is needed. Download `results_items.zip` from this repository's latest release page (v1.1 adds runs 9 and 10), then run, from the repository root:
 ```
 pip install numpy pandas scipy statsmodels matplotlib tabulate
 unzip results_items.zip -d results/raw

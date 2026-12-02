@@ -205,6 +205,31 @@
   "OK"
  ],
  [
+  "sun2024massive",
+  "arXiv:2402.17762",
+  "OK"
+ ],
+ [
+  "xiao2023sinks",
+  "arXiv:2309.17453",
+  "OK"
+ ],
+ [
+  "tang2024neurons",
+  "arXiv:2402.16438",
+  "OK"
+ ],
+ [
+  "purkayastha2023romanization",
+  "arXiv:2304.08865",
+  "OK"
+ ],
+ [
+  "li2024evaluating",
+  "arXiv:2402.18158",
+  "OK"
+ ],
+ [
   "waskito2026multilinguality",
   "https://aclanthology.org/2026.findings-aacl.9/",
   200
@@ -212,7 +237,7 @@
  [
   "faheem2026umirage",
   "https://doi.org/10.18653/v1/2026.abjadnlp-1.55",
-  200
+  "<urlopen error EOF occurred in violation of protocol (_ssl.c"
  ],
  [
   "faheem2026umirage",
@@ -262,7 +287,7 @@
  [
   "husain2024romansetu",
   "https://doi.org/10.18653/v1/2024.acl-long.833",
-  200
+  "<urlopen error EOF occurred in violation of protocol (_ssl.c"
  ],
  [
   "husain2024romansetu",
@@ -277,6 +302,6 @@
  [
   "mistralnemo",
   "https://mistral.ai/news/mistral-nemo",
-  200
+  "<urlopen error EOF occurred in violation of protocol (_ssl.c"
  ]
 ]

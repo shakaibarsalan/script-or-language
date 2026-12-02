@@ -1,0 +1,14 @@
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{5}{c}{Reference NLL per token (nats)} & \multicolumn{2}{c}{Passage KL / token, \qfour} & \multicolumn{2}{c}{Answer KL, \qfour} \\
+Model & Bel.\ eng & Bel.\ nat & Bel.\ rom & Dak.\ nat & Dak.\ rom & nat & rom & nat & rom \\
+\midrule
+Llama-3.1 & 2.63 & 1.38 & 4.37 & 1.25 & 5.47 & 0.031 & 0.043 & 0.059 & 0.041 \\
+Qwen3.5 & 3.12 & 2.60 & 4.94 & 3.45 & 7.78 & 0.076 & 0.085 & 0.032 & 0.048 \\
+Gemma-3 & 3.80 & 3.90 & 5.45 & 4.31 & 6.49 & 0.125 & 0.174 & 0.149 & 0.437 \\
+Gemma-4 & 5.67 & 7.25 & 8.57 & 11.46 & 11.36 & 0.916 & 1.084 & 0.187 & 0.451 \\
+Qwen3-8B & 2.96 & 1.61 & 4.97 & 1.92 & 7.02 & 0.054 & 0.081 & 0.156 & 0.200 \\
+Mistral-Nemo & 2.55 & 1.67 & 4.69 & 2.20 & 5.96 & 0.035 & 0.044 & 0.043 & 0.031 \\
+Gemma-3-4B & 4.25 & 4.53 & 6.39 & 5.60 & 7.61 & 0.259 & 0.279 & 0.849 & 1.465 \\
+\bottomrule
+\end{tabular}

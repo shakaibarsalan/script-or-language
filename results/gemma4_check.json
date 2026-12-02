@@ -1,0 +1,318 @@
+{
+ "llama31-8b|nll_ref": {
+  "belebele|eng": 2.628266630017148,
+  "belebele|nat": 1.377466610188521,
+  "belebele|rom": 4.367977532326334,
+  "flores|nat": 3.3130228814958365,
+  "flores|rom": 5.16326435037012,
+  "dakshina|nat": 1.2546662667565158,
+  "dakshina|rom": 5.470556849505332
+ },
+ "llama31-8b|Q4_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.018530389823294524,
+  "answer_kl_mean": 0.023748283424525774,
+  "spearman_passage_vs_answer": 0.09334407353950372
+ },
+ "llama31-8b|Q4_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.03145767646508308,
+  "answer_kl_mean": 0.05904201519347668,
+  "spearman_passage_vs_answer": 0.1689539829671189
+ },
+ "llama31-8b|Q4_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.04325837614012406,
+  "answer_kl_mean": 0.041061397115387525,
+  "spearman_passage_vs_answer": 0.16463883157133274
+ },
+ "llama31-8b|Q3_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.061681808306545495,
+  "answer_kl_mean": 0.05721796160536767,
+  "spearman_passage_vs_answer": 0.07869176689057815
+ },
+ "llama31-8b|Q3_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.11673328647615396,
+  "answer_kl_mean": 0.1371298608393478,
+  "spearman_passage_vs_answer": 0.2144322107016736
+ },
+ "llama31-8b|Q3_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.14171185006357992,
+  "answer_kl_mean": 0.10137168946308553,
+  "spearman_passage_vs_answer": 0.1755245492796798
+ },
+ "qwen35-9b|nll_ref": {
+  "belebele|eng": 3.120336742544425,
+  "belebele|nat": 2.6031265107481514,
+  "belebele|rom": 4.937221990090832,
+  "flores|nat": 4.221992378799654,
+  "flores|rom": 7.270616060689333,
+  "dakshina|nat": 3.45174383675086,
+  "dakshina|rom": 7.77682708524433
+ },
+ "qwen35-9b|Q4_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.052877705135432336,
+  "answer_kl_mean": 0.013636306843517043,
+  "spearman_passage_vs_answer": 0.06699263832593215
+ },
+ "qwen35-9b|Q4_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.07621313625108223,
+  "answer_kl_mean": 0.03200726498637127,
+  "spearman_passage_vs_answer": 0.024471643831609463
+ },
+ "qwen35-9b|Q4_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.08478228942263297,
+  "answer_kl_mean": 0.04847914575637222,
+  "spearman_passage_vs_answer": 0.08941713421001661
+ },
+ "qwen35-9b|Q3_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.12701305553501668,
+  "answer_kl_mean": 0.09639946828649422,
+  "spearman_passage_vs_answer": -0.016365769485657572
+ },
+ "qwen35-9b|Q3_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.19091066647720906,
+  "answer_kl_mean": 0.20389605972875333,
+  "spearman_passage_vs_answer": 0.014094484907868694
+ },
+ "qwen35-9b|Q3_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.21816774884504403,
+  "answer_kl_mean": 0.2116320331566482,
+  "spearman_passage_vs_answer": 0.055998678440992905
+ },
+ "gemma3-12b|nll_ref": {
+  "belebele|eng": 3.803327060876332,
+  "belebele|nat": 3.896701035971813,
+  "belebele|rom": 5.448573671350239,
+  "flores|nat": 4.98487613658858,
+  "flores|rom": 6.107703992969363,
+  "dakshina|nat": 4.30769691904655,
+  "dakshina|rom": 6.49114291168646
+ },
+ "gemma3-12b|Q4_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.09079860266639071,
+  "answer_kl_mean": 0.046192405328470736,
+  "spearman_passage_vs_answer": -0.012953712960589942
+ },
+ "gemma3-12b|Q4_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.12505580142380562,
+  "answer_kl_mean": 0.14879200767008116,
+  "spearman_passage_vs_answer": 0.0951898277891586
+ },
+ "gemma3-12b|Q4_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.17362367235071932,
+  "answer_kl_mean": 0.43731625867303187,
+  "spearman_passage_vs_answer": -0.10922595187464117
+ },
+ "gemma3-12b|Q3_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.22238967283667607,
+  "answer_kl_mean": 0.13720415347592338,
+  "spearman_passage_vs_answer": 0.023182447961594643
+ },
+ "gemma3-12b|Q3_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.3300784178660414,
+  "answer_kl_mean": 0.3979771651573621,
+  "spearman_passage_vs_answer": 0.09859841188922898
+ },
+ "gemma3-12b|Q3_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.42683381248058416,
+  "answer_kl_mean": 1.0206675565966592,
+  "spearman_passage_vs_answer": -0.07928589888863953
+ },
+ "gemma4-12b|nll_ref": {
+  "belebele|eng": 5.665106350510069,
+  "belebele|nat": 7.254282189077577,
+  "belebele|rom": 8.574467270636408,
+  "flores|nat": 10.753207112338263,
+  "flores|rom": 11.177986369208146,
+  "dakshina|nat": 11.459182136063832,
+  "dakshina|rom": 11.360090082341975
+ },
+ "gemma4-12b|Q4_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.48581813667197987,
+  "answer_kl_mean": 0.054046093462556066,
+  "spearman_passage_vs_answer": 0.03219294537384653
+ },
+ "gemma4-12b|Q4_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.9156718775615937,
+  "answer_kl_mean": 0.18654658957397424,
+  "spearman_passage_vs_answer": 0.15344636446387608
+ },
+ "gemma4-12b|Q4_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 1.0839821900341453,
+  "answer_kl_mean": 0.45102693728903664,
+  "spearman_passage_vs_answer": 0.06311907552258031
+ },
+ "gemma4-12b|Q3_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 1.1850842943650177,
+  "answer_kl_mean": 0.1104591148420341,
+  "spearman_passage_vs_answer": 0.039411916920285464
+ },
+ "gemma4-12b|Q3_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 1.981216721521438,
+  "answer_kl_mean": 0.30274838549489047,
+  "spearman_passage_vs_answer": 0.15129508944531836
+ },
+ "gemma4-12b|Q3_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 2.0994954782494695,
+  "answer_kl_mean": 0.7738779796450231,
+  "spearman_passage_vs_answer": 0.0008232170203219068
+ },
+ "qwen3-8b|nll_ref": {
+  "belebele|eng": 2.9616301488361128,
+  "belebele|nat": 1.6143554611260236,
+  "belebele|rom": 4.972987953325321,
+  "flores|nat": 4.415608147448236,
+  "flores|rom": 6.669854358619466,
+  "dakshina|nat": 1.9209983962879835,
+  "dakshina|rom": 7.021997840165415
+ },
+ "qwen3-8b|Q4_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.039911062181161965,
+  "answer_kl_mean": 0.0431012519280921,
+  "spearman_passage_vs_answer": -0.04570208298182598
+ },
+ "qwen3-8b|Q4_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.054167313711597886,
+  "answer_kl_mean": 0.15610987576141083,
+  "spearman_passage_vs_answer": 0.01928042747043805
+ },
+ "qwen3-8b|Q4_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.08142827456773898,
+  "answer_kl_mean": 0.1996589062450307,
+  "spearman_passage_vs_answer": -0.10099634876893085
+ },
+ "qwen3-8b|Q3_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.14506122585535913,
+  "answer_kl_mean": 0.17117305974164934,
+  "spearman_passage_vs_answer": 0.004175132960131477
+ },
+ "qwen3-8b|Q3_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.19715458270546027,
+  "answer_kl_mean": 0.44656536382183504,
+  "spearman_passage_vs_answer": 0.01768335951046629
+ },
+ "qwen3-8b|Q3_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.2847417728382813,
+  "answer_kl_mean": 0.529974931261847,
+  "spearman_passage_vs_answer": -0.10464147425719494
+ },
+ "nemo-12b|nll_ref": {
+  "belebele|eng": 2.548304468263998,
+  "belebele|nat": 1.6741944014857404,
+  "belebele|rom": 4.688345415711425,
+  "flores|nat": 4.037196154164629,
+  "flores|rom": 6.012681378491215,
+  "dakshina|nat": 2.2034933615732926,
+  "dakshina|rom": 5.958225728584235
+ },
+ "nemo-12b|Q4_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.022215997438605313,
+  "answer_kl_mean": 0.014568729329507408,
+  "spearman_passage_vs_answer": -0.006965266701925823
+ },
+ "nemo-12b|Q4_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.034886965035587164,
+  "answer_kl_mean": 0.0430147809805511,
+  "spearman_passage_vs_answer": 0.2225592434535642
+ },
+ "nemo-12b|Q4_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.043764236813576766,
+  "answer_kl_mean": 0.030656355177087227,
+  "spearman_passage_vs_answer": 0.09251287645115369
+ },
+ "nemo-12b|Q3_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.0707749057273747,
+  "answer_kl_mean": 0.06447659257915939,
+  "spearman_passage_vs_answer": 0.036046946031806346
+ },
+ "nemo-12b|Q3_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.12763041985444445,
+  "answer_kl_mean": 0.18835771897757675,
+  "spearman_passage_vs_answer": 0.181950244390449
+ },
+ "nemo-12b|Q3_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.14851998446309486,
+  "answer_kl_mean": 0.10898192727432603,
+  "spearman_passage_vs_answer": 0.13777739871632466
+ },
+ "gemma3-4b|nll_ref": {
+  "belebele|eng": 4.252719872641354,
+  "belebele|nat": 4.525756380158448,
+  "belebele|rom": 6.39470115153877,
+  "flores|nat": 5.617410157011744,
+  "flores|rom": 7.283765162493976,
+  "dakshina|nat": 5.6017956178223995,
+  "dakshina|rom": 7.609137892027866
+ },
+ "gemma3-4b|Q4_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.1238894715918797,
+  "answer_kl_mean": 0.29219289276411337,
+  "spearman_passage_vs_answer": -0.07275484636142646
+ },
+ "gemma3-4b|Q4_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.2588446279809699,
+  "answer_kl_mean": 0.8488933137102403,
+  "spearman_passage_vs_answer": 0.1892863713137237
+ },
+ "gemma3-4b|Q4_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.27928150264637003,
+  "answer_kl_mean": 1.4652913900903097,
+  "spearman_passage_vs_answer": -0.11497022741499019
+ },
+ "gemma3-4b|Q3_K_M|eng": {
+  "n": 488,
+  "passage_kl_per_token": 0.2994220493426988,
+  "answer_kl_mean": 0.8674445885713463,
+  "spearman_passage_vs_answer": -0.03802299389889929
+ },
+ "gemma3-4b|Q3_K_M|nat": {
+  "n": 3904,
+  "passage_kl_per_token": 0.660238300758759,
+  "answer_kl_mean": 1.9359502117285947,
+  "spearman_passage_vs_answer": 0.18934625181795803
+ },
+ "gemma3-4b|Q3_K_M|rom": {
+  "n": 2928,
+  "passage_kl_per_token": 0.6814024649119959,
+  "answer_kl_mean": 2.5710264771097937,
+  "spearman_passage_vs_answer": -0.03147863212187257
+ },
+ "uniform_nll_gemma_vocab": 12.48
+}

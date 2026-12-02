@@ -55,23 +55,42 @@ def http_status(url):
 report = []
 arx = {k: field(b, "eprint") for k, b in entries.items() if field(b, "eprint")}
 if arx:
-    url = "https://export.arxiv.org/api/query?id_list=" + ",".join(arx.values()) + "&max_results=50"
-    data = None
-    for attempt in range(5):  # the arXiv API rate-limits (HTTP 429/503): wait and retry instead of crashing
-        try:
-            data = urllib.request.urlopen(url, timeout=90).read()
-            break
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or attempt == 4:
-                raise
-            wait = 30 * (attempt + 1)
-            print(f"arXiv API busy (HTTP {e.code}); retrying in {wait} s ...")
-            time.sleep(wait)
-    ns = {"a": "http://www.w3.org/2005/Atom"}
     got = {}
-    for e in ET.fromstring(data).findall("a:entry", ns):
-        i = e.find("a:id", ns).text.split("/abs/")[-1].split("v")[0]
-        got[i] = " ".join(e.find("a:title", ns).text.split())
+    ids = list(arx.values())
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    for b0 in range(0, len(ids), 40):  # the API returns at most max_results entries per query: batch the ids
+        url = "https://export.arxiv.org/api/query?id_list=" + ",".join(ids[b0:b0 + 40]) + "&max_results=50"
+        data = None
+        for attempt in range(5):  # the arXiv API rate-limits (HTTP 429/503): wait and retry instead of crashing
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (citation check)"})
+                data = urllib.request.urlopen(req, timeout=90).read()
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 403:  # API refused this client: fall back to the abstract pages below
+                    break
+                if e.code not in (429, 503) or attempt == 4:
+                    raise
+                wait = 30 * (attempt + 1)
+                print(f"arXiv API busy (HTTP {e.code}); retrying in {wait} s ...")
+                time.sleep(wait)
+        if data:
+            for e in ET.fromstring(data).findall("a:entry", ns):
+                i = e.find("a:id", ns).text.split("/abs/")[-1].split("v")[0]
+                got[i] = " ".join(e.find("a:title", ns).text.split())
+    for i in ids:  # fallback: citation_title meta tag of https://arxiv.org/abs/<id>
+        if i in got:
+            continue
+        req = urllib.request.Request(f"https://arxiv.org/abs/{i}", headers={"User-Agent": "Mozilla/5.0 (citation check)"})
+        try:
+            html_ = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+            m = re.search(r'<meta name="citation_title" content="(.*?)"', html_)
+            if m:
+                import html as _h
+                got[i] = " ".join(_h.unescape(m.group(1)).split())
+        except Exception as e:  # noqa: BLE001
+            print(f"arXiv abs page {i}: {e}")
+        time.sleep(1)
     for k, i in arx.items():
         bt = field(entries[k], "title")
         ok = i in got and re.sub(r"\W", "", got[i].lower()) == re.sub(r"\W", "", (bt or "").replace("\\&", "&").lower())

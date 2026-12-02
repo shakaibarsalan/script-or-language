@@ -40,13 +40,15 @@ open(os.path.join(TAB, "primary_estimand.tex"), "w", encoding="utf-8").write("\n
 # answer flips at equal reference margin, per model, Q4_K_M and Q3_K_M
 NAME = {"llama31-8b": "Llama-3.1", "qwen35-9b": "Qwen3.5", "gemma3-12b": "Gemma-3", "gemma4-12b": "Gemma-4",
         "qwen3-8b": "Qwen3-8B", "nemo-12b": "Mistral-Nemo", "gemma3-4b": "Gemma-3-4B"}
-L = [r"\begin{tabular}{llcccc}", r"\toprule",
-     r"Config & Model & Raw nat / rom (\%) & Standardized nat / rom (\%) & Ratio [CI] & Odds ratio at equal margin [CI] \\", r"\midrule"]
+L = [r"\begin{tabular}{llccccc}", r"\toprule",
+     r"Config & Model & Raw nat / rom (\%) & Standardized nat / rom (\%) & Ratio [CI] & OR, prob.\ margin [CI] & OR, log-odds margin [CI] \\", r"\midrule"]
 for c, cn in [("Q4_K_M", r"\qfour"), ("Q3_K_M", r"\qthree")]:
     for i, m in enumerate(NAME):
         v = F[f"all six pairs|{c}|{m}"]
         sp = v["condlogit_spline"]
         sp_txt = f"{sp['or_equal_margin']:.2f} [{sp['or_ci'][0]:.2f}, {sp['or_ci'][1]:.2f}]" if sp else "--"
+        lo = F.get(f"logodds|{c}|{m}")
+        sp_txt += " & " + (f"{lo['or_equal_margin']:.2f} [{lo['or_ci'][0]:.2f}, {lo['or_ci'][1]:.2f}]" if lo else "--")
         L.append(f"{cn if i == 0 else ''} & {NAME[m]} & {v['raw'][0]:.1f} / {v['raw'][1]:.1f} & {v['std'][0]:.1f} / {v['std'][1]:.1f} & "
                  f"{v['ratio']:.1f} [{v['ratio_ci'][0]:.1f}, {v['ratio_ci'][1]:.1f}] & {sp_txt} \\\\")
     L.append(r"\midrule" if c == "Q4_K_M" else r"\bottomrule")
@@ -79,3 +81,41 @@ for m in NAME:
 L += [r"\bottomrule", r"\end{tabular}"]
 open(os.path.join(TAB, "abs_kl.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 print("wrote abs_kl.tex")
+
+# ---- review round 8: estimates without Gemma-4, Gemma-4 check, accuracy drops with CIs
+R8, G4 = R("round8.json"), R("gemma4_check.json")
+L = [r"\begin{tabular}{llcccc}", r"\toprule",
+     r"Set & Config & Intercept $a$ [CI] & Wild $p$ & Slope, language FE [CI] & Wild $p$ (FE slope $=1$) \\", r"\midrule"]
+S8 = [("3 original models, 8 languages", "3 models, 8 lang."), ("6 models, 8 languages", "6 models, 8 lang."), ("6 models, 14 languages", "6 models, 14 lang.")]
+for i_s, (skey, sname) in enumerate(S8):
+    for i, (c, cn) in enumerate(CFGS):
+        v = R8["A"][f"{skey}|{c}"]
+        L.append(f"{sname if i == 0 else ''} & {cn} & {ci(v['intercept'], v['intercept_ci'])} & {v['wild_p']:.2f} & {ci(v['fe'], v['fe_ci'], sign=False)} & {v['fe_p1']:.2f} \\\\")
+    L.append(r"\midrule" if i_s < len(S8) - 1 else r"\bottomrule")
+L.append(r"\end{tabular}")
+open(os.path.join(TAB, "no_gemma4.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+L = [r"\begin{tabular}{lccccccccc}", r"\toprule",
+     r" & \multicolumn{5}{c}{Reference NLL per token (nats)} & \multicolumn{2}{c}{Passage KL / token, \qfour} & \multicolumn{2}{c}{Answer KL, \qfour} \\",
+     r"Model & Bel.\ eng & Bel.\ nat & Bel.\ rom & Dak.\ nat & Dak.\ rom & nat & rom & nat & rom \\", r"\midrule"]
+for m in NAME:
+    n = G4[f"{m}|nll_ref"]
+    cells = [f"{n[k]:.2f}" for k in ["belebele|eng", "belebele|nat", "belebele|rom", "dakshina|nat", "dakshina|rom"]]
+    cells += [f"{G4[f'{m}|Q4_K_M|{sc}']['passage_kl_per_token']:.3f}" for sc in ["nat", "rom"]]
+    cells += [f"{G4[f'{m}|Q4_K_M|{sc}']['answer_kl_mean']:.3f}" for sc in ["nat", "rom"]]
+    L.append(f"{NAME[m]} & " + " & ".join(cells) + r" \\")
+L += [r"\bottomrule", r"\end{tabular}"]
+open(os.path.join(TAB, "gemma4_check.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+L = [r"\begin{tabular}{llcccc}", r"\toprule",
+     r"Config & Model & Native drop [CI] & Romanized drop [CI] & Rom.\ $-$ nat.\ [CI] & Share of above-chance lost, nat / rom (\%) \\", r"\midrule"]
+for c, cn in [("Q4_K_M", r"\qfour"), ("Q3_K_M", r"\qthree")]:
+    for i, m in enumerate(NAME):
+        v = R8["D"][f"{m}|{c}"]; rel = F[f"accuracy|{m}"][f"drop_rel|{c}"]
+        f1 = lambda a, b: f"{a:.1f} [{b[0]:.1f}, {b[1]:.1f}]"  # noqa: E731
+        L.append(f"{cn if i == 0 else ''} & {NAME[m]} & {f1(v['native'], v['native_ci'])} & {f1(v['romanized'], v['romanized_ci'])} & "
+                 f"{v['diff']:+.1f} [{v['diff_ci'][0]:+.1f}, {v['diff_ci'][1]:+.1f}] & {rel['native']:.1f} / {rel['romanized']:.1f} \\\\")
+    L.append(r"\midrule" if c == "Q4_K_M" else r"\bottomrule")
+L.append(r"\end{tabular}")
+open(os.path.join(TAB, "acc_drop.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+print("wrote no_gemma4.tex, gemma4_check.tex, acc_drop.tex")
