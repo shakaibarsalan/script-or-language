@@ -3,7 +3,7 @@
 \citet{marchisio2024quantization} showed that automatic metrics underestimate quantization damage and that non-Latin-script languages are harmed most.
 \citet{marie2025uneven} evaluated post-training quantization for machine translation in 55 languages, including GGUF, and found the largest losses for low-resource languages at 2 bits.
 \citet{soualhi2026tax} suggested tokenizer fertility as a cause of language-specific collapse of 4-bit models without measuring it, \citet{thomas2026lcd} recovered part of the non-English gap with per-language low-rank corrections, and earlier work found that pruning and quantization hurt low-resource languages and rare inputs most \citep{ahia2021doublebind,ogueji2022intriguing}; calibration data drawn from many languages helps pruning \citep{zeng2024mbs}.
-\citet{dutta2024accuracy} argued that accuracy hides changes in compressed models and proposed flips and KL divergence as better measures, which we adopt.
+\citet{dutta2024accuracy} argued that accuracy hides changes in compressed models and proposed flips and KL divergence as better measures, which we adopt; \citet{ahmadian2023intriguing} traced quantization sensitivity at scale to training choices, a reminder that it is model-specific.
 None of these studies hold the language fixed while varying the script.
 
 \paragraph{Calibration language and mixed precision.}
@@ -16,6 +16,6 @@ KV-CoRE \citep{chen2026kvcore} measured low-rank compressibility of KV caches in
 
 \paragraph{Tokenization, script and romanization.}
 Tokenizers need very different numbers of tokens for the same content in different languages \citep{petrov2023unfairness,ahia2023cost,arimbur2026indictokentax}, which affects downstream quality \citep{rust2021tokenizer,zouhar2023noiseless,goldman2024unpacking,schmidt2024tokenization} and has motivated script-fairer tokenizers \citep{limisiewicz2024myte,ahia2024magnet}; it also makes cross-language comparisons depend on the normalization \citep{cotterell2018hard,mielke2019kind}, a dependence our decomposition makes explicit.
-Models perform worse on romanized than on native-script input at full precision \citep{bandarkar2024belebele,khullar2025scriptgap,faheem2026umirage}, although romanization can also be used to transfer capabilities \citep{husain2024romansetu,purkayastha2023romanization}.
+Models perform worse on romanized than on native-script input at full precision \citep{bandarkar2024belebele,khullar2025scriptgap,faheem2026umirage}, although romanization or transliteration into a shared script can also help transfer \citep{husain2024romansetu,purkayastha2023romanization,moosa2023transliteration}.
 Internal representations are partly organized by script \citep{verma2026script,saji2025romanlens}, and some neurons are specific to a language \citep{tang2024neurons}.
 Serbian digraphia has been used to probe whether sparse-autoencoder features are script-invariant \citep{karne2026twoscripts}; we use the same idea for compression.

@@ -35,7 +35,7 @@ for skey, sname in SETS:
         L.append(f"{sname if i == 0 else ''} & {cn} & {ci(a['intercept'], a['intercept_ci'])} & {ci(a['rho'], a['rho_ci'])} & {fe_txt} & {fl['p']:.2f} \\\\")
     L.append(r"\midrule" if skey != SETS[-1][0] else r"\bottomrule")
 L.append(r"\end{tabular}")
-open(os.path.join(TAB, "primary_estimand.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+open(os.path.join(TAB, "with_gemma4.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")  # round 11: sets with Gemma-4
 
 # answer flips at equal reference margin, per model, Q4_K_M and Q3_K_M
 NAME = {"llama31-8b": "Llama-3.1", "qwen35-9b": "Qwen3.5", "gemma3-12b": "Gemma-3", "gemma4-12b": "Gemma-4",
@@ -85,8 +85,8 @@ print("wrote abs_kl.tex")
 # ---- review round 8: estimates without Gemma-4, Gemma-4 check, accuracy drops with CIs
 R8, G4 = R("round8.json"), R("gemma4_check.json")
 L = [r"\begin{tabular}{llcccc}", r"\toprule",
-     r"Set & Config & Intercept $a$ [CI] & Wild $p$ & Slope, language FE [CI] & Wild $p$ (FE slope $=1$) \\", r"\midrule"]
-S8 = [("3 original models, 8 languages", "3 models, 8 lang."), ("6 models, 8 languages", "6 models, 8 lang."), ("6 models, 14 languages", "6 models, 14 lang.")]
+     r"Set & Config & Intercept $a$ [CI] & Wild $p$ & FE slope [CI] & Wild $p$ (slope $=1$) \\", r"\midrule"]
+S8 = [("6 models, 14 languages", "6 models, 14 lang."), ("6 models, 8 languages", "6 models, 8 lang."), ("3 original models, 8 languages", "3 models, 8 lang.")]
 for i_s, (skey, sname) in enumerate(S8):
     for i, (c, cn) in enumerate(CFGS):
         v = R8["A"][f"{skey}|{c}"]
@@ -94,7 +94,7 @@ for i_s, (skey, sname) in enumerate(S8):
         L.append(f"{sname if i == 0 else ''} & {cn} & {ci(v['intercept'], v['intercept_ci'])} & {pf(v['wild_p'])} & {ci(v['fe'], v['fe_ci'], sign=False)} & {pf(v['fe_p1'])} \\\\")
     L.append(r"\midrule" if i_s < len(S8) - 1 else r"\bottomrule")
 L.append(r"\end{tabular}")
-open(os.path.join(TAB, "no_gemma4.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+open(os.path.join(TAB, "primary_estimand.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")  # round 11: primary = without Gemma-4
 
 L = [r"\begin{tabular}{lccccccccc}", r"\toprule",
      r" & \multicolumn{5}{c}{Reference NLL per token (nats)} & \multicolumn{2}{c}{Passage KL / token, \qfour} & \multicolumn{2}{c}{Answer KL, \qfour} \\",
@@ -119,4 +119,21 @@ for c, cn in [("Q4_K_M", r"\qfour"), ("Q3_K_M", r"\qthree")]:
     L.append(r"\midrule" if c == "Q4_K_M" else r"\bottomrule")
 L.append(r"\end{tabular}")
 open(os.path.join(TAB, "acc_drop.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
-print("wrote no_gemma4.tex, gemma4_check.tex, acc_drop.tex")
+print("wrote primary_estimand.tex (without Gemma-4), gemma4_check.tex, acc_drop.tex")
+
+# ---- review round 11: headline tests with wild p and Holm adjustment (main text)
+R11, RUN11 = R("round11.json"), R("run11.json")
+a6 = R8["A"]["6 models, 14 languages|Q4_K_M"]; q2 = R8["A"]["6 models, 14 languages|Q2_K"]; f4 = RUN11["pooled4|Q4_K_M"]["yf"]
+kv = R11["A"]["6 models, 14 languages"]; H = R11["B"]
+pf = lambda x: "$<$0.001" if x < 0.001 else f"{x:.3f}"  # noqa: E731
+rows = [("Slope within language (H$_0$: 1)", "top-32, \\qfour", ci(a6["fe"], a6["fe_ci"], sign=False), "within-language slope = 1 (Q4_K_M, top-32, 6 models, 14 languages)"),
+        ("Intercept", "top-32, \\qfour", ci(a6["intercept"], a6["intercept_ci"]), "top-32 intercept = 0 (Q4_K_M, 6 models, 14 languages)"),
+        ("Intercept", "full KL, \\qfour$^{a}$", ci(f4["intercept"], f4["ci"]), "full-KL intercept = 0 (Q4_K_M, 4 measured models, 100 passages)"),
+        ("Intercept", "top-32, \\qtwo", ci(q2["intercept"], q2["intercept_ci"]), "top-32 intercept = 0 at Q2_K (6 models, 14 languages)"),
+        ("Slope, KV q4\\_0 $-$ \\qfour", "top-32", ci(kv["slope_diff"], kv["ci"]), "KV q4_0 minus Q4_K_M within-language slope = 0 (6 models, 14 languages)")]
+L = [r"\begin{tabular}{llccc}", r"\toprule", r"Estimand & Metric & Estimate [95\% CI] & Wild $p$ & Holm $p$ \\", r"\midrule"]
+for name, met, est, key in rows:
+    L.append(f"{name} & {met} & {est} & {pf(H[key]['p'])} & {pf(H[key]['holm'])} \\\\")
+L += [r"\bottomrule", r"\end{tabular}"]
+open(os.path.join(TAB, "headline.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+print("wrote headline.tex")

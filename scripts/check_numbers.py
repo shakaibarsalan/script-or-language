@@ -56,7 +56,7 @@ def walk(o):
 
 
 for f in ["paper_numbers.json", "kvdiag_summary.json", "review_numbers.json", "surprisal_matched_ci.json", "mlx_kv_summary.json", "appendix_numbers.json", "compute_paper_a.json", "replication_numbers.json", "bf16ref_summary.json", "ext2_numbers.json",
-          "robustness_r3.json", "robustness_r3b.json", "flips_margin_r3.json", "within_model_r3.json", "token_types_r3.json", "estimand_r3.json", "fullkl_impute_r3.json", "run9.json", "fullkl_impute_boot.json", "position_r3.json", "fullkl_matched.json", "run10.json", "round8.json", "gemma4_check.json", "g4hf_check.json", "run11.json"]:
+          "robustness_r3.json", "robustness_r3b.json", "flips_margin_r3.json", "within_model_r3.json", "token_types_r3.json", "estimand_r3.json", "fullkl_impute_r3.json", "run9.json", "fullkl_impute_boot.json", "position_r3.json", "fullkl_matched.json", "run10.json", "round8.json", "gemma4_check.json", "g4hf_check.json", "run11.json", "round11.json"]:
     walk(json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8")))
 fert = json.load(open(os.path.join(ROOT, "results", "fertility_belebele.json"), encoding="utf-8"))
 for v in fert:
@@ -78,7 +78,7 @@ for p in os.listdir(os.path.join(ROOT, "paper", "tables")):
         add(x)
 
 DESIGN = {"8", "12", "9", "4", "3", "2", "1", "0", "5", "6", "7", "10", "13", "14", "15", "16", "20", "25", "32", "35",
-          "40", "42", "55", "64", "122", "200", "300", "488", "900", "2024", "2025", "2026", "3.5", "3.1", "0.3.37",
+          "40", "42", "55", "64", "122", "200", "300", "488", "900", "2024", "2025", "2026", "2027", "3.5", "3.1", "0.3.37",
           "3000", "3,000", "21394", "4.0", "100", "50", "512", "43"}
 total = 0
 for v, body in bodies.items():
