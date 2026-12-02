@@ -102,9 +102,9 @@ for m in MODELS:
         ax.scatter(np.log2(w.tok_ratio), np.log2(w.kl_ratio), marker=MARK[m], s=28,
                    facecolors=COL[m] if fill else "none", edgecolors=COL[m], linewidths=1,
                    label=f"{NAME[m]}" if src == "belebele" else None)
-    for r in z[z.src == "belebele"].itertuples():  # label every Belebele point with its language
+    for r in z.itertuples():  # label every point with its language (Dakshina labels in italics)
         ax.annotate(r.lang, (np.log2(r.tok_ratio), np.log2(r.kl_ratio)), fontsize=4.5, xytext=(2, 1.5), textcoords="offset points",
-                    color=COL[m])
+                    color=COL[m], style="normal" if r.src == "belebele" else "italic")
 lim = [-1.2, 3.2]
 ax.plot(lim, lim, color="grey", lw=0.8, ls="--", label="slope 1 (H-fert)")
 bfit, afit = np.polyfit(np.log2(y.tok_ratio), np.log2(y.kl_ratio), 1)
