@@ -98,7 +98,8 @@ OUT.append("| set | config | points | intercept [CI] | wild p | slope [CI] | FE 
 OUT.append("|---|---|---|---|---|---|---|---|")
 SETS = {"3 original models, 8 languages": P[P.model.isin(ORIG3) & ~P.language.isin(ADDED)],
         "6 models, 8 languages": P[(P.model != "gemma4-12b") & ~P.language.isin(ADDED)],
-        "6 models, 14 languages": P[P.model != "gemma4-12b"]}
+        "6 models, 14 languages": P[P.model != "gemma4-12b"],
+        "7 models, 14 languages": P}  # last set: with Gemma-4, for the wild p of the 2-bit reversal (round 9)
 N["A"] = {}
 for s, sub in SETS.items():
     for c in CFGS:
@@ -141,9 +142,13 @@ for c in ["Q4_K_M", "Q3_K_M"]:
     p, b = wild_p(Xm, Pt.y_full.values, Pt.lang.values, cm)
     rec["model_fe"] = {"intercept": round(float(cm @ b), 2), "slope": round(float(b[-1]), 2), "wild_p": round(p, 3),
                        "by_model": {m: round(float(b[i]), 2) for i, m in enumerate(ms)}}
+    lo = [rec[f"without|{m}"]["intercept"] for m in ms]
+    rec["without_llama_pct"] = round(100 * (math.exp(-rec["without|llama31-8b"]["intercept"]) - 1))
+    rec["leave_one_out_pct_range"] = [round(100 * (math.exp(-max(lo)) - 1)), round(100 * (math.exp(-min(lo)) - 1))]
     near = Pt[np.abs(Pt.x) < math.log(1.15)]
     rec["near_parity"] = {"n": int(len(near)), "models": sorted(near.model.unique()), "mean_y_full": round(float(near.y_full.mean()), 2) if len(near) else None,
-                          "mean_y_top": round(float(near.y_top.mean()), 2) if len(near) else None}
+                          "mean_y_top": round(float(near.y_top.mean()), 2) if len(near) else None,
+                          "pct_full": round(100 * (math.exp(-float(near.y_full.mean())) - 1)) if len(near) else None}
     N["B"][c] = rec
     OUT.append(f"### {c}\n")
     OUT.append(f"- Same 18 points: full-KL intercept {rec['y_full']['intercept']:+.3f} (wild p {rec['y_full']['wild_p']:.3f}); "
