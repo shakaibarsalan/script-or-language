@@ -1,0 +1,103 @@
+{
+ "A": {
+  "fe_slope_q4": {
+   "estimate": 0.575,
+   "ci": [
+    0.42,
+    0.69
+   ],
+   "grid": [
+    0.0,
+    1.4
+   ],
+   "edge_hit": false,
+   "p_at_0": 0.0,
+   "G": 14,
+   "exact": false
+  },
+  "intercept_top32_q4": {
+   "estimate": -0.067,
+   "ci": [
+    -0.26,
+    0.22
+   ],
+   "grid": [
+    -0.8,
+    0.8
+   ],
+   "edge_hit": false,
+   "p_at_0": 0.513,
+   "G": 14,
+   "exact": false
+  },
+  "intercept_top32_q2": {
+   "estimate": 0.183,
+   "ci": [
+    -0.02,
+    0.47
+   ],
+   "grid": [
+    -0.8,
+    1.0
+   ],
+   "edge_hit": false,
+   "p_at_0": 0.082,
+   "G": 14,
+   "exact": false
+  },
+  "kv_minus_q4_slope": {
+   "estimate": 0.117,
+   "ci": [
+    0.02,
+    0.22
+   ],
+   "grid": [
+    -0.6,
+    0.8
+   ],
+   "edge_hit": false,
+   "p_at_0": 0.022,
+   "G": 14,
+   "exact": false
+  },
+  "intercept_fullkl4_q4": {
+   "estimate": -0.357,
+   "ci": [
+    -0.65,
+    0.01
+   ],
+   "grid": [
+    -1.2,
+    0.6
+   ],
+   "edge_hit": false,
+   "p_at_0": 0.058,
+   "G": 6,
+   "exact": true
+  }
+ },
+ "B": {
+  "Q4_K_M": {
+   "n": 108,
+   "intercept": -0.19,
+   "slope": 0.73,
+   "wild_p": 0.088
+  },
+  "Q3_K_M": {
+   "n": 108,
+   "intercept": -0.15,
+   "slope": 0.66,
+   "wild_p": 0.125
+  }
+ },
+ "C": {
+  "n": 108,
+  "r2_tokens": 0.58,
+  "r2_information": 0.12,
+  "r2_both": 0.68,
+  "r2_diff_ci": [
+   0.26,
+   0.6
+  ]
+ }
+}

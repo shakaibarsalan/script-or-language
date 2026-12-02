@@ -18,7 +18,7 @@ import pandas as pd  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = pd.read_csv(os.path.join(ROOT, "results", "robustness_r3_points.csv"))
 P = P[(P.config == "Q4_K_M") & (P.model != "gemma4-12b")].copy()  # round 13: Q4_K_M (headline config), six valid models
-P["lx"], P["ly"] = P.x / np.log(2), P.y / np.log(2)
+P["lx"], P["ly"] = P.x, P.y  # round 14: natural log, as in every estimate
 ORDER = ["llama31-8b", "qwen3-8b", "qwen35-9b", "nemo-12b", "gemma3-12b", "gemma3-4b"]
 NAME = {"llama31-8b": "Llama-3.1-8B", "qwen3-8b": "Qwen3-8B", "qwen35-9b": "Qwen3.5-9B", "nemo-12b": "Mistral-Nemo-12B",
         "gemma3-12b": "Gemma-3-12B", "gemma3-4b": "Gemma-3-4B", "gemma4-12b": "Gemma-4-12B (excluded)"}
@@ -49,11 +49,11 @@ ax.plot([], [], color="grey", ls="--", lw=0.7, label="slope 1 (KL ratio = token 
 ax.legend(loc="center", frameon=False, fontsize=6)
 ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
 for a_ in axs[1, :3]:
-    a_.set_xlabel("log$_2$ token ratio (nat./rom.)")
+    a_.set_xlabel("ln token ratio (nat./rom.)")
 for a_ in axs[:, 0]:
-    a_.set_ylabel("log$_2$ KL ratio (nat./rom.)")
+    a_.set_ylabel("ln KL ratio (nat./rom.)")
 for a_ in (axs[0, 2], axs[0, 3]):
-    a_.set_xlabel("log$_2$ token ratio (nat./rom.)"); a_.xaxis.set_tick_params(labelbottom=True)
+    a_.set_xlabel("ln token ratio (nat./rom.)"); a_.xaxis.set_tick_params(labelbottom=True)
 fig.tight_layout(pad=0.3, w_pad=0.2, h_pad=0.4)
 fig.savefig(os.path.join(ROOT, "paper", "figures", "crossover_panels.pdf")); plt.close(fig)
 json.dump(N, open(os.path.join(ROOT, "results", "fig_crossover_r11.json"), "w", encoding="utf-8"), indent=1)
