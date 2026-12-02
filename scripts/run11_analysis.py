@@ -113,6 +113,32 @@ for c in ["Q4_K_M", "Q3_K_M"]:
     OUT.append(f"- {c}, four models on the {len(keys)} shared passages ({rec['points']} points): full-KL intercept {rec['yf']['intercept']:+.3f} "
                f"(Latin +{rec['yf']['pct']}% per token, wild p {rec['yf']['wild_p']:.3f}); top-32 {rec['y32']['intercept']:+.3f} (p {rec['y32']['wild_p']:.3f}); "
                f"without Llama-3.1 {rec['yf_without_llama']['intercept']:+.2f} (p {rec['yf_without_llama']['wild_p']:.3f})")
+# Exploratory, added after the results: is the change from the three-model 200-passage intercept due to the passage subset or
+# to the added model? Same fit for the three originally measured models on the same shared passages, and a language-cluster
+# bootstrap CI (2,000 draws) for the four-model intercept.
+OUT.append("\n## Exploratory (added after the results)")
+rng = np.random.default_rng(0)
+for c in ["Q4_K_M", "Q3_K_M"]:
+    pts = []
+    for m, g in allk[allk.config == c].groupby("model"):
+        h = pair_rows(g)
+        for l in h.index:
+            pts.append({"model": m, "lang": l, "x": h.x[l], "yf": h.rhof[l] + h.x[l]})
+    P = pd.DataFrame(pts)
+    d3 = P[P.model != "gemma3-4b"]
+    b, a = np.polyfit(d3.x, d3.yf, 1)
+    p3 = wild_p_intercept(d3.x.values, d3.yf.values, d3.lang.values)
+    langs = P.lang.unique(); bs = []
+    for _ in range(2000):
+        pick = rng.choice(langs, len(langs))
+        q = pd.concat([P[P.lang == l] for l in pick])
+        if q.x.nunique() > 1:
+            bs.append(np.polyfit(q.x, q.yf, 1)[1])
+    lo, hi = np.percentile(bs, [2.5, 97.5])
+    N[f"pooled4|{c}"]["yf"]["ci"] = [round(float(lo), 2), round(float(hi), 2)]
+    N[f"pooled3_same_passages|{c}"] = {"intercept": round(float(a), 3), "wild_p": round(p3, 3), "pct": round(100 * (math.exp(-a) - 1))}
+    OUT.append(f"- {c}: three original models on the same {len(keys)} passages: intercept {a:+.3f} (Latin +{round(100 * (math.exp(-a) - 1))}%, wild p {p3:.3f}); "
+               f"four-model intercept 95% cluster-bootstrap CI [{lo:+.2f}, {hi:+.2f}]")
 open(os.path.join(ROOT, "results", "run11.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "run11.json"), "w", encoding="utf-8"), indent=1)
 print("\n".join(OUT))
