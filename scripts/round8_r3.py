@@ -239,6 +239,43 @@ for m in RAW:
         OUT.append(f"| {m} | {c} | {est[0]:.1f} [{cis[0][0]:.1f}, {cis[0][1]:.1f}] | {est[1]:.1f} [{cis[1][0]:.1f}, {cis[1][1]:.1f}] | "
                    f"{est[2]:+.1f} [{cis[2][0]:+.1f}, {cis[2][1]:+.1f}] |")
 
+# ---------------------------------------------------------------- E (round 10)
+OUT.append("\n## E. KV q4_0 vs Q4_K_M within-language slope: paired language-cluster bootstrap of the difference\n")
+N["E"] = {}
+for sname, sub in [("4 original models, 8 languages", P[P.model.isin(ORIG3 + ["gemma4-12b"]) & ~P.language.isin(ADDED)]),
+                   ("7 models, 8 languages", P[~P.language.isin(ADDED)]), ("7 models, 14 languages", P)]:
+    dk, dw = sub[sub.config == "Q8_0-kvq4_0"], sub[sub.config == "Q4_K_M"]
+    diff = fe_slope(dk) - fe_slope(dw)
+    rng = np.random.default_rng(0); langs = sub.language.unique()
+    gk = {L: dk[dk.language == L] for L in langs}; gw = {L: dw[dw.language == L] for L in langs}
+    bs = []
+    for _ in range(2000):
+        pick = rng.choice(langs, len(langs))
+        bk = pd.concat([gk[L].assign(language=f"{L}#{i}") for i, L in enumerate(pick)])
+        bw = pd.concat([gw[L].assign(language=f"{L}#{i}") for i, L in enumerate(pick)])
+        bs.append(fe_slope(bk) - fe_slope(bw))
+    N["E"][sname] = {"diff": round(diff, 2), "ci": q(bs)}
+    OUT.append(f"- {sname}: KV minus Q4_K_M FE slope {diff:+.2f} {q(bs)}")
+
+# ---------------------------------------------------------------- F (round 10)
+OUT.append("\n## F. Full-KL intercept leaving out one language (3 models, exact wild p over 6^5 patterns)\n")
+N["F"] = {}
+for c in ["Q4_K_M", "Q3_K_M"]:
+    f = fk[fk.config == c]; pts = []
+    for m, g in f.groupby("model"):
+        for l, (a, bb) in PAIRS.items():
+            A_ = g[g.variant == a].set_index("key"); B_ = g[g.variant == bb].set_index("key")
+            k = A_.index.intersection(B_.index); A_, B_ = A_.loc[k], B_.loc[k]
+            pts.append({"model": m, "lang": l, "x": math.log(A_.n_tok_text.sum() / B_.n_tok_text.sum()),
+                        "y": math.log(A_.kl_full_sum.sum() / B_.kl_full_sum.sum())})
+    Pt = pd.DataFrame(pts); rec = {}
+    for l in sorted(Pt.lang.unique()):
+        d = Pt[Pt.lang != l]; Xd = np.column_stack([np.ones(len(d)), d.x.values])
+        p, b = wild_p(Xd, d.y.values, d.lang.values, np.array([1.0, 0.0]))
+        rec[l] = {"intercept": round(float(b[0]), 2), "wild_p": round(p, 3)}
+    N["F"][c] = rec
+    OUT.append(f"- {c}: " + "; ".join(f"without {l}: {v['intercept']:+.2f} (p {v['wild_p']:.3f})" for l, v in rec.items()))
+
 open(os.path.join(ROOT, "results", "round8.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "round8.json"), "w", encoding="utf-8"), indent=1)
 print("\n".join(OUT))

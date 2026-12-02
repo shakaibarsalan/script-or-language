@@ -887,5 +887,82 @@
     0.92
    ]
   }
+ },
+ "E": {
+  "4 original models, 8 languages": {
+   "diff": 0.24,
+   "ci": [
+    0.16,
+    0.28
+   ]
+  },
+  "7 models, 8 languages": {
+   "diff": 0.16,
+   "ci": [
+    0.02,
+    0.23
+   ]
+  },
+  "7 models, 14 languages": {
+   "diff": 0.13,
+   "ci": [
+    0.06,
+    0.18
+   ]
+  }
+ },
+ "F": {
+  "Q4_K_M": {
+   "arb": {
+    "intercept": -0.39,
+    "wild_p": 0.083
+   },
+   "ben": {
+    "intercept": -0.39,
+    "wild_p": 0.081
+   },
+   "hin": {
+    "intercept": -0.38,
+    "wild_p": 0.084
+   },
+   "npi": {
+    "intercept": -0.43,
+    "wild_p": 0.083
+   },
+   "sin": {
+    "intercept": -0.54,
+    "wild_p": 0.015
+   },
+   "urd": {
+    "intercept": -0.42,
+    "wild_p": 0.085
+   }
+  },
+  "Q3_K_M": {
+   "arb": {
+    "intercept": -0.38,
+    "wild_p": 0.081
+   },
+   "ben": {
+    "intercept": -0.35,
+    "wild_p": 0.081
+   },
+   "hin": {
+    "intercept": -0.34,
+    "wild_p": 0.085
+   },
+   "npi": {
+    "intercept": -0.38,
+    "wild_p": 0.085
+   },
+   "sin": {
+    "intercept": -0.49,
+    "wild_p": 0.015
+   },
+   "urd": {
+    "intercept": -0.38,
+    "wild_p": 0.086
+   }
+  }
  }
 }

@@ -75,3 +75,14 @@ Gemma-4 / Gemma-3 ratios: {'native': {'kv_passage': 5.8, 'kv_answer': 0.6, 'q4_p
 | nemo-12b | Q3_K_M | 4.4 [2.8, 5.9] | 2.2 [0.6, 3.8] | -2.2 [-4.4, -0.0] |
 | gemma3-4b | Q4_K_M | 1.8 [0.6, 3.1] | 0.2 [-1.3, 1.5] | -1.6 [-3.5, +0.2] |
 | gemma3-4b | Q3_K_M | 5.2 [3.5, 6.8] | 4.0 [2.4, 5.6] | -1.2 [-3.4, +0.9] |
+
+## E. KV q4_0 vs Q4_K_M within-language slope: paired language-cluster bootstrap of the difference
+
+- 4 original models, 8 languages: KV minus Q4_K_M FE slope +0.24 [0.16, 0.28]
+- 7 models, 8 languages: KV minus Q4_K_M FE slope +0.16 [0.02, 0.23]
+- 7 models, 14 languages: KV minus Q4_K_M FE slope +0.13 [0.06, 0.18]
+
+## F. Full-KL intercept leaving out one language (3 models, exact wild p over 6^5 patterns)
+
+- Q4_K_M: without arb: -0.39 (p 0.083); without ben: -0.39 (p 0.081); without hin: -0.38 (p 0.084); without npi: -0.43 (p 0.083); without sin: -0.54 (p 0.015); without urd: -0.42 (p 0.085)
+- Q3_K_M: without arb: -0.38 (p 0.081); without ben: -0.35 (p 0.081); without hin: -0.34 (p 0.085); without npi: -0.38 (p 0.085); without sin: -0.49 (p 0.015); without urd: -0.38 (p 0.086)
