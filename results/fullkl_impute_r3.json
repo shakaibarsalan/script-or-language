@@ -308,5 +308,19 @@
    },
    "mean": -0.08
   }
+ },
+ "decomp": {
+  "Q4_K_M": {
+   "measured, 3 models, 200 passages": -0.43,
+   "imputed, 3 models, 200 passages": -0.38,
+   "imputed, 3 models, 488 passages": -0.38,
+   "imputed, 4 original models, 488 passages": -0.31
+  },
+  "Q3_K_M": {
+   "measured, 3 models, 200 passages": -0.38,
+   "imputed, 3 models, 200 passages": -0.33,
+   "imputed, 3 models, 488 passages": -0.33,
+   "imputed, 4 original models, 488 passages": -0.25
+  }
  }
 }

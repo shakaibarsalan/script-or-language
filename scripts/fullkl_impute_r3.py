@@ -183,6 +183,33 @@ for c in CFGS:
     N["run11_pred"][f"gemma3-4b|p100|{c}"] = {"rho": {l: round(v, 2) for l, v in rr.items()}, "mean": round(float(np.mean(list(rr.values()))), 2)}
     OUT.append(f"- gemma3-4b (first 100 passages) {c}: mean rho {np.mean(list(rr.values())):+.2f}; per pair {json.dumps(N['run11_pred'][f'gemma3-4b|p100|{c}']['rho'])}")
 
+# 6) round 10: where does the measured 47-53% become the imputed 21-27%? Intercept of the log KL ratio on the log token
+#    ratio, Belebele six pairs, every language kept, adding one difference at a time.
+OUT.append("\n## Decomposition: measured full-KL intercept vs imputed (Belebele)\n")
+N["decomp"] = {}
+
+
+def icpt(d, col):
+    pts = []
+    for m, g in d.groupby("model"):
+        s_ = g.groupby("variant").agg(kl=(col, "sum"), n=("n_tok_text", "sum"))
+        for l, (a_, b_) in PAIRS.items():
+            pts.append((float(np.log(s_.n[a_] / s_.n[b_])), float(np.log(s_.kl[a_] / s_.kl[b_]))))
+    x, y = np.array(pts).T
+    return round(float(np.polyfit(x, y, 1)[1]), 2)
+
+
+M3 = ["llama31-8b", "qwen35-9b", "gemma3-12b"]
+bq = q2[q2.src == "belebele"]
+for c in CFGS:
+    fm = fk_all[(fk_all.config == c) & fk_all.model.isin(M3)]
+    steps = {"measured, 3 models, 200 passages": icpt(fm, "kl_full_sum"),
+             "imputed, 3 models, 200 passages": icpt(bq[(bq.config == c) & bq.model.isin(M3) & bq.key.isin(kill)], "kl_sum"),
+             "imputed, 3 models, 488 passages": icpt(bq[(bq.config == c) & bq.model.isin(M3)], "kl_sum"),
+             "imputed, 4 original models, 488 passages": icpt(bq[(bq.config == c) & bq.model.isin(ORIG)], "kl_sum")}
+    N["decomp"][c] = steps
+    OUT.append(f"- {c}: " + "; ".join(f"{k}: {v:+.2f}" for k, v in steps.items()))
+
 open(os.path.join(ROOT, "results", "fullkl_impute_r3.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "fullkl_impute_r3.json"), "w", encoding="utf-8"), indent=1)
 print("\n".join(OUT))

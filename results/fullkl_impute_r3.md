@@ -42,3 +42,8 @@
 - gemma3-4b Q3_K_M: mean rho -0.08; per pair {"urd": -0.27, "hin": -0.79, "ben": -0.22, "npi": 0.02, "sin": 0.85, "arb": -0.1}
 - gemma3-4b (first 100 passages) Q4_K_M: mean rho -0.11; per pair {"urd": -0.31, "hin": -0.84, "ben": -0.17, "npi": -0.04, "sin": 0.85, "arb": -0.12}
 - gemma3-4b (first 100 passages) Q3_K_M: mean rho -0.08; per pair {"urd": -0.31, "hin": -0.8, "ben": -0.19, "npi": 0.03, "sin": 0.84, "arb": -0.07}
+
+## Decomposition: measured full-KL intercept vs imputed (Belebele)
+
+- Q4_K_M: measured, 3 models, 200 passages: -0.43; imputed, 3 models, 200 passages: -0.38; imputed, 3 models, 488 passages: -0.38; imputed, 4 original models, 488 passages: -0.31
+- Q3_K_M: measured, 3 models, 200 passages: -0.38; imputed, 3 models, 200 passages: -0.33; imputed, 3 models, 488 passages: -0.33; imputed, 4 original models, 488 passages: -0.25
