@@ -31,3 +31,14 @@
 | 4 original models, 8 languages | Q3_K_M | -0.19 [-0.33, -0.01] | slope 0.83 | Latin +20.8% |
 | 7 models, 14 languages | Q4_K_M | -0.17 [-0.28, 0.0] | slope 0.72 | Latin +18.2% |
 | 7 models, 14 languages | Q3_K_M | -0.13 [-0.25, 0.04] | slope 0.65 | Latin +13.8% |
+
+## Predictions for run 11 (imputed full-KL rho, 3-model fit, 200 kill-test Belebele passages)
+
+- qwen3-8b Q4_K_M: mean rho -0.59; per pair {"urd": -0.58, "hin": -0.99, "ben": -0.77, "npi": -0.59, "sin": -0.16, "arb": -0.42}
+- qwen3-8b Q3_K_M: mean rho -0.53; per pair {"urd": -0.56, "hin": -0.98, "ben": -0.72, "npi": -0.56, "sin": 0.03, "arb": -0.37}
+- nemo-12b Q4_K_M: mean rho -0.37; per pair {"urd": -0.37, "hin": -0.52, "ben": -0.46, "npi": -0.33, "sin": -0.22, "arb": -0.34}
+- nemo-12b Q3_K_M: mean rho -0.28; per pair {"urd": -0.22, "hin": -0.51, "ben": -0.32, "npi": -0.27, "sin": -0.07, "arb": -0.26}
+- gemma3-4b Q4_K_M: mean rho -0.10; per pair {"urd": -0.26, "hin": -0.81, "ben": -0.23, "npi": -0.03, "sin": 0.84, "arb": -0.12}
+- gemma3-4b Q3_K_M: mean rho -0.08; per pair {"urd": -0.27, "hin": -0.79, "ben": -0.22, "npi": 0.02, "sin": 0.85, "arb": -0.1}
+- gemma3-4b (first 100 passages) Q4_K_M: mean rho -0.11; per pair {"urd": -0.31, "hin": -0.84, "ben": -0.17, "npi": -0.04, "sin": 0.85, "arb": -0.12}
+- gemma3-4b (first 100 passages) Q3_K_M: mean rho -0.08; per pair {"urd": -0.31, "hin": -0.8, "ben": -0.19, "npi": 0.03, "sin": 0.84, "arb": -0.07}

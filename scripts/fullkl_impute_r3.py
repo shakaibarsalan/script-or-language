@@ -165,6 +165,24 @@ for sname, sub in [("4 original models, 8 languages", P2[P2.model.isin(ORIG) & ~
                                             "pct": round(float(100 * (np.exp(-a) - 1)), 1)}
         OUT.append(f"| {sname} | {c} | {a:+.2f} {ci} | slope {b:.2f} | Latin {100 * (np.exp(-a) - 1):+.1f}% |")
 
+# 5) predictions for run 11 (full KL for Qwen3-8B, Mistral-Nemo and Gemma-3-4B on the same 200 kill-test passages),
+#    from the imputation refitted on the three measured models (section 4); fixed before any run-11 push (2 Dec 2026)
+OUT.append("\n## Predictions for run 11 (imputed full-KL rho, 3-model fit, 200 kill-test Belebele passages)\n")
+N["run11_pred"] = {}
+for m in ["qwen3-8b", "nemo-12b", "gemma3-4b"]:
+    for c in CFGS:
+        d = q2[(q2.model == m) & (q2.config == c) & (q2.src == "belebele") & q2.key.isin(kill)]
+        rr = rho_pairs(d.rename(columns={"kl_sum": "kl_imp"}), "kl_imp")
+        N["run11_pred"][f"{m}|{c}"] = {"rho": {l: round(v, 2) for l, v in rr.items()}, "mean": round(float(np.mean(list(rr.values()))), 2)}
+        OUT.append(f"- {m} {c}: mean rho {np.mean(list(rr.values())):+.2f}; per pair {json.dumps(N['run11_pred'][f'{m}|{c}']['rho'])}")
+# run 11a (2 Dec, coordinator): Gemma-3-4B on the first 100 kill-test passages only, on the quota left before the reset
+kill100 = set(json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))["belebele_keys"][:100])
+for c in CFGS:
+    d = q2[(q2.model == "gemma3-4b") & (q2.config == c) & (q2.src == "belebele") & q2.key.isin(kill100)]
+    rr = rho_pairs(d.rename(columns={"kl_sum": "kl_imp"}), "kl_imp")
+    N["run11_pred"][f"gemma3-4b|p100|{c}"] = {"rho": {l: round(v, 2) for l, v in rr.items()}, "mean": round(float(np.mean(list(rr.values()))), 2)}
+    OUT.append(f"- gemma3-4b (first 100 passages) {c}: mean rho {np.mean(list(rr.values())):+.2f}; per pair {json.dumps(N['run11_pred'][f'gemma3-4b|p100|{c}']['rho'])}")
+
 open(os.path.join(ROOT, "results", "fullkl_impute_r3.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 json.dump(N, open(os.path.join(ROOT, "results", "fullkl_impute_r3.json"), "w", encoding="utf-8"), indent=1)
 print("\n".join(OUT))
