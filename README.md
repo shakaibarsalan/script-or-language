@@ -31,7 +31,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 3. **Analyse:** see the next section.
 
 ## Reproduce every number in the paper from the released results
-No GPU is needed. Download `results_items.zip` from this repository's latest release page (the latest release adds the full-vocabulary KL runs for Gemma-3-4B, Qwen3-8B and Mistral-Nemo), then run, from the repository root:
+No GPU is needed. Download `results_items.zip` from this repository's latest release page (the latest release adds the full-vocabulary KL runs for Gemma-3-4B, Qwen3-8B, Mistral-Nemo and Gemma-4), then run, from the repository root:
 ```
 pip install numpy pandas scipy statsmodels matplotlib tabulate
 unzip results_items.zip -d results/raw
@@ -74,6 +74,7 @@ python scripts/round14_r3.py
 python scripts/round15_r3.py
 python scripts/run11b_analysis.py
 python scripts/run11b_paper.py
+python scripts/run9b_gemma4.py
 python scripts/robustness_tables.py
 python scripts/check_numbers.py
 ```

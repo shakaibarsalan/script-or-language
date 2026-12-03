@@ -41,9 +41,10 @@
  },
  "kaggle_t4x2_session_hours_ext2_total": 17.2,
  "kaggle_t4x2_session_hours_run9": {
-  "fullkl_qwen35_9b": 4.36
+  "fullkl_qwen35_9b": 4.36,
+  "fullkl_gemma4_12b": 4.63
  },
- "note_run9": "Run 9 (1 Dec): session length from the last timestamp in the kernel log (15,698 s).",
+ "note_run9": "Run 9 (1 Dec): session length from the last timestamp in the kernel log (15,698 s). Gemma-4 part (3 Dec, kernel sol-fullkl2-gemma4-12b): 16,683 s from its kernel log; the earlier API copy was cancelled before it ran.",
  "kaggle_t4x2_session_hours_run10": {
   "seg_llama31_8b": 1.81
  },
@@ -55,5 +56,6 @@
   "fullkl_gemma3_4b": 3.38
  },
  "kaggle_t4x2_session_hours_run11_total": 13.7,
- "kaggle_t4x2_session_hours_total_all_with_run11": 98.5
+ "kaggle_t4x2_session_hours_total_all_with_run11": 98.5,
+ "kaggle_t4x2_session_hours_total_all_with_run11_gemma4": 103.1
 }
