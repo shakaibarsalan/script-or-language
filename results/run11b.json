@@ -1,0 +1,120 @@
+{
+ "landed": [
+  "qwen3-8b"
+ ],
+ "qwen3-8b": {
+  "items": 6000,
+  "complete_passages": 200,
+  "Q4_K_M": {
+   "rho32": -0.37,
+   "rhof": -0.52,
+   "pred_mean": -0.59,
+   "per_pair_full": {
+    "urd": -0.54,
+    "hin": -0.95,
+    "ben": -0.7,
+    "npi": -0.5,
+    "sin": -0.06,
+    "arb": -0.37
+   },
+   "per_pair_pred": {
+    "urd": -0.58,
+    "hin": -0.99,
+    "ben": -0.77,
+    "npi": -0.59,
+    "sin": -0.16,
+    "arb": -0.42
+   },
+   "mae_imputed": 0.065,
+   "mae_top32": 0.147,
+   "mean_ok": true,
+   "mae_ok": true,
+   "cov_nat": 0.988,
+   "cov_rom": 0.855,
+   "pairs_cov_rom_lower": 6
+  },
+  "Q3_K_M": {
+   "rho32": -0.34,
+   "rhof": -0.48,
+   "pred_mean": -0.53,
+   "per_pair_full": {
+    "urd": -0.54,
+    "hin": -0.97,
+    "ben": -0.67,
+    "npi": -0.49,
+    "sin": 0.12,
+    "arb": -0.34
+   },
+   "per_pair_pred": {
+    "urd": -0.56,
+    "hin": -0.98,
+    "ben": -0.72,
+    "npi": -0.56,
+    "sin": 0.03,
+    "arb": -0.37
+   },
+   "mae_imputed": 0.045,
+   "mae_top32": 0.141,
+   "mean_ok": true,
+   "mae_ok": true,
+   "cov_nat": 0.988,
+   "cov_rom": 0.86,
+   "pairs_cov_rom_lower": 6
+  },
+  "P13d": true
+ },
+ "pooled|Q4_K_M": {
+  "models": [
+   "gemma3-12b",
+   "llama31-8b",
+   "qwen3-8b",
+   "qwen35-9b"
+  ],
+  "points": 24,
+  "final": false,
+  "yf": {
+   "intercept": -0.444,
+   "slope": 1.0,
+   "wild_p": 0.039,
+   "pct": 56
+  },
+  "y32": {
+   "intercept": -0.307,
+   "slope": 1.17,
+   "wild_p": 0.057,
+   "pct": 36
+  },
+  "yf_without_llama": {
+   "intercept": -0.408,
+   "slope": 1.07,
+   "wild_p": 0.041
+  }
+ },
+ "pooled|Q3_K_M": {
+  "models": [
+   "gemma3-12b",
+   "llama31-8b",
+   "qwen3-8b",
+   "qwen35-9b"
+  ],
+  "points": 24,
+  "final": false,
+  "yf": {
+   "intercept": -0.404,
+   "slope": 1.01,
+   "wild_p": 0.041,
+   "pct": 50
+  },
+  "y32": {
+   "intercept": -0.264,
+   "slope": 1.18,
+   "wild_p": 0.069,
+   "pct": 30
+  },
+  "yf_without_llama": {
+   "intercept": -0.384,
+   "slope": 1.04,
+   "wild_p": 0.042
+  }
+ }
+}
