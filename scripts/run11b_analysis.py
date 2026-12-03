@@ -105,7 +105,7 @@ for m in LANDED:
         v = {"rho32": round(float(h.rho32.mean()), 2), "rhof": round(float(h.rhof.mean()), 2), "pred_mean": pr["mean"],
              "per_pair_full": {l: round(float(h.rhof[l]), 2) for l in h.index}, "per_pair_pred": pr["rho"],
              "mae_imputed": round(mae_imp, 3), "mae_top32": round(mae_top, 3),
-             "mean_ok": bool(abs(pr["mean"] - h.rhof.mean()) <= 0.10), "mae_ok": bool(mae_imp < 0.10),
+             "mean_absdiff": round(float(abs(pr["mean"] - h.rhof.mean())), 2), "mean_ok": bool(abs(pr["mean"] - h.rhof.mean()) <= 0.10), "mae_ok": bool(mae_imp < 0.10),
              "cov_nat": round(float(h.cov_nat.mean()), 3), "cov_rom": round(float(h.cov_rom.mean()), 3),
              "pairs_cov_rom_lower": int((h.cov_rom < h.cov_nat).sum())}
         N[m][c] = v

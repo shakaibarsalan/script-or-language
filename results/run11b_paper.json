@@ -1,0 +1,212 @@
+{
+ "A": {
+  "Q4_K_M": {
+   "n": 36,
+   "yf": {
+    "intercept": -0.379,
+    "slope": 1.0,
+    "wild_p": 0.042,
+    "pct": 46,
+    "ci": [
+     -0.63,
+     -0.05
+    ],
+    "ci_edge_hit": false
+   },
+   "y32": {
+    "intercept": -0.244,
+    "slope": 1.18,
+    "wild_p": 0.117,
+    "pct": 28,
+    "ci": [
+     -0.54,
+     0.13
+    ],
+    "ci_edge_hit": false
+   },
+   "yf_without_llama": {
+    "intercept": -0.344,
+    "slope": 1.05,
+    "wild_p": 0.045,
+    "pct": 41
+   }
+  },
+  "Q3_K_M": {
+   "n": 36,
+   "yf": {
+    "intercept": -0.334,
+    "slope": 1.01,
+    "wild_p": 0.046,
+    "pct": 40,
+    "ci": [
+     -0.6,
+     -0.02
+    ],
+    "ci_edge_hit": false
+   },
+   "y32": {
+    "intercept": -0.197,
+    "slope": 1.2,
+    "wild_p": 0.2,
+    "pct": 22,
+    "ci": [
+     -0.5,
+     0.17
+    ],
+    "ci_edge_hit": false
+   },
+   "yf_without_llama": {
+    "intercept": -0.308,
+    "slope": 1.05,
+    "wild_p": 0.051,
+    "pct": 36
+   }
+  }
+ },
+ "B": {
+  "within-language slope = 1 (Q4_K_M, top-32, 6 models, 14 languages)": {
+   "p": 0.0001,
+   "holm": 0.001
+  },
+  "KV q4_0 minus Q4_K_M within-language slope = 0 (6 models, 14 languages)": {
+   "p": 0.022,
+   "holm": 0.088
+  },
+  "full-KL intercept = 0 (Q4_K_M, 6 measured models, 200 passages)": {
+   "p": 0.042,
+   "holm": 0.126
+  },
+  "top-32 intercept = 0 at Q2_K (6 models, 14 languages)": {
+   "p": 0.082,
+   "holm": 0.164
+  },
+  "top-32 intercept = 0 (Q4_K_M, 6 models, 14 languages)": {
+   "p": 0.513,
+   "holm": 0.513
+  }
+ },
+ "C": {
+  "Q4_K_M": {
+   "n": 36,
+   "fe_full": 0.59,
+   "fe_full_ci": [
+    0.49,
+    0.77
+   ],
+   "fe_top32": 0.72,
+   "fe_top32_ci": [
+    0.63,
+    0.85
+   ],
+   "pooled_full": 1.0,
+   "pooled_top32": 1.18,
+   "mean_rho_full": -0.38,
+   "mean_rho_top32": -0.22,
+   "fe_full_loo": {
+    "gemma3-12b": 0.49,
+    "gemma3-4b": 0.64,
+    "llama31-8b": 0.66,
+    "nemo-12b": 0.62,
+    "qwen3-8b": 0.54,
+    "qwen35-9b": 0.6
+   },
+   "fe_full_loo_range": [
+    0.49,
+    0.66
+   ]
+  },
+  "Q3_K_M": {
+   "n": 36,
+   "fe_full": 0.64,
+   "fe_full_ci": [
+    0.59,
+    0.74
+   ],
+   "fe_top32": 0.76,
+   "fe_top32_ci": [
+    0.7,
+    0.81
+   ],
+   "pooled_full": 1.01,
+   "pooled_top32": 1.2,
+   "mean_rho_full": -0.33,
+   "mean_rho_top32": -0.16,
+   "fe_full_loo": {
+    "gemma3-12b": 0.55,
+    "gemma3-4b": 0.68,
+    "llama31-8b": 0.69,
+    "nemo-12b": 0.66,
+    "qwen3-8b": 0.62,
+    "qwen35-9b": 0.64
+   },
+   "fe_full_loo_range": [
+    0.55,
+    0.69
+   ]
+  }
+ },
+ "D": {
+  "Q4_K_M": {
+   "n": 30,
+   "intercept": -0.37,
+   "wild_p": 0.086,
+   "pct": 45
+  },
+  "Q3_K_M": {
+   "n": 30,
+   "intercept": -0.34,
+   "wild_p": 0.087,
+   "pct": 41
+  }
+ },
+ "E": {
+  "Q4_K_M": {
+   "paired_raw": 0.4,
+   "paired_raw_pct": 49,
+   "paired_raw_p": 0.041,
+   "paired_adj": 0.41,
+   "paired_adj_pct": 50,
+   "paired_adj_p": 0.023,
+   "by_model_adj": {
+    "gemma3-12b": 0.44,
+    "gemma3-4b": -0.06,
+    "llama31-8b": 0.98,
+    "nemo-12b": 0.41,
+    "qwen3-8b": 0.69,
+    "qwen35-9b": -0.02
+   },
+   "by_model_raw": {
+    "gemma3-12b": 0.43,
+    "gemma3-4b": 0.19,
+    "llama31-8b": 0.59,
+    "nemo-12b": 0.34,
+    "qwen3-8b": 0.53,
+    "qwen35-9b": 0.32
+   }
+  },
+  "Q3_K_M": {
+   "paired_raw": 0.34,
+   "paired_raw_pct": 41,
+   "paired_raw_p": 0.047,
+   "paired_adj": 0.4,
+   "paired_adj_pct": 49,
+   "paired_adj_p": 0.023,
+   "by_model_adj": {
+    "gemma3-12b": 0.36,
+    "gemma3-4b": -0.03,
+    "llama31-8b": 0.9,
+    "nemo-12b": 0.44,
+    "qwen3-8b": 0.58,
+    "qwen35-9b": 0.14
+   },
+   "by_model_raw": {
+    "gemma3-12b": 0.37,
+    "gemma3-4b": 0.16,
+    "llama31-8b": 0.48,
+    "nemo-12b": 0.23,
+    "qwen3-8b": 0.49,
+    "qwen35-9b": 0.33
+   }
+  }
+ }
+}

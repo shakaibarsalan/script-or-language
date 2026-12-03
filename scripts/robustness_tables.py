@@ -122,14 +122,14 @@ open(os.path.join(TAB, "acc_drop.tex"), "w", encoding="utf-8").write("\n".join(L
 print("wrote primary_estimand.tex (without Gemma-4), gemma4_check.tex, acc_drop.tex")
 
 # ---- review round 11: headline tests with wild p and Holm adjustment (main text); round 14: wild-inverted CIs
-R11, RUN11, R14 = R("round11.json"), R("run11.json"), R("round14.json")
+R11, R14, RB = R("round11.json"), R("round14.json"), R("run11b_paper.json")  # run 11b (3 Dec): six measured full-KL models, 200 passages
 WI = R14["A"]
-a6 = R8["A"]["6 models, 14 languages|Q4_K_M"]; q2 = R8["A"]["6 models, 14 languages|Q2_K"]; f4 = RUN11["pooled4|Q4_K_M"]["yf"]
-kv = R11["A"]["6 models, 14 languages"]; H = R11["B"]
+a6 = R8["A"]["6 models, 14 languages|Q4_K_M"]; q2 = R8["A"]["6 models, 14 languages|Q2_K"]; f6 = RB["A"]["Q4_K_M"]["yf"]
+kv = R11["A"]["6 models, 14 languages"]; H = RB["B"]  # Holm with the six-model full-KL test in the family
 pf = lambda x: "$<$0.001" if x < 0.001 else f"{x:.3f}"  # noqa: E731
 rows = [("Slope within language (H$_0$: 1)", "top-32, \\qfour", ci(a6["fe"], WI["fe_slope_q4"]["ci"], sign=False), "within-language slope = 1 (Q4_K_M, top-32, 6 models, 14 languages)"),
         ("Intercept", "top-32, \\qfour", ci(a6["intercept"], WI["intercept_top32_q4"]["ci"]), "top-32 intercept = 0 (Q4_K_M, 6 models, 14 languages)"),
-        ("Intercept", "full KL, \\qfour$^{a}$", ci(f4["intercept"], WI["intercept_fullkl4_q4"]["ci"]), "full-KL intercept = 0 (Q4_K_M, 4 measured models, 100 passages)"),
+        ("Intercept", "full KL, \\qfour$^{a}$", ci(f6["intercept"], f6["ci"]), "full-KL intercept = 0 (Q4_K_M, 6 measured models, 200 passages)"),
         ("Intercept", "top-32, \\qtwo", ci(q2["intercept"], WI["intercept_top32_q2"]["ci"]), "top-32 intercept = 0 at Q2_K (6 models, 14 languages)"),
         ("Slope, KV q4\\_0 $-$ \\qfour", "top-32", ci(kv["slope_diff"], WI["kv_minus_q4_slope"]["ci"]), "KV q4_0 minus Q4_K_M within-language slope = 0 (6 models, 14 languages)")]
 L = [r"\begin{tabular}{llccc}", r"\toprule", r"Estimand & Metric & Estimate [95\% wild CI] & Wild $p$ & Holm $p$ \\", r"\midrule"]

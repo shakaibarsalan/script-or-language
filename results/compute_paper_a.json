@@ -46,5 +46,14 @@
  "note_run9": "Run 9 (1 Dec): session length from the last timestamp in the kernel log (15,698 s).",
  "kaggle_t4x2_session_hours_run10": {
   "seg_llama31_8b": 1.81
- }
+ },
+ "note_run11": "Run 11 (2-3 Dec): session length from the last timestamp in each kernel log (results/raw/fullkl-*/sol-*.log: 5,767 / 15,024 / 16,489 / 12,177 s). The API-pushed copies of the Qwen3-8B and Mistral-Nemo jobs were stopped while QUEUED and never ran, so they used no quota.",
+ "kaggle_t4x2_session_hours_run11": {
+  "fullkl_gemma3_4b_first100": 1.6,
+  "fullkl_qwen3_8b": 4.17,
+  "fullkl_nemo_12b": 4.58,
+  "fullkl_gemma3_4b": 3.38
+ },
+ "kaggle_t4x2_session_hours_run11_total": 13.7,
+ "kaggle_t4x2_session_hours_total_all_with_run11": 98.5
 }
