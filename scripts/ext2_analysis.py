@@ -42,10 +42,13 @@ def base_items():
     return df
 
 
-def raw_or_file(pattern, name, cols):
-    """Rows from the raw run folders (and write the per-item file), else from the per-item file."""
+def raw_or_file(pattern, name, cols, only=None):
+    """Rows from the raw run folders (and write the per-item file), else from the per-item file.
+    only: run-folder names to keep (later runs reuse the fullkl-<model> folder names but are analysed by their own scripts)."""
     path = os.path.join(ROOT, "results", f"ext2_items_{name}.csv.gz")
     dirs = sorted(glob.glob(os.path.join(RAW, pattern)))
+    if only is not None:
+        dirs = [d for d in dirs if os.path.relpath(d, RAW).split(os.sep)[0] in only]
     if dirs:
         rows = []
         for d in dirs:
@@ -124,7 +127,8 @@ def rho_pairs(g, col):
 def run7(base, N, L):
     cols = ["model", "config", "src", "variant", "key", "n_tok_text", "nll_ref", "nll", "kl_top32_sum", "kl_full_sum",
             "ref_tail_mass_sum", "top1_agree"]
-    fk = raw_or_file("fullkl-*/results/fullkl", "fullkl", cols)
+    fk = raw_or_file("fullkl-*/results/fullkl", "fullkl", cols,
+                    only=("fullkl-llama31", "fullkl-gemma3", "fullkl-qwen35"))  # runs 7 and 9 only; run 11 and Gemma-4 have their own scripts
     if fk is None:
         return
     M = {}

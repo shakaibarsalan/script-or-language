@@ -60,13 +60,24 @@ python scripts/fullkl_impute_r3.py
 python scripts/fullkl_impute_boot.py
 python scripts/run9_analysis.py
 python scripts/fullkl_matched.py
+python scripts/run10_analysis.py
+python scripts/gemma4_check_r3.py
+python scripts/g4hf_compare.py
+python scripts/g4sanity_summary.py
+python scripts/round8_r3.py
 python scripts/run11_analysis.py
+python scripts/round11_r3.py
+python scripts/fig_crossover_r11.py
+python scripts/round12_r3.py
+python scripts/round13_r3.py
+python scripts/round14_r3.py
+python scripts/round15_r3.py
 python scripts/run11b_analysis.py
 python scripts/run11b_paper.py
 python scripts/robustness_tables.py
 python scripts/check_numbers.py
 ```
-Each script rewrites its files in `results/` and `paper/`; `git diff` then shows what changed (expected: an input-path header line and the last floating-point digit of two CSV files). `surprisal_matched.py` needs the per-token arrays, which are not released (about 240 MB, available on request); without them it keeps the shipped `results/surprisal_matched.csv`, from which `surprisal_ci.py` works. `check_numbers.py` traces every number in the paper sources to these files and should end with `numbers not traced automatically: 0`.
+Each script rewrites its files in `results/` and `paper/`; `git diff` then shows what changed (expected: an input-path header line and the last floating-point digit of two CSV files). `surprisal_matched.py` needs the per-token arrays, which are not released (about 240 MB, available on request); without them it keeps the shipped `results/surprisal_matched.csv`, from which `surprisal_ci.py` works. `position_r3.py` and `token_types_r3.py` also need the per-token arrays, so they are not in the list above; their outputs are shipped in `results/`. `check_numbers.py` traces every number in the paper sources to these files and should end with `numbers not traced automatically: 0`.
 
 Exact versions: llama.cpp commits c0159f9c (Llama-3.1, Gemma-3 quants) and a956a852 (Qwen3.5, Gemma-4 quants, and the scorer). Both give bit-identical tensors for Llama-3.1 Q4_K_M and Q2_K (`results/quant_versioncheck.txt`).
 
