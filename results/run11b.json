@@ -1,6 +1,7 @@
 {
  "landed": [
-  "qwen3-8b"
+  "qwen3-8b",
+  "nemo-12b"
  ],
  "qwen3-8b": {
   "items": 6000,
@@ -63,57 +64,120 @@
   },
   "P13d": true
  },
+ "nemo-12b": {
+  "items": 6000,
+  "complete_passages": 200,
+  "Q4_K_M": {
+   "rho32": -0.19,
+   "rhof": -0.34,
+   "pred_mean": -0.37,
+   "per_pair_full": {
+    "urd": -0.35,
+    "hin": -0.5,
+    "ben": -0.42,
+    "npi": -0.28,
+    "sin": -0.23,
+    "arb": -0.24
+   },
+   "per_pair_pred": {
+    "urd": -0.37,
+    "hin": -0.52,
+    "ben": -0.46,
+    "npi": -0.33,
+    "sin": -0.22,
+    "arb": -0.34
+   },
+   "mae_imputed": 0.04,
+   "mae_top32": 0.168,
+   "mean_ok": true,
+   "mae_ok": true,
+   "cov_nat": 0.823,
+   "cov_rom": 0.71,
+   "pairs_cov_rom_lower": 5
+  },
+  "Q3_K_M": {
+   "rho32": -0.09,
+   "rhof": -0.23,
+   "pred_mean": -0.28,
+   "per_pair_full": {
+    "urd": -0.17,
+    "hin": -0.49,
+    "ben": -0.28,
+    "npi": -0.22,
+    "sin": -0.08,
+    "arb": -0.17
+   },
+   "per_pair_pred": {
+    "urd": -0.22,
+    "hin": -0.51,
+    "ben": -0.32,
+    "npi": -0.27,
+    "sin": -0.07,
+    "arb": -0.26
+   },
+   "mae_imputed": 0.042,
+   "mae_top32": 0.161,
+   "mean_ok": true,
+   "mae_ok": true,
+   "cov_nat": 0.831,
+   "cov_rom": 0.722,
+   "pairs_cov_rom_lower": 5
+  },
+  "P13d": true
+ },
  "pooled|Q4_K_M": {
   "models": [
    "gemma3-12b",
    "llama31-8b",
+   "nemo-12b",
    "qwen3-8b",
    "qwen35-9b"
   ],
-  "points": 24,
+  "points": 30,
   "final": false,
   "yf": {
-   "intercept": -0.444,
-   "slope": 1.0,
-   "wild_p": 0.039,
-   "pct": 56
+   "intercept": -0.425,
+   "slope": 1.01,
+   "wild_p": 0.038,
+   "pct": 53
   },
   "y32": {
-   "intercept": -0.307,
-   "slope": 1.17,
-   "wild_p": 0.057,
-   "pct": 36
+   "intercept": -0.298,
+   "slope": 1.2,
+   "wild_p": 0.045,
+   "pct": 35
   },
   "yf_without_llama": {
-   "intercept": -0.408,
-   "slope": 1.07,
-   "wild_p": 0.041
+   "intercept": -0.392,
+   "slope": 1.06,
+   "wild_p": 0.04
   }
  },
  "pooled|Q3_K_M": {
   "models": [
    "gemma3-12b",
    "llama31-8b",
+   "nemo-12b",
    "qwen3-8b",
    "qwen35-9b"
   ],
-  "points": 24,
+  "points": 30,
   "final": false,
   "yf": {
-   "intercept": -0.404,
-   "slope": 1.01,
+   "intercept": -0.374,
+   "slope": 1.02,
    "wild_p": 0.041,
-   "pct": 50
+   "pct": 45
   },
   "y32": {
-   "intercept": -0.264,
-   "slope": 1.18,
-   "wild_p": 0.069,
-   "pct": 30
+   "intercept": -0.245,
+   "slope": 1.22,
+   "wild_p": 0.055,
+   "pct": 28
   },
   "yf_without_llama": {
-   "intercept": -0.384,
-   "slope": 1.04,
+   "intercept": -0.351,
+   "slope": 1.05,
    "wild_p": 0.042
   }
  }
