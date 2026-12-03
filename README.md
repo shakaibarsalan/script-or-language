@@ -1,6 +1,6 @@
-# Script or Language? A digraphic natural experiment on weight and KV-cache quantization
+# Script or Token Count? Weight and KV-cache quantization on the same text in two scripts
 
-Code and per-item results for the paper *Script or Language? A Digraphic Natural Experiment on Weight and KV-Cache Quantization*. The arXiv link will be added once the preprint is posted.
+Code and per-item results for the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts*. The arXiv link will be added once the preprint is posted.
 
 We compare the **same content in two scripts of the same language**: Urdu in Nastaliq vs Roman Urdu, Hindi/Bengali/Nepali/Sinhala in native vs Latin script, and Arabic vs Arabizi. The texts come from Belebele, Dakshina and FLORES-200. We measure how GGUF weight quantization and llama.cpp KV-cache quantization change each model's predictions, using KL divergence from a Q8_0 reference, answer flips and bits per passage. The models are Llama-3.1-8B-Instruct, Qwen3.5-9B, Gemma-3-12B-it and Gemma-4-12B-it, plus Qwen3-8B, Mistral-Nemo-12B and Gemma-3-4B-it in the replication.
 
@@ -31,7 +31,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 3. **Analyse:** see the next section.
 
 ## Reproduce every number in the paper from the released results
-No GPU is needed. Download `results_items.zip` from this repository's latest release page (v1.1 adds runs 9 and 10), then run, from the repository root:
+No GPU is needed. Download `results_items.zip` from this repository's latest release page (the latest release adds the full-vocabulary KL runs for Gemma-3-4B, Qwen3-8B and Mistral-Nemo), then run, from the repository root:
 ```
 pip install numpy pandas scipy statsmodels matplotlib tabulate
 unzip results_items.zip -d results/raw
@@ -60,6 +60,10 @@ python scripts/fullkl_impute_r3.py
 python scripts/fullkl_impute_boot.py
 python scripts/run9_analysis.py
 python scripts/fullkl_matched.py
+python scripts/run11_analysis.py
+python scripts/run11b_analysis.py
+python scripts/run11b_paper.py
+python scripts/robustness_tables.py
 python scripts/check_numbers.py
 ```
 Each script rewrites its files in `results/` and `paper/`; `git diff` then shows what changed (expected: an input-path header line and the last floating-point digit of two CSV files). `surprisal_matched.py` needs the per-token arrays, which are not released (about 240 MB, available on request); without them it keeps the shipped `results/surprisal_matched.csv`, from which `surprisal_ci.py` works. `check_numbers.py` traces every number in the paper sources to these files and should end with `numbers not traced automatically: 0`.
@@ -74,4 +78,4 @@ Exact versions: llama.cpp commits c0159f9c (Llama-3.1, Gemma-3 quants) and a956a
 Code: MIT (see `LICENSE`). Results and derived data: CC BY-SA 4.0, with attribution to Belebele, FLORES-200 and Dakshina (Roark et al., 2020).
 
 ## Citation
-If you use this code or the results, please cite the paper *Script or Language? A Digraphic Natural Experiment on Weight and KV-Cache Quantization* (2026). A BibTeX entry with the arXiv identifier will be added here once the preprint is posted.
+If you use this code or the results, please cite the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts* (2026). A BibTeX entry with the arXiv identifier will be added here once the preprint is posted.
