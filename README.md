@@ -2,7 +2,7 @@
 
 Code and per-item results for the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts*. The arXiv link will be added once the preprint is posted.
 
-We compare the **same content in two scripts of the same language**: Urdu in Nastaliq vs Roman Urdu, Hindi/Bengali/Nepali/Sinhala in native vs Latin script, and Arabic vs Arabizi. The texts come from Belebele, Dakshina and FLORES-200. We measure how GGUF weight quantization and llama.cpp KV-cache quantization change each model's predictions, using KL divergence from a Q8_0 reference, answer flips and bits per passage. The models are Llama-3.1-8B-Instruct, Qwen3.5-9B, Gemma-3-12B-it and Gemma-4-12B-it, plus Qwen3-8B, Mistral-Nemo-12B and Gemma-3-4B-it in the replication.
+We compare the same content in two scripts of the same language: Urdu in Nastaliq vs Roman Urdu, Hindi/Bengali/Nepali/Sinhala in native vs Latin script, and Arabic vs Arabizi. The texts come from Belebele, Dakshina and FLORES-200. We measure how GGUF weight quantization and llama.cpp KV-cache quantization change each model's predictions, using KL divergence from a Q8_0 reference, answer flips and bits per passage. The models are Llama-3.1-8B-Instruct, Qwen3.5-9B, Gemma-3-12B-it and Gemma-4-12B-it, plus Qwen3-8B, Mistral-Nemo-12B and Gemma-3-4B-it in the replication.
 
 No model weights are included. Every model and quantized file can be rebuilt from public Hugging Face repositories with the commands below.
 
@@ -26,7 +26,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 | `PREDICTIONS.md` | Every prediction fixed before the corresponding runs, word for word, with the commit that fixed it |
 
 ## Reproduce
-1. **Quantize** (CPU): `python kaggle/make_kernels.py`, then push `kaggle/sol-quant-<model>`. This runs llama.cpp `llama-quantize` from BF16 GGUF, with **no importance matrix**, to Q4_K_M, Q3_K_M and Q2_K.
+1. **Quantize** (CPU): `python kaggle/make_kernels.py`, then push `kaggle/sol-quant-<model>`. This runs llama.cpp `llama-quantize` from BF16 GGUF, with no importance matrix, to Q4_K_M, Q3_K_M and Q2_K.
 2. **Score** (GPU): push `kaggle/sol-w2-<model>` (T4×2). It installs llama-cpp-python 0.3.37 built for CUDA 13 / sm_75; the build steps are inside the kernel.
 3. **Analyse:** see the next section.
 
