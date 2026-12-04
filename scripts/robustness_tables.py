@@ -31,7 +31,7 @@ for skey, sname in SETS:
         a = A["A"][f"{skey}|{c}"]
         fe = Bb["E"].get(f"{skey}|{c}")
         fl = Bb["F"][f"{skey}|{c}|included"]
-        fe_txt = ci(fe["fe"], fe["fe_ci"], sign=False) if fe else "--"
+        fe_txt = ci(fe["fe"], fe["fe_ci"], sign=False) if fe else "n/a"
         L.append(f"{sname if i == 0 else ''} & {cn} & {ci(a['intercept'], a['intercept_ci'])} & {ci(a['rho'], a['rho_ci'])} & {fe_txt} & {fl['p']:.2f} \\\\")
     L.append(r"\midrule" if skey != SETS[-1][0] else r"\bottomrule")
 L.append(r"\end{tabular}")
@@ -46,9 +46,9 @@ for c, cn in [("Q4_K_M", r"\qfour"), ("Q3_K_M", r"\qthree")]:
     for i, m in enumerate(NAME):
         v = F[f"all six pairs|{c}|{m}"]
         sp = v["condlogit_spline"]
-        sp_txt = f"{sp['or_equal_margin']:.2f} [{sp['or_ci'][0]:.2f}, {sp['or_ci'][1]:.2f}]" if sp else "--"
+        sp_txt = f"{sp['or_equal_margin']:.2f} [{sp['or_ci'][0]:.2f}, {sp['or_ci'][1]:.2f}]" if sp else "n/a"
         lo = F.get(f"logodds|{c}|{m}")
-        sp_txt += " & " + (f"{lo['or_equal_margin']:.2f} [{lo['or_ci'][0]:.2f}, {lo['or_ci'][1]:.2f}]" if lo else "--")
+        sp_txt += " & " + (f"{lo['or_equal_margin']:.2f} [{lo['or_ci'][0]:.2f}, {lo['or_ci'][1]:.2f}]" if lo else "n/a")
         L.append(f"{cn if i == 0 else ''} & {NAME[m]} & {v['raw'][0]:.1f} / {v['raw'][1]:.1f} & {v['std'][0]:.1f} / {v['std'][1]:.1f} & "
                  f"{v['ratio']:.1f} [{v['ratio_ci'][0]:.1f}, {v['ratio_ci'][1]:.1f}] & {sp_txt} \\\\")
     L.append(r"\midrule" if c == "Q4_K_M" else r"\bottomrule")
@@ -65,7 +65,7 @@ langs = ["urdu", "sindhi", "punjabi", "hindi", "bengali", "sinhala", "gujarati",
 tab = {(r["model"], r["language"]): math.exp(float(r["x"])) for r in pts}
 L = [r"\begin{tabular}{l" + "c" * len(NAME) + "}", r"\toprule", "Language & " + " & ".join(NAME.values()) + r" \\", r"\midrule"]
 for lg in langs:
-    L.append(lg.capitalize() + " & " + " & ".join(f"{tab[(m, lg)]:.2f}" if (m, lg) in tab else "--" for m in NAME) + r" \\")
+    L.append(lg.capitalize() + " & " + " & ".join(f"{tab[(m, lg)]:.2f}" if (m, lg) in tab else "n/a" for m in NAME) + r" \\")
 L += [r"\bottomrule", r"\end{tabular}"]
 open(os.path.join(TAB, "dakshina_tokens.tex"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 print("wrote dakshina_tokens.tex")

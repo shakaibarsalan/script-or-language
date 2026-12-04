@@ -88,7 +88,7 @@ for c in CFG:
     for i, m in enumerate(MODELS):
         d = fl[f"{m}|{c}"]
         hi, lo = d["hi_margin"], d["lo_margin"]
-        lo_s = f"{lo['nat']:.1f} / {lo['rom']:.1f}" if lo["n"] >= 10 else "--"
+        lo_s = f"{lo['nat']:.1f} / {lo['rom']:.1f}" if lo["n"] >= 10 else "n/a"
         T3 += (CNAME[c] if i == 0 else "") + f" & {MNAME[m]} & {d['n']:,} & {d['nat']:.1f} / {d['rom']:.1f} & " \
               f"{hi['n']:,} & {hi['nat']:.1f} / {hi['rom']:.1f} & {lo['n']:,} & {lo_s} \\\\\n"
     if c != CFG[-1]:
