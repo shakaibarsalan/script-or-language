@@ -1,0 +1,32 @@
+{
+ "gu": {
+  "test_lines": 5000,
+  "eligible": 3923,
+  "picked": 300
+ },
+ "kn": {
+  "test_lines": 5000,
+  "eligible": 3240,
+  "picked": 300
+ },
+ "ml": {
+  "test_lines": 5000,
+  "eligible": 2625,
+  "picked": 300
+ },
+ "mr": {
+  "test_lines": 5000,
+  "eligible": 2972,
+  "picked": 300
+ },
+ "ta": {
+  "test_lines": 5000,
+  "eligible": 2881,
+  "picked": 300
+ },
+ "te": {
+  "test_lines": 5000,
+  "eligible": 2677,
+  "picked": 300
+ }
+}

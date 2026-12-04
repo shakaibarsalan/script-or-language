@@ -1,0 +1,53 @@
+{
+ "ur": {
+  "dev_lines": 4879,
+  "eligible": 3318,
+  "dropped_verbatim": 0,
+  "picked": 200
+ },
+ "hi": {
+  "dev_lines": 5000,
+  "eligible": 3809,
+  "dropped_verbatim": 0,
+  "picked": 200
+ },
+ "bn": {
+  "dev_lines": 5000,
+  "eligible": 3588,
+  "dropped_verbatim": 0,
+  "picked": 200
+ },
+ "si": {
+  "dev_lines": 5000,
+  "eligible": 3904,
+  "dropped_verbatim": 4,
+  "picked": 200
+ },
+ "sd": {
+  "dev_lines": 4999,
+  "eligible": 3841,
+  "dropped_verbatim": 1,
+  "picked": 200
+ },
+ "pa": {
+  "dev_lines": 5000,
+  "eligible": 3951,
+  "dropped_verbatim": 0,
+  "picked": 200
+ },
+ "npi_Deva": {
+  "dev_lines": 997,
+  "dropped_verbatim": 1,
+  "picked": 200
+ },
+ "arb_Arab": {
+  "dev_lines": 997,
+  "dropped_verbatim": 0,
+  "picked": 200
+ },
+ "_total": {
+  "sentences": 2800,
+  "chars": 296457,
+  "buckets": 14
+ }
+}

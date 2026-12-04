@@ -1,0 +1,402 @@
+[
+ {
+  "variant": "urd_Arab",
+  "key": "4",
+  "bos_ok": true,
+  "n_tok": 21,
+  "nll": 228.32225036621094,
+  "nll_per_tok": 10.872488021850586,
+  "entropy_per_tok": 3.2455296516418457,
+  "top1_acc": 0.095238097012043
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "4",
+  "bos_ok": true,
+  "n_tok": 26,
+  "nll": 250.02932739257812,
+  "nll_per_tok": 9.616512298583984,
+  "entropy_per_tok": 2.393779754638672,
+  "top1_acc": 0.1538461595773697
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "6",
+  "bos_ok": true,
+  "n_tok": 39,
+  "nll": 382.05938720703125,
+  "nll_per_tok": 9.796394348144531,
+  "entropy_per_tok": 2.2172093391418457,
+  "top1_acc": 0.10256410390138626
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "6",
+  "bos_ok": true,
+  "n_tok": 52,
+  "nll": 411.0830383300781,
+  "nll_per_tok": 7.90544319152832,
+  "entropy_per_tok": 2.0936992168426514,
+  "top1_acc": 0.23076923191547394
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "69",
+  "bos_ok": true,
+  "n_tok": 32,
+  "nll": 274.554931640625,
+  "nll_per_tok": 8.579841613769531,
+  "entropy_per_tok": 2.250934600830078,
+  "top1_acc": 0.125
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "69",
+  "bos_ok": true,
+  "n_tok": 40,
+  "nll": 358.8887023925781,
+  "nll_per_tok": 8.972217559814453,
+  "entropy_per_tok": 2.3608694076538086,
+  "top1_acc": 0.125
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "74",
+  "bos_ok": true,
+  "n_tok": 12,
+  "nll": 155.47586059570312,
+  "nll_per_tok": 12.956321716308594,
+  "entropy_per_tok": 3.848146438598633,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "74",
+  "bos_ok": true,
+  "n_tok": 17,
+  "nll": 147.74114990234375,
+  "nll_per_tok": 8.690655708312988,
+  "entropy_per_tok": 3.8075265884399414,
+  "top1_acc": 0.11764705926179886
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "78",
+  "bos_ok": true,
+  "n_tok": 25,
+  "nll": 313.97247314453125,
+  "nll_per_tok": 12.55889892578125,
+  "entropy_per_tok": 2.852693557739258,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "78",
+  "bos_ok": true,
+  "n_tok": 25,
+  "nll": 390.017333984375,
+  "nll_per_tok": 15.600693702697754,
+  "entropy_per_tok": 2.981078863143921,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "87",
+  "bos_ok": true,
+  "n_tok": 14,
+  "nll": 170.4675750732422,
+  "nll_per_tok": 12.176255226135254,
+  "entropy_per_tok": 3.0847957134246826,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "87",
+  "bos_ok": true,
+  "n_tok": 18,
+  "nll": 214.45338439941406,
+  "nll_per_tok": 11.914076805114746,
+  "entropy_per_tok": 3.68269944190979,
+  "top1_acc": 0.1111111119389534
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "128",
+  "bos_ok": true,
+  "n_tok": 28,
+  "nll": 275.12872314453125,
+  "nll_per_tok": 9.82602596282959,
+  "entropy_per_tok": 2.4278130531311035,
+  "top1_acc": 0.0714285746216774
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "128",
+  "bos_ok": true,
+  "n_tok": 30,
+  "nll": 288.8876037597656,
+  "nll_per_tok": 9.629587173461914,
+  "entropy_per_tok": 2.9758872985839844,
+  "top1_acc": 0.06666667014360428
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "136",
+  "bos_ok": true,
+  "n_tok": 22,
+  "nll": 379.9999694824219,
+  "nll_per_tok": 17.27272605895996,
+  "entropy_per_tok": 2.2508256435394287,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "136",
+  "bos_ok": true,
+  "n_tok": 32,
+  "nll": 304.0867614746094,
+  "nll_per_tok": 9.502711296081543,
+  "entropy_per_tok": 2.4967212677001953,
+  "top1_acc": 0.09375
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "156",
+  "bos_ok": true,
+  "n_tok": 27,
+  "nll": 340.413818359375,
+  "nll_per_tok": 12.607918739318848,
+  "entropy_per_tok": 2.1530139446258545,
+  "top1_acc": 0.1111111119389534
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "156",
+  "bos_ok": true,
+  "n_tok": 33,
+  "nll": 350.566162109375,
+  "nll_per_tok": 10.62321662902832,
+  "entropy_per_tok": 2.718461275100708,
+  "top1_acc": 0.03030303120613098
+ },
+ {
+  "variant": "urd_Arab",
+  "key": "181",
+  "bos_ok": true,
+  "n_tok": 18,
+  "nll": 212.49996948242188,
+  "nll_per_tok": 11.805553436279297,
+  "entropy_per_tok": 3.646709442138672,
+  "top1_acc": 0.0555555559694767
+ },
+ {
+  "variant": "urd_Latn",
+  "key": "181",
+  "bos_ok": true,
+  "n_tok": 21,
+  "nll": 211.88961791992188,
+  "nll_per_tok": 10.089982032775879,
+  "entropy_per_tok": 3.75486421585083,
+  "top1_acc": 0.1428571492433548
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "5",
+  "bos_ok": true,
+  "n_tok": 26,
+  "nll": 306.3636779785156,
+  "nll_per_tok": 11.783218383789062,
+  "entropy_per_tok": 2.7922894954681396,
+  "top1_acc": 0.11538461595773697
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "5",
+  "bos_ok": true,
+  "n_tok": 45,
+  "nll": 346.3418273925781,
+  "nll_per_tok": 7.6964850425720215,
+  "entropy_per_tok": 2.6295223236083984,
+  "top1_acc": 0.15555556118488312
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "70",
+  "bos_ok": true,
+  "n_tok": 21,
+  "nll": 176.51695251464844,
+  "nll_per_tok": 8.405569076538086,
+  "entropy_per_tok": 2.6033923625946045,
+  "top1_acc": 0.095238097012043
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "70",
+  "bos_ok": true,
+  "n_tok": 23,
+  "nll": 210.3095245361328,
+  "nll_per_tok": 9.143892288208008,
+  "entropy_per_tok": 2.4588701725006104,
+  "top1_acc": 0.17391304671764374
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "75",
+  "bos_ok": true,
+  "n_tok": 35,
+  "nll": 350.47552490234375,
+  "nll_per_tok": 10.013586044311523,
+  "entropy_per_tok": 2.8677923679351807,
+  "top1_acc": 0.08571428805589676
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "75",
+  "bos_ok": true,
+  "n_tok": 50,
+  "nll": 554.5787963867188,
+  "nll_per_tok": 11.091575622558594,
+  "entropy_per_tok": 3.085540771484375,
+  "top1_acc": 0.03999999910593033
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "80",
+  "bos_ok": true,
+  "n_tok": 32,
+  "nll": 284.763916015625,
+  "nll_per_tok": 8.898872375488281,
+  "entropy_per_tok": 1.964220643043518,
+  "top1_acc": 0.15625
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "80",
+  "bos_ok": true,
+  "n_tok": 41,
+  "nll": 379.0977783203125,
+  "nll_per_tok": 9.24628734588623,
+  "entropy_per_tok": 2.7184689044952393,
+  "top1_acc": 0.1463414579629898
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "95",
+  "bos_ok": true,
+  "n_tok": 17,
+  "nll": 177.21923828125,
+  "nll_per_tok": 10.424660682678223,
+  "entropy_per_tok": 3.4317710399627686,
+  "top1_acc": 0.05882352963089943
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "95",
+  "bos_ok": true,
+  "n_tok": 19,
+  "nll": 210.92234802246094,
+  "nll_per_tok": 11.101176261901855,
+  "entropy_per_tok": 2.9299795627593994,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "121",
+  "bos_ok": true,
+  "n_tok": 43,
+  "nll": 351.21990966796875,
+  "nll_per_tok": 8.1679048538208,
+  "entropy_per_tok": 2.6061689853668213,
+  "top1_acc": 0.1860465109348297
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "121",
+  "bos_ok": true,
+  "n_tok": 51,
+  "nll": 567.3187255859375,
+  "nll_per_tok": 11.123896598815918,
+  "entropy_per_tok": 2.553853750228882,
+  "top1_acc": 0.13725490868091583
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "126",
+  "bos_ok": true,
+  "n_tok": 35,
+  "nll": 317.824951171875,
+  "nll_per_tok": 9.080713272094727,
+  "entropy_per_tok": 2.815540075302124,
+  "top1_acc": 0.11428571492433548
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "126",
+  "bos_ok": true,
+  "n_tok": 46,
+  "nll": 476.479736328125,
+  "nll_per_tok": 10.358255386352539,
+  "entropy_per_tok": 2.91338849067688,
+  "top1_acc": 0.08695652335882187
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "149",
+  "bos_ok": true,
+  "n_tok": 12,
+  "nll": 176.9537811279297,
+  "nll_per_tok": 14.746148109436035,
+  "entropy_per_tok": 2.614786148071289,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "149",
+  "bos_ok": true,
+  "n_tok": 15,
+  "nll": 207.33099365234375,
+  "nll_per_tok": 13.822066307067871,
+  "entropy_per_tok": 3.317840337753296,
+  "top1_acc": 0.0
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "186",
+  "bos_ok": true,
+  "n_tok": 22,
+  "nll": 287.1300048828125,
+  "nll_per_tok": 13.051363945007324,
+  "entropy_per_tok": 2.6203105449676514,
+  "top1_acc": 0.04545454680919647
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "186",
+  "bos_ok": true,
+  "n_tok": 33,
+  "nll": 362.46649169921875,
+  "nll_per_tok": 10.983833312988281,
+  "entropy_per_tok": 2.9862751960754395,
+  "top1_acc": 0.12121212482452393
+ },
+ {
+  "variant": "hin_Deva",
+  "key": "204",
+  "bos_ok": true,
+  "n_tok": 23,
+  "nll": 225.64295959472656,
+  "nll_per_tok": 9.810563087463379,
+  "entropy_per_tok": 3.320375919342041,
+  "top1_acc": 0.08695652335882187
+ },
+ {
+  "variant": "hin_Latn",
+  "key": "204",
+  "bos_ok": true,
+  "n_tok": 38,
+  "nll": 391.9544677734375,
+  "nll_per_tok": 10.314591407775879,
+  "entropy_per_tok": 2.788513422012329,
+  "top1_acc": 0.10526315867900848
+ }
+]

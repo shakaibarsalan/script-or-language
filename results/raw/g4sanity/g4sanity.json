@@ -1,0 +1,255 @@
+{
+ "transformers": "5.25.0",
+ "class": "AutoModelForCausalLM:Gemma4UnifiedForConditionalGeneration",
+ "bos_id": 2,
+ "bos_token": "<bos>",
+ "generate": [
+  {
+   "prompt": "The capital of France is",
+   "chat": false,
+   "prompt_ids_head": [
+    2,
+    818,
+    5279,
+    529,
+    7001,
+    563
+   ],
+   "continuation": " Paris.\n<|channel>thought\n<channel|>That is correct. Paris is the capital and most populous city of France.<turn|>"
+  },
+  {
+   "prompt": "In 1969, the first humans to walk on the Moon were",
+   "chat": false,
+   "prompt_ids_head": [
+    2,
+    902,
+    236743,
+    236770,
+    236819,
+    236825,
+    236819,
+    236764
+   ],
+   "continuation": " the humans who had a a a a a a\n<|channel>thought\n<channel|>It looks like you might be looking for a specific way to complete that sentence"
+  },
+  {
+   "prompt": "Water boils at a temperature of",
+   "chat": false,
+   "prompt_ids_head": [
+    2,
+    17390,
+    104264,
+    657,
+    496,
+    4022,
+    529
+   ],
+   "continuation": "\n<|channel>thought\n<channel|>I do not have access to your local hardware sensors or your physical location, so I cannot provide your current ambient temperature.\n\n"
+  },
+  {
+   "prompt": "Write one sentence about the city of Lahore.",
+   "chat": true,
+   "prompt_ids_head": [
+    2,
+    105,
+    2364,
+    107,
+    6974,
+    886,
+    13315,
+    1003
+   ],
+   "continuation": "Lahore is a vibrant city in Pakistan renowned for its rich cultural heritage, stunning Mughal architecture, and world-famous culinary scene.<turn|>"
+  }
+ ],
+ "eng": [
+  {
+   "n_tok": 84,
+   "bos_ok": true,
+   "nll_shift1": 6.468202114105225,
+   "nll_shift2": 10.836620330810547,
+   "nll_shift3": 12.926088333129883,
+   "entropy": 1.9804760217666626,
+   "top1": 0.2380952388048172
+  },
+  {
+   "n_tok": 112,
+   "bos_ok": true,
+   "nll_shift1": 6.729315757751465,
+   "nll_shift2": 12.138777732849121,
+   "nll_shift3": 12.995221138000488,
+   "entropy": 1.95231032371521,
+   "top1": 0.2678571343421936
+  },
+  {
+   "n_tok": 121,
+   "bos_ok": true,
+   "nll_shift1": 7.150692462921143,
+   "nll_shift2": 12.988500595092773,
+   "nll_shift3": 14.94176959991455,
+   "entropy": 1.929334044456482,
+   "top1": 0.21487602591514587
+  },
+  {
+   "n_tok": 156,
+   "bos_ok": true,
+   "nll_shift1": 6.13125467300415,
+   "nll_shift2": 14.150654792785645,
+   "nll_shift3": 15.200178146362305,
+   "entropy": 1.844307780265808,
+   "top1": 0.25
+  },
+  {
+   "n_tok": 150,
+   "bos_ok": true,
+   "nll_shift1": 6.902016639709473,
+   "nll_shift2": 12.758752822875977,
+   "nll_shift3": 13.852222442626953,
+   "entropy": 1.893073320388794,
+   "top1": 0.25999999046325684
+  },
+  {
+   "n_tok": 118,
+   "bos_ok": true,
+   "nll_shift1": 7.190131664276123,
+   "nll_shift2": 13.306864738464355,
+   "nll_shift3": 14.094794273376465,
+   "entropy": 1.8966978788375854,
+   "top1": 0.22033898532390594
+  },
+  {
+   "n_tok": 72,
+   "bos_ok": true,
+   "nll_shift1": 6.848855972290039,
+   "nll_shift2": 12.721745491027832,
+   "nll_shift3": 13.184971809387207,
+   "entropy": 2.0621731281280518,
+   "top1": 0.2083333283662796
+  },
+  {
+   "n_tok": 78,
+   "bos_ok": true,
+   "nll_shift1": 6.585427284240723,
+   "nll_shift2": 13.518473625183105,
+   "nll_shift3": 13.862719535827637,
+   "entropy": 1.8531930446624756,
+   "top1": 0.24358974397182465
+  }
+ ],
+ "dak_urd": [
+  {
+   "key": "4",
+   "n_tok": 21,
+   "bos_ok": true,
+   "nll_shift1": 10.872488021850586,
+   "nll_shift2": 16.39532470703125,
+   "nll_shift3": 15.518853187561035,
+   "entropy": 3.2455296516418457,
+   "top1": 0.095238097012043
+  },
+  {
+   "key": "6",
+   "n_tok": 39,
+   "bos_ok": true,
+   "nll_shift1": 9.796394348144531,
+   "nll_shift2": 12.984028816223145,
+   "nll_shift3": 13.917696952819824,
+   "entropy": 2.2172093391418457,
+   "top1": 0.10256410390138626
+  },
+  {
+   "key": "69",
+   "n_tok": 32,
+   "bos_ok": true,
+   "nll_shift1": 8.579841613769531,
+   "nll_shift2": 14.049531936645508,
+   "nll_shift3": 14.866500854492188,
+   "entropy": 2.250934600830078,
+   "top1": 0.125
+  },
+  {
+   "key": "74",
+   "n_tok": 12,
+   "bos_ok": true,
+   "nll_shift1": 12.956321716308594,
+   "nll_shift2": 17.341768264770508,
+   "nll_shift3": 17.208669662475586,
+   "entropy": 3.848146438598633,
+   "top1": 0.0
+  },
+  {
+   "key": "78",
+   "n_tok": 25,
+   "bos_ok": true,
+   "nll_shift1": 12.55889892578125,
+   "nll_shift2": 14.628822326660156,
+   "nll_shift3": 15.44520092010498,
+   "entropy": 2.852693557739258,
+   "top1": 0.0
+  },
+  {
+   "key": "87",
+   "n_tok": 14,
+   "bos_ok": true,
+   "nll_shift1": 12.176255226135254,
+   "nll_shift2": 16.6766300201416,
+   "nll_shift3": 16.221721649169922,
+   "entropy": 3.0847957134246826,
+   "top1": 0.0
+  },
+  {
+   "key": "128",
+   "n_tok": 28,
+   "bos_ok": true,
+   "nll_shift1": 9.82602596282959,
+   "nll_shift2": 13.964879989624023,
+   "nll_shift3": 15.178638458251953,
+   "entropy": 2.4278130531311035,
+   "top1": 0.0714285746216774
+  },
+  {
+   "key": "136",
+   "n_tok": 22,
+   "bos_ok": true,
+   "nll_shift1": 17.27272605895996,
+   "nll_shift2": 18.301952362060547,
+   "nll_shift3": 18.26546859741211,
+   "entropy": 2.2508256435394287,
+   "top1": 0.0
+  },
+  {
+   "key": "156",
+   "n_tok": 27,
+   "bos_ok": true,
+   "nll_shift1": 12.607918739318848,
+   "nll_shift2": 14.807428359985352,
+   "nll_shift3": 15.258654594421387,
+   "entropy": 2.1530139446258545,
+   "top1": 0.1111111119389534
+  },
+  {
+   "key": "181",
+   "n_tok": 18,
+   "bos_ok": true,
+   "nll_shift1": 11.805553436279297,
+   "nll_shift2": 12.741572380065918,
+   "nll_shift3": 13.891595840454102,
+   "entropy": 3.646709442138672,
+   "top1": 0.0555555559694767
+  }
+ ],
+ "eng_mean": {
+  "nll_shift1": 6.7507370710372925,
+  "nll_shift2": 12.80254876613617,
+  "nll_shift3": 13.882245659828186,
+  "entropy": 1.9264456927776337,
+  "top1": 0.23788630589842796
+ },
+ "dak_urd_mean": {
+  "nll_shift1": 11.845242404937744,
+  "nll_shift2": 15.1891939163208,
+  "nll_shift3": 15.577300071716309,
+  "entropy": 2.7977671384811402,
+  "top1": 0.056089744344353674
+ }
+}
