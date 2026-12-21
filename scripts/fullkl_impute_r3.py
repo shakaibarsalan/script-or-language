@@ -175,7 +175,7 @@ for m in ["qwen3-8b", "nemo-12b", "gemma3-4b"]:
         rr = rho_pairs(d.rename(columns={"kl_sum": "kl_imp"}), "kl_imp")
         N["run11_pred"][f"{m}|{c}"] = {"rho": {l: round(v, 2) for l, v in rr.items()}, "mean": round(float(np.mean(list(rr.values()))), 2)}
         OUT.append(f"- {m} {c}: mean rho {np.mean(list(rr.values())):+.2f}; per pair {json.dumps(N['run11_pred'][f'{m}|{c}']['rho'])}")
-# run 11a (2 Dec, coordinator): Gemma-3-4B on the first 100 kill-test passages only, on the quota left before the reset
+# run 11a (2 Dec): Gemma-3-4B on the first 100 kill-test passages only, on the quota left before the reset
 kill100 = set(json.load(open(os.path.join(ROOT, "data", "evalsets", "killtest_v1_selection.json")))["belebele_keys"][:100])
 for c in CFGS:
     d = q2[(q2.model == "gemma3-4b") & (q2.config == c) & (q2.src == "belebele") & q2.key.isin(kill100)]

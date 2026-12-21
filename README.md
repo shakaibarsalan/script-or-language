@@ -1,6 +1,6 @@
 # Script or Token Count? Weight and KV-cache quantization on the same text in two scripts
 
-Code and per-item results for the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts*. The arXiv link will be added once the preprint is posted.
+Code and per-item results for the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts*.
 
 We compare the same content in two scripts of the same language: Urdu in Nastaliq vs Roman Urdu, Hindi/Bengali/Nepali/Sinhala in native vs Latin script, and Arabic vs Arabizi. The texts come from Belebele, Dakshina and FLORES-200. We measure how GGUF weight quantization and llama.cpp KV-cache quantization change each model's predictions, using KL divergence from a Q8_0 reference, answer flips and bits per passage. The models are Llama-3.1-8B-Instruct, Qwen3.5-9B, Gemma-3-12B-it and Gemma-4-12B-it, plus Qwen3-8B, Mistral-Nemo-12B and Gemma-3-4B-it in the replication.
 
@@ -90,4 +90,4 @@ Exact versions: llama.cpp commits c0159f9c (Llama-3.1, Gemma-3 quants) and a956a
 Code: MIT (see `LICENSE`). Results and derived data: CC BY-SA 4.0, with attribution to Belebele, FLORES-200 and Dakshina (Roark et al., 2020).
 
 ## Citation
-If you use this code or the results, please cite the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts* (2026). A BibTeX entry with the arXiv identifier will be added here once the preprint is posted.
+If you use this code or the results, please cite the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts* (2026). A BibTeX entry will be added here once the paper is published.

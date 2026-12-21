@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Paper A, Mac: MLX KV-cache cross-check for Gemma-4, Gemma-3 and Qwen3.5 (8-bit MLX weights from mlx-community).
 # Resumable: downloads resume, finished models are skipped, and mlx_kv_check.py skips finished (item, mode) rows.
-# Run under launchd so it survives Claude restarts, and under caffeinate so the Mac does not sleep:
+# Run under launchd so it keeps running when the terminal closes, and under caffeinate so the Mac does not sleep:
 #   launchctl submit -l papera.mlxkv -- /bin/zsh -c 'caffeinate -i /bin/zsh <repo>/scripts/mac_mlx_run.sh'
 # launchd restarts a submitted job when it exits, so the script removes its own job at the end, and a DONE marker
 # makes any restart a no-op.
