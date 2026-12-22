@@ -1,32 +1,35 @@
 {
- "llama31-8b": {
-  "slope": 0.83,
-  "intercept_log2": -0.19,
-  "n": 18
+ "per_model": {
+  "llama31-8b": {
+   "slope": 0.83,
+   "intercept": -0.19,
+   "n": 18
+  },
+  "qwen3-8b": {
+   "slope": 0.95,
+   "intercept": -0.25,
+   "n": 18
+  },
+  "qwen35-9b": {
+   "slope": 1.23,
+   "intercept": -0.34,
+   "n": 18
+  },
+  "nemo-12b": {
+   "slope": 1.22,
+   "intercept": 0.06,
+   "n": 18
+  },
+  "gemma3-12b": {
+   "slope": 2.06,
+   "intercept": 0.08,
+   "n": 18
+  },
+  "gemma3-4b": {
+   "slope": 2.44,
+   "intercept": 0.32,
+   "n": 18
+  }
  },
- "qwen3-8b": {
-  "slope": 0.95,
-  "intercept_log2": -0.25,
-  "n": 18
- },
- "qwen35-9b": {
-  "slope": 1.23,
-  "intercept_log2": -0.34,
-  "n": 18
- },
- "nemo-12b": {
-  "slope": 1.22,
-  "intercept_log2": 0.06,
-  "n": 18
- },
- "gemma3-12b": {
-  "slope": 2.06,
-  "intercept_log2": 0.08,
-  "n": 18
- },
- "gemma3-4b": {
-  "slope": 2.44,
-  "intercept_log2": 0.32,
-  "n": 18
- }
+ "fe_slope": 0.58
 }

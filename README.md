@@ -2,7 +2,7 @@
 
 Code and per-item results for the paper *Script or Token Count? Weight and KV-Cache Quantization on the Same Text in Two Scripts*.
 
-We compare the same content in two scripts of the same language: Urdu in Nastaliq vs Roman Urdu, Hindi/Bengali/Nepali/Sinhala in native vs Latin script, and Arabic vs Arabizi. The texts come from Belebele, Dakshina and FLORES-200. We measure how GGUF weight quantization and llama.cpp KV-cache quantization change each model's predictions, using KL divergence from a Q8_0 reference, answer flips and bits per passage. The models are Llama-3.1-8B-Instruct, Qwen3.5-9B, Gemma-3-12B-it and Gemma-4-12B-it, plus Qwen3-8B, Mistral-Nemo-12B and Gemma-3-4B-it in the replication.
+We compare the same content in two scripts of the same language: Urdu in Perso-Arabic script vs Roman Urdu, Hindi/Bengali/Nepali/Sinhala in native vs Latin script, and Arabic vs Arabizi. The texts come from Belebele, Dakshina and FLORES-200. We measure how GGUF weight quantization and llama.cpp KV-cache quantization change each model's predictions, using KL divergence from a Q8_0 reference, answer flips and bits per passage. The models are Llama-3.1-8B-Instruct, Qwen3.5-9B, Gemma-3-12B-it and Gemma-4-12B-it, plus Qwen3-8B, Mistral-Nemo-12B and Gemma-3-4B-it in the replication.
 
 No model weights are included. Every model and quantized file can be rebuilt from public Hugging Face repositories with the commands below.
 
@@ -12,7 +12,7 @@ No model weights are included. Every model and quantized file can be rebuilt fro
 | `src/sol/data.py` | Data loading (Belebele aligned by passage link + question number; FLORES-200; Dakshina), chat framing per model family |
 | `src/sol/score.py` | Scorer: one llama.cpp forward pass per item (llama-cpp-python, `logits_all`), passage NLL, coarse KL vs reference (top-32 + rest bucket), answer-letter log-probs; KV types incl. K-only / V-only |
 | `kaggle/make_kernels.py` | Generates the Kaggle kernels (quantization on CPU, scoring on T4×2). Set `SOL_KAGGLE_USER` to your account |
-| `scripts/` | Subset selection (`prep_*.py`), fertility (`fertility.py`), kill test (`analyze_killtest.py`), main analysis (`analyze_main.py`, `summarize_w2.py`), figures and tables (`make_figures.py`), checks (`check_numbers.py`, `check_citations.py`), MLX cross-check (`mlx_kv_check.py`) |
+| `scripts/` | Subset selection (`prep_*.py`), fertility (`fertility.py`), kill test (`analyze_killtest.py`), main analysis (`analyze_main.py`, `summarize_w2.py`), figures and tables (`make_figures.py`; appendix figures redrawn at print size by `fig_appendix_r16.py`), checks (`check_numbers.py`, `check_citations.py`), MLX cross-check (`mlx_kv_check.py`) |
 | `kaggle/make_kernels_ext2.py` | Kernels for the second extension: six more Dakshina languages, full-vocabulary KL and a script-matched importance matrix. Replace `KAGGLE_USER_<n>` with your account |
 | `scripts/replication.py`, `scripts/ext2_analysis.py` | Analyses for the replication and the second extension; the predictions fixed before these runs are in the paper's appendix |
 | `scripts/robustness_r3.py`, `robustness_r3b.py`, `flips_margin_r3.py`, `robustness_tables.py`, `within_model_r3.py`, `token_types_r3.py`, `estimand_r3.py`, `fullkl_impute_r3.py`, `fullkl_impute_boot.py`, `position_r3.py` | Robustness analyses: free-slope intercept with every language, specification curve, language fixed effects, sign-flip tests, answer flips at equal reference margin, MLX confidence intervals, the within-model passage-level slope, per-token KL by token type (needs the per-token arrays), every penalty on the free-slope estimand, a wild cluster bootstrap, full-vocabulary KL imputed from the two measured models |
@@ -76,6 +76,8 @@ python scripts/run11b_analysis.py
 python scripts/run11b_paper.py
 python scripts/run9b_gemma4.py
 python scripts/robustness_tables.py
+python scripts/round16_r3.py
+python scripts/fig_appendix_r16.py
 python scripts/check_numbers.py
 ```
 Each script rewrites its files in `results/` and `paper/`; `git diff` then shows what changed (expected: Windows line endings and input-path header lines in some files first written on Windows, and floating-point differences in the last digits, at most about 1e-13 relative). `surprisal_matched.py` needs the per-token arrays, which are not released (about 240 MB, available on request); without them it keeps the shipped `results/surprisal_matched.csv`, from which `surprisal_ci.py` works. `position_r3.py` and `token_types_r3.py` also need the per-token arrays, so they are not in the list above; their outputs are shipped in `results/`. `check_numbers.py` traces every number in the paper sources to these files and should end with `numbers not traced automatically: 0`.
